@@ -84,12 +84,53 @@ interface UseComprehensiveFieldAssessmentResult {
     params: {
       csbId?: string
       wkt?: string
+      cropByYear?: Record<number, number>
       startYear?: number
       endYear?: number
       fieldId?: string
     }
   ) => Promise<void>
   reset: () => void
+}
+
+function createEmptyEnhancedFieldData(): EnhancedFieldData {
+  return {
+    ssurgoData: null,
+    geeAssessment: null,
+    cropProductivity: null,
+    combined: {
+      erosion: {
+        ssurgo_slope_based: null,
+        gee_terrain_risk: null,
+        combined_risk: 'Unknown',
+        high_risk_area_pct: null,
+      },
+      drainage: {
+        ssurgo_hydric_pct: null,
+        gee_ponding_risk_pct: null,
+        depression_area_pct: null,
+        combined_concern: false,
+      },
+      productivity: {
+        ndvi_peak_mean: null,
+        yield_gap_pct: null,
+        stability_cv: null,
+      },
+      drought_risk: {
+        water_balance_mm: null,
+        pdsi_mean: null,
+      },
+      concentrated_flow: {
+        channel_density: null,
+        gully_risk_pct: null,
+      },
+      svi: {
+        surface_loss_mean: null,
+        subsurface_drained_mean: null,
+        subsurface_undrained_mean: null,
+      },
+    },
+  }
 }
 
 // Generate cache key from field identifier
@@ -186,10 +227,18 @@ export function useComprehensiveFieldAssessment(): UseComprehensiveFieldAssessme
 
         // Combine SSURGO and GEE data (cropProductivity will be null initially)
         const enhancedData = combineData(ssurgoData, geeAssessment, null)
-        setData(enhancedData)
+        setData((previous) => ({
+          ...enhancedData,
+          cropProductivity: previous?.cropProductivity || enhancedData.cropProductivity,
+        }))
         
         // Cache for future use
-        setCachedData(cacheKey, enhancedData)
+        const existingCached = getCachedData(cacheKey)
+        const cachedPayload: EnhancedFieldData = {
+          ...enhancedData,
+          cropProductivity: existingCached?.cropProductivity || enhancedData.cropProductivity,
+        }
+        setCachedData(cacheKey, cachedPayload)
       } catch (err) {
         const error = err instanceof Error ? err : new Error('Unknown error')
         setError(error)
@@ -205,11 +254,12 @@ export function useComprehensiveFieldAssessment(): UseComprehensiveFieldAssessme
     async (params: {
       csbId?: string
       wkt?: string
+      cropByYear?: Record<number, number>
       startYear?: number
       endYear?: number
       fieldId?: string
     }) => {
-      const { csbId, wkt, startYear, endYear, fieldId } = params
+      const { csbId, wkt, cropByYear, startYear, endYear, fieldId } = params
       
       // Check if data already has crop productivity
       if (data?.cropProductivity) {
@@ -217,13 +267,8 @@ export function useComprehensiveFieldAssessment(): UseComprehensiveFieldAssessme
         return
       }
 
-      if (!data) {
-        console.warn('No comprehensive assessment data available')
-        return
-      }
-      
-      if (!csbId && !wkt) {
-        console.warn('Either csbId or wkt is required for crop-specific productivity')
+      if (!wkt) {
+        console.warn('wkt is required for crop-specific productivity')
         return
       }
 
@@ -246,37 +291,37 @@ export function useComprehensiveFieldAssessment(): UseComprehensiveFieldAssessme
           end_year: end
         }
         
-        // For custom fields, prioritize WKT over csbId
-        // If csbId starts with 'custom-', treat it as a custom field and require WKT
-        const isCustomField = csbId?.startsWith('custom-')
-        
-        if (isCustomField) {
-          if (!wkt) {
-            throw new Error('Custom fields require WKT geometry')
-          }
-          requestParams.wkt = wkt
-          console.log('[Productivity] Using WKT for custom field')
-        } else if (csbId) {
-          requestParams.csbid = csbId
-          console.log('[Productivity] Using csbId for CSB field')
-        } else if (wkt) {
-          requestParams.wkt = wkt
-          console.log('[Productivity] Using WKT (no csbId provided)')
+        // CSB 2018-2025 ids (R2 tiles) can't be looked up in GEE, so never send csbid:
+        // send the field boundary plus the CDL crop per year from the CSB tile attributes.
+        // Without crop data (custom or legacy fields) the API reads the dominant CDL crop in the polygon.
+        requestParams.wkt = wkt
+        if (cropByYear && Object.values(cropByYear).some((code) => code > 0)) {
+          requestParams.crop_by_year = cropByYear
+          console.log('[Productivity] Using WKT + CSB crop_by_year', csbId || '')
+        } else {
+          console.log('[Productivity] Using WKT with CDL lookup')
         }
         
         const cropProductivity = await geeApi.getProductivityCropSpecific(requestParams)
 
-        // Update data with crop-specific productivity
-        const updatedData: EnhancedFieldData = {
-          ...data,
-          cropProductivity
-        }
-        setData(updatedData)
-        
-        // Update cache with crop-specific data
+        // Merge with latest state to avoid clobbering a previously loaded comprehensive assessment.
+        let mergedDataForCache: EnhancedFieldData | null = null
+        setData((previous) => {
+          const base = previous || createEmptyEnhancedFieldData()
+          const merged: EnhancedFieldData = {
+            ...base,
+            cropProductivity,
+          }
+          mergedDataForCache = merged
+          return merged
+        })
+
+        // Update cache with merged state and crop-specific data.
         if (wkt || fieldId) {
           const cacheKey = getCacheKey(wkt || '', fieldId)
-          setCachedData(cacheKey, updatedData)
+          if (mergedDataForCache) {
+            setCachedData(cacheKey, mergedDataForCache)
+          }
         }
       } catch (err) {
         const error = err instanceof Error ? err : new Error('Unknown error')

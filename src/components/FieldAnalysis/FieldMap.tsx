@@ -9,7 +9,15 @@ import 'leaflet-draw/dist/leaflet.draw.css'
 import 'leaflet-draw'
 import * as turf from '@turf/turf'
 import { Layers, Square, MapPin, CheckCircle, AlertCircle, ChevronDown, ChevronUp, X } from 'lucide-react'
-import { geeApi } from '#lib/geeApiClient'
+import { getFieldAtPoint } from '#lib/csbClient'
+import {
+  createCsbTileLayer,
+  CSB_MIN_DISPLAY_ZOOM,
+  CSB_MIN_SELECT_ZOOM,
+  queryCsbPropsAt,
+  type CsbTileLayer,
+} from '#lib/csbTiles'
+import { getCropsByYear, getRotationComplexity } from '#utils/csbRotation'
 import type { CSBFieldDetails } from '#types/geeApi'
 import type { ZoneDelineationResponse, ZonePolygonProperties } from '#types/geeApi'
 import { wktToGeoJSON } from '#lib/ssurgo-area-query'
@@ -431,6 +439,11 @@ const getPondingVisualizationSources = (assessment: any): any[] => {
   ].filter(Boolean)
 }
 
+const formatLegendValue = (value: number): string => {
+  if (Math.abs(value) >= 100 || Number.isInteger(value)) return `${Math.round(value)}`
+  return value.toFixed(2).replace(/\.00$/, '')
+}
+
 const getLegendItemsFromConfig = (
   legendConfig: any,
   fallbackItems: { color: string; label: string }[]
@@ -439,15 +452,10 @@ const getLegendItemsFromConfig = (
   if (!palette || palette.length === 0) return fallbackItems
 
   const labels = Array.isArray(legendConfig?.labels) ? legendConfig.labels : null
-  const minValue = Number(legendConfig?.min_value)
-  const maxValue = Number(legendConfig?.max_value)
+  const minValue = Number(legendConfig?.min_value ?? legendConfig?.min)
+  const maxValue = Number(legendConfig?.max_value ?? legendConfig?.max)
   const hasRange = Number.isFinite(minValue) && Number.isFinite(maxValue) && maxValue > minValue
   const step = hasRange ? (maxValue - minValue) / palette.length : 0
-
-  const formatValue = (value: number) => {
-    if (Math.abs(value) >= 100 || Number.isInteger(value)) return `${Math.round(value)}`
-    return value.toFixed(2).replace(/\.00$/, '')
-  }
 
   return palette.map((color: string, index: number) => {
     const labelFromApi = labels?.[index]
@@ -458,7 +466,7 @@ const getLegendItemsFromConfig = (
     if (hasRange) {
       const start = minValue + (index * step)
       const end = index === palette.length - 1 ? maxValue : minValue + ((index + 1) * step)
-      return { color, label: `${formatValue(start)}-${formatValue(end)}` }
+      return { color, label: `${formatLegendValue(start)}-${formatLegendValue(end)}` }
     }
 
     return { color, label: `Class ${index + 1}` }
@@ -752,7 +760,6 @@ const getTerrainLegendItems = (layerId: 'slope' | 'elevation' | 'aspect', assess
       return legendFromMapLayer
     }
   }
-
   const terrainSources = getTerrainVisualizationSource(assessment, geeData)
   const erosionViz = assessment?.erosion_risk?.visualization
 
@@ -807,6 +814,141 @@ const getTerrainLegendItems = (layerId: 'slope' | 'elevation' | 'aspect', assess
   }
 
   return LEGEND_DATA[layerId].items
+}
+
+const getProductivityVisualizationSources = (assessment: any, cropProductivity: any): any[] => {
+  return [
+    cropProductivity?.overall_assessment?.visualization,
+    cropProductivity?.overall_assessment,
+    cropProductivity?.visualization,
+    cropProductivity,
+    assessment?.productivity?.visualization,
+    assessment?.productivity,
+  ].filter(Boolean)
+}
+
+const getOverallProductivityTileUrl = (
+  layerId: 'overall-yield-gap' | 'yield-gap' | 'overall-mean-ndvi' | 'mean-ndvi' | 'overall-max-ndvi' | 'max-ndvi',
+  assessment: any,
+  cropProductivity: any
+): string | undefined => {
+  const sources = getProductivityVisualizationSources(assessment, cropProductivity)
+  const getFirstUrl = (urls: Array<string | undefined>) => urls.find((url) => !!url)
+
+  if (layerId === 'overall-yield-gap' || layerId === 'yield-gap') {
+    return getFirstUrl(sources.flatMap((source) => [source?.yield_gap_tile_url, source?.yield_gap?.tile_url]))
+  }
+
+  if (layerId === 'overall-mean-ndvi' || layerId === 'mean-ndvi') {
+    return getFirstUrl(sources.flatMap((source) => [source?.mean_ndvi_tile_url, source?.mean_ndvi?.tile_url]))
+  }
+
+  return getFirstUrl(sources.flatMap((source) => [source?.max_ndvi_tile_url, source?.max_ndvi?.tile_url]))
+}
+
+const getOverallProductivityLegendItems = (
+  layerId: 'overall-yield-gap' | 'yield-gap' | 'overall-mean-ndvi' | 'mean-ndvi' | 'overall-max-ndvi' | 'max-ndvi',
+  assessment: any,
+  cropProductivity: any
+): { color: string; label: string }[] => {
+  const legendConfig = getOverallProductivityLegendConfig(layerId, assessment, cropProductivity)
+
+  const fallbackKey = layerId === 'yield-gap'
+    ? 'overall-yield-gap'
+    : layerId === 'mean-ndvi'
+      ? 'overall-mean-ndvi'
+      : layerId === 'max-ndvi'
+        ? 'overall-max-ndvi'
+        : layerId
+
+  return getLegendItemsFromConfig(legendConfig, LEGEND_DATA[fallbackKey].items)
+}
+
+const getOverallProductivityLegendConfig = (
+  layerId: 'overall-yield-gap' | 'yield-gap' | 'overall-mean-ndvi' | 'mean-ndvi' | 'overall-max-ndvi' | 'max-ndvi',
+  assessment: any,
+  cropProductivity: any
+): any | null => {
+  const sources = getProductivityVisualizationSources(assessment, cropProductivity)
+
+  const legendConfig = layerId === 'overall-yield-gap' || layerId === 'yield-gap'
+    ? sources.find((source) => source?.yield_gap_legend || source?.yield_gap_viz)?.yield_gap_legend ||
+      sources.find((source) => source?.yield_gap_viz)?.yield_gap_viz
+    : layerId === 'overall-mean-ndvi' || layerId === 'mean-ndvi'
+      ? sources.find((source) => source?.mean_ndvi_legend || source?.mean_ndvi_viz)?.mean_ndvi_legend ||
+        sources.find((source) => source?.mean_ndvi_viz)?.mean_ndvi_viz
+      : sources.find((source) => source?.max_ndvi_legend || source?.max_ndvi_viz)?.max_ndvi_legend ||
+        sources.find((source) => source?.max_ndvi_viz)?.max_ndvi_viz
+
+  return legendConfig || null
+}
+
+const getNCCPITileUrl = (
+  layerId: 'nccpi-all' | 'nccpi-corn' | 'nccpi-soy' | 'nccpi-sg' | 'nccpi-cotton',
+  cropProductivity: any,
+  assessment: any
+): string | undefined => {
+  const coreSoilProductivityViz = assessment?.soil_productivity?.visualization
+  const nccpiViz = cropProductivity?.soil_productivity?.visualization
+  const legacyNccpiViz =
+    cropProductivity?.soil_productivity?.nccpi_visualization ||
+    cropProductivity?.nccpi_visualization
+  const assessmentProductivityViz = assessment?.productivity?.visualization
+
+  const getFirstUrl = (urls: Array<string | undefined>) => urls.find((url) => !!url)
+
+  const nccpiTileUrl = layerId === 'nccpi-all'
+    ? getFirstUrl([
+      coreSoilProductivityViz?.all_crops?.tile_url,
+      assessmentProductivityViz?.nccpi_all_tile_url,
+      nccpiViz?.all_crops?.tile_url,
+      nccpiViz?.all?.tile_url,
+      legacyNccpiViz?.nccpi_all_tile_url,
+      legacyNccpiViz?.all_crops_tile_url,
+      legacyNccpiViz?.all_tile_url,
+    ])
+    : layerId === 'nccpi-corn'
+      ? getFirstUrl([
+        coreSoilProductivityViz?.corn?.tile_url,
+        assessmentProductivityViz?.nccpi_corn_tile_url,
+        nccpiViz?.corn?.tile_url,
+        legacyNccpiViz?.nccpi_corn_tile_url,
+        legacyNccpiViz?.corn_tile_url,
+      ])
+      : layerId === 'nccpi-soy'
+        ? getFirstUrl([
+          coreSoilProductivityViz?.soybeans?.tile_url,
+          assessmentProductivityViz?.nccpi_soy_tile_url,
+          nccpiViz?.soybeans?.tile_url,
+          nccpiViz?.soybean?.tile_url,
+          legacyNccpiViz?.nccpi_soy_tile_url,
+          legacyNccpiViz?.nccpi_soybean_tile_url,
+          legacyNccpiViz?.soy_tile_url,
+          legacyNccpiViz?.soybean_tile_url,
+        ])
+        : layerId === 'nccpi-sg'
+          ? getFirstUrl([
+            coreSoilProductivityViz?.small_grains?.tile_url,
+            assessmentProductivityViz?.nccpi_sg_tile_url,
+            nccpiViz?.small_grains?.tile_url,
+            nccpiViz?.small_grain?.tile_url,
+            legacyNccpiViz?.nccpi_sg_tile_url,
+            legacyNccpiViz?.nccpi_small_grains_tile_url,
+            legacyNccpiViz?.small_grains_tile_url,
+          ])
+          : getFirstUrl([
+            coreSoilProductivityViz?.cotton?.tile_url,
+            assessmentProductivityViz?.nccpi_cotton_tile_url,
+            nccpiViz?.cotton?.tile_url,
+            legacyNccpiViz?.nccpi_cotton_tile_url,
+            legacyNccpiViz?.cotton_tile_url,
+          ])
+
+  if (nccpiTileUrl) {
+    return nccpiTileUrl
+  }
+
+  return undefined
 }
 
 const getSoilBoundariesLegendItems = (ssurgoData?: ProcessedFieldData | null): { color: string; label: string }[] => {
@@ -989,8 +1131,11 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
   const [isSelectingField, setIsSelectingField] = useState(false)
   const [showCSBTileLayer, setShowCSBTileLayer] = useState(true) // Separate control for tile layer
   const [isEditingBoundary, setIsEditingBoundary] = useState(false)
-  const csbLayerRef = useRef<L.TileLayer | null>(null)
-  const csbGeoJsonLayerRef = useRef<L.GeoJSON | null>(null) // Interactive GeoJSON layer
+  const csbLayerRef = useRef<L.Layer | null>(null)
+  const csbQueryLayerRef = useRef<CsbTileLayer | null>(null) // Same layer, typed for feature queries
+  const showCSBTileLayerRef = useRef(true)
+  const csbHoverLayerRef = useRef<L.GeoJSON | null>(null) // Highlight polygon for the hovered CSB field
+  const csbHoverIdRef = useRef<string | null>(null)
   const selectedFieldLayerRef = useRef<L.Polygon | null>(null) // Selected field as editable polygon
   const fieldBoundaryLayerRef = useRef<L.GeoJSON | null>(null) // For analysis mode field boundary
   const editableFieldGroupRef = useRef<L.FeatureGroup | null>(null)
@@ -1496,291 +1641,224 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
     }
   }, [mode, mapInitialized, onFieldSelected, selectedCSBField])
 
-  // Add CSB/CLU field boundary visualization - Hybrid approach
-  // Tile layer for efficient visualization + GeoJSON for interactivity
+  // CSB field boundary layer: 2018-2025 CSB vector tiles (PMTiles on Cloudflare R2),
+  // filled by crop-rotation complexity, with a hover tooltip read from the loaded tiles.
   useEffect(() => {
     if (!mapRef.current || !mapInitialized) return
-    if (mode !== 'browse') return // Only show CSB layer in browse/selection mode
+    if (mode !== 'browse' || !showCSBLayer) return // Only show CSB layer in browse/selection mode
 
     const map = mapRef.current
-    let updateTimeout: NodeJS.Timeout
+    let cancelled = false
+    const tooltip = L.tooltip({ direction: 'top', offset: [0, -4] })
+    let lastMove = 0
 
-    const loadCSBTileLayer = async () => {
-      try {
-        console.log('[CSB] Loading CSB tile service...')
-        
-        // Get tile URL from backend
-        const tileResponse = await geeApi.getCSBTileURL({
-          opacity: 0.7,
-          min_complexity: 1,
-          max_complexity: 4
-        })
-
-        // Remove existing tile layer if any
-        if (csbLayerRef.current) {
-          map.removeLayer(csbLayerRef.current)
-        }
-
-        // Add CSB tile layer (non-interactive background)
-        const csbTileLayer = L.tileLayer(tileResponse.tile_url, {
-          attribution: 'USDA CSB - Crop Rotation Complexity',
-          opacity: 0.7,
-          minZoom: 10, // Show tiles at zoom 10+
-          maxZoom: 20
-        })
-
-        csbTileLayer.addTo(map)
-        csbLayerRef.current = csbTileLayer
-
-        console.log('[CSB] CSB tile layer loaded successfully')
-      } catch (error) {
-        console.error('[CSB] Error loading CSB tile layer:', error)
+    const clearHover = () => {
+      csbHoverIdRef.current = null
+      if (csbHoverLayerRef.current) {
+        map.removeLayer(csbHoverLayerRef.current)
+        csbHoverLayerRef.current = null
       }
     }
 
-    // Load interactive GeoJSON layer at high zoom for hover/click
-    const updateInteractiveLayer = async () => {
-      try {
-        const zoom = map.getZoom()
-        
-        // Only load GeoJSON boundaries at zoom 13+ for performance
-        if (zoom < 13) {
-          if (csbGeoJsonLayerRef.current) {
-            map.removeLayer(csbGeoJsonLayerRef.current)
-            csbGeoJsonLayerRef.current = null
-          }
-          console.log('[CSB] Zoom too low for interactive layer (need zoom ≥13)')
-          return
-        }
+    const handleMouseMove = (e: L.LeafletMouseEvent) => {
+      const now = Date.now()
+      if (now - lastMove < 80) return
+      lastMove = now
 
-        // Dynamic limit based on zoom level to prevent huge payloads at low zoom
-        let limit = 500  // Default for zoom 10-12
-        if (zoom >= 15) {
-          limit = 2000  // High detail at close zoom
-        } else if (zoom >= 13) {
-          limit = 1000  // Medium detail
-        }
+      const tileLayer = csbQueryLayerRef.current
+      const props =
+        tileLayer && showCSBTileLayerRef.current && map.getZoom() >= CSB_MIN_DISPLAY_ZOOM
+          ? queryCsbPropsAt(tileLayer, e.latlng.lat, e.latlng.lng)
+          : null
+      if (!props) {
+        map.closeTooltip(tooltip)
+        clearHover()
+        return
+      }
 
-        const bounds = map.getBounds()
-        console.log(`[CSB] Fetching interactive field boundaries (zoom ${zoom}, limit ${limit})...`)
-        
-        const response = await geeApi.getCSBBounds({
-          minLon: bounds.getWest(),
-          minLat: bounds.getSouth(),
-          maxLon: bounds.getEast(),
-          maxLat: bounds.getNorth(),
-          limit: limit  // Dynamic limit based on zoom
-        })
-
-        // Remove old GeoJSON layer only after new data is ready
-        if (csbGeoJsonLayerRef.current) {
-          map.removeLayer(csbGeoJsonLayerRef.current)
-        }
-
-        // Create new GeoJSON layer with hover tooltips and visible boundaries
-        const geoJsonLayer = L.geoJSON(response, {
-          style: {
-            color: '#FF6B35', // Orange boundary lines
-            weight: 2,
-            opacity: 0.8,
-            fillOpacity: 0 // Transparent fill (tiles show rotation colors)
-          },
-          onEachFeature: (feature, layer) => {
-            if (feature.properties) {
-              const props = feature.properties as any
-              const acres = props.acres || props.CSBACRES || props.ACRES
-              const fieldId = props.clu_id || props.CSBID || props.CLU_ID || feature.id
-              const complexity = props.rotation_complexity || props.ROTATION_COMPLEXITY || 'N/A'
-              
-              layer.bindTooltip(
-                `<strong>Field ID:</strong> ${fieldId || 'Unknown'}<br/>` +
-                `<strong>Acres:</strong> ${acres ? acres.toFixed(2) : 'N/A'}<br/>` +
-                `<strong>Rotation:</strong> ${complexity === 1 ? 'Monoculture' : 
-                  complexity === 2 ? '2-crop rotation' : 
-                  complexity === 3 ? '3-crop rotation' : 
-                  complexity >= 4 ? 'Diverse (4+ crops)' : 'N/A'}`,
-                { sticky: true }
-              )
-
-              // Add hover effects
-              layer.on({
-                mouseover: (e) => {
-                  const target = e.target
-                  target.setStyle({
-                    color: '#16a34a', // Green on hover
-                    weight: 3,
-                    opacity: 1,
-                    fillOpacity: 0.2,
-                    fillColor: '#16a34a'
-                  })
-                  target.bringToFront()
-                },
-                mouseout: (e) => {
-                  const target = e.target
-                  target.setStyle({
-                    color: '#FF6B35', // Back to orange
-                    weight: 2,
-                    opacity: 0.8,
-                    fillOpacity: 0
-                  })
-                }
-              })
+      // Highlight the hovered field's boundary (geometry comes from the cached z12 tiles)
+      const hoverId = String(props.CSBID)
+      if (hoverId !== csbHoverIdRef.current) {
+        csbHoverIdRef.current = hoverId
+        getFieldAtPoint(e.latlng.lat, e.latlng.lng)
+          .then((field) => {
+            if (cancelled || csbHoverIdRef.current !== hoverId) return
+            if (!field) {
+              csbHoverIdRef.current = null // allow a retry on the next mouse move
+              return
             }
-          }
-        }).addTo(map)
-
-        csbGeoJsonLayerRef.current = geoJsonLayer
-        console.log(`[CSB] Loaded ${response.features.length} interactive field boundaries`)
-      } catch (error) {
-        console.error('[CSB] Error loading interactive layer:', error)
+            if (csbHoverLayerRef.current) map.removeLayer(csbHoverLayerRef.current)
+            csbHoverLayerRef.current = L.geoJSON(field.geometry as any, {
+              interactive: false, // let clicks reach the map's field-selection handler
+              style: { color: '#16a34a', weight: 3, opacity: 1, fillColor: '#16a34a', fillOpacity: 0.25 },
+            }).addTo(map)
+          })
+          .catch((error) => {
+            if (csbHoverIdRef.current === hoverId) csbHoverIdRef.current = null
+            console.warn('[CSB] Hover highlight failed:', error)
+          })
       }
+
+      const complexity = getRotationComplexity(props)
+      const rotation =
+        complexity === 1 ? 'Monoculture' : complexity === 2 ? '2-crop rotation' : complexity === 3 ? '3-crop rotation' : 'Diverse (4+ crops)'
+      const acres = Number(props.CSBACRES)
+      tooltip
+        .setLatLng(e.latlng)
+        .setContent(
+          `<strong>Field ID:</strong> ${props.CSBID ?? 'Unknown'}<br/>` +
+            `<strong>Acres:</strong> ${Number.isFinite(acres) ? acres.toFixed(2) : 'N/A'}<br/>` +
+            `<strong>Rotation:</strong> ${rotation}`,
+        )
+      map.openTooltip(tooltip)
     }
 
-    if (showCSBLayer) {
-      console.log('[CSB] Adding CSB layers (tile + interactive)')
-      loadCSBTileLayer()
+    createCsbTileLayer({ opacity: 0.7 })
+      .then((created) => {
+        if (cancelled) return
+        csbQueryLayerRef.current = created
+        csbLayerRef.current = created as unknown as L.Layer
+        if (showCSBTileLayerRef.current) created.addTo(map)
+        console.log('[CSB] CSB PMTiles layer loaded')
+      })
+      .catch((error) => console.error('[CSB] Error loading CSB tile layer:', error))
 
-      // Update interactive layer on zoom/pan
-      const handleMapChange = () => {
-        clearTimeout(updateTimeout)
-        updateTimeout = setTimeout(updateInteractiveLayer, 500)
+    map.on('mousemove', handleMouseMove)
+
+    return () => {
+      cancelled = true
+      map.off('mousemove', handleMouseMove)
+      map.closeTooltip(tooltip)
+      clearHover()
+      if (csbLayerRef.current) {
+        map.removeLayer(csbLayerRef.current)
+        csbLayerRef.current = null
+      }
+      csbQueryLayerRef.current = null
+    }
+  }, [showCSBLayer, mapInitialized, mode])
+
+  // Click-to-select a CSB field in browse mode (field attributes + stitched geometry from the CSB tiles)
+  useEffect(() => {
+    if (!mapRef.current || !mapInitialized) return
+    if (mode !== 'browse' || !showCSBLayer) return
+
+    const map = mapRef.current
+
+    // Add click handler for field selection in browse mode
+    const handleMapClick = async (e: L.LeafletMouseEvent) => {
+      if (mode !== 'browse' || isInEditMode) {
+        // Don't select fields while in edit mode
+        return
       }
 
-      map.on('moveend', handleMapChange)
-      map.on('zoomend', handleMapChange)
+      if (map.getZoom() < CSB_MIN_SELECT_ZOOM) {
+        setValidationError(`Zoom in to level ${CSB_MIN_SELECT_ZOOM} or closer to select a field.`)
+        return
+      }
 
-      // Initial load
-      updateInteractiveLayer()
+      setIsSelectingField(true)
+      setValidationError('')
 
-      // Add click handler for field selection in browse mode
-      const handleMapClick = async (e: L.LeafletMouseEvent) => {
-        if (mode !== 'browse' || isInEditMode) {
-          // Don't select fields while in edit mode
-          return
-        }
-
-        setIsSelectingField(true)
-        setValidationError('')
-
-        try {
-          const field = await geeApi.queryFieldAtPoint(e.latlng.lat, e.latlng.lng)
+      try {
+        const field = await getFieldAtPoint(e.latlng.lat, e.latlng.lng)
+        
+        if (field) {
+          console.log('[CSB] Selected field data:', field)
+          setSelectedCSBField(field)
           
-          if (field) {
-            console.log('[CSB] Selected field data:', field)
-            setSelectedCSBField(field)
-            
-            // Remove previous selection layer and vertex markers
-            if (selectedFieldLayerRef.current) {
-              if (editableFieldGroupRef.current) {
-                editableFieldGroupRef.current.clearLayers()
-              }
-              map.removeLayer(selectedFieldLayerRef.current)
-            }
-            vertexMarkersRef.current.forEach(marker => marker.remove())
-            vertexMarkersRef.current = []
-
-            // Convert GeoJSON to Leaflet polygon for editing
-            const coords = (field.geometry as any).coordinates[0]
-            const latlngs = coords.map((coord: number[]) => [coord[1], coord[0]])
-            
-            // Create editable polygon with solid outline
-            const editablePolygon = L.polygon(latlngs, {
-              color: '#3b82f6',
-              weight: 3,
-              fillColor: '#3b82f6',
-              fillOpacity: 0.15,
-            })
-
-            // Add to editable feature group FIRST
+          // Remove previous selection layer and vertex markers
+          if (selectedFieldLayerRef.current) {
             if (editableFieldGroupRef.current) {
-              editableFieldGroupRef.current.addLayer(editablePolygon)
-              console.log('✅ Selected field added to editable group as Leaflet polygon')
-              console.log('✅ Editable layers in group:', editableFieldGroupRef.current.getLayers().length)
-              
-              // Ensure edit control is visible
-              if (editControlRef.current && mapRef.current) {
-                console.log('✅ Edit control exists and should show EDIT LAYERS button')
-              } else {
-                console.warn('⚠️ Edit control not found - may need to refresh')
-              }
-              
-              console.log('✅ Click EDIT LAYERS (pencil icon) in top-right')
-              console.log('💡 Edit handles should appear as small circles at each vertex when editing')
+              editableFieldGroupRef.current.clearLayers()
+            }
+            map.removeLayer(selectedFieldLayerRef.current)
+          }
+          vertexMarkersRef.current.forEach(marker => marker.remove())
+          vertexMarkersRef.current = []
+
+          // Convert GeoJSON to Leaflet polygon for editing
+          const coords = (field.geometry as any).coordinates[0]
+          const latlngs = coords.map((coord: number[]) => [coord[1], coord[0]])
+          
+          // Create editable polygon with solid outline
+          const editablePolygon = L.polygon(latlngs, {
+            color: '#3b82f6',
+            weight: 3,
+            fillColor: '#3b82f6',
+            fillOpacity: 0.15,
+          })
+
+          // Add to editable feature group FIRST
+          if (editableFieldGroupRef.current) {
+            editableFieldGroupRef.current.addLayer(editablePolygon)
+            console.log('✅ Selected field added to editable group as Leaflet polygon')
+            console.log('✅ Editable layers in group:', editableFieldGroupRef.current.getLayers().length)
+            
+            // Ensure edit control is visible
+            if (editControlRef.current && mapRef.current) {
+              console.log('✅ Edit control exists and should show EDIT LAYERS button')
+            } else {
+              console.warn('⚠️ Edit control not found - may need to refresh')
             }
             
-            selectedFieldLayerRef.current = editablePolygon
-
-            // Clear previous vertex markers
-            vertexMarkersRef.current.forEach(marker => marker.remove())
-            vertexMarkersRef.current = []
-
-            // Add vertex markers to show individual vertices (will be hidden during edit mode)
-            latlngs.forEach((latlng: [number, number]) => {
-              const vertexMarker = L.circleMarker(latlng, {
-                radius: 5,
-                fillColor: '#ffffff',
-                color: '#3b82f6',
-                weight: 2,
-                fillOpacity: 1,
-                opacity: 1,
-                interactive: false, // Don't interfere with Leaflet.Draw's handles
-              })
-              vertexMarker.addTo(map)
-              vertexMarkersRef.current.push(vertexMarker)
-            })
-            console.log(`✅ Showing ${latlngs.length} vertices. Click pencil icon to edit - drag handles to move, drag midpoints to add vertices`)
-            
-            // Prevent clicks on selected field from selecting adjacent fields
-            // BUT ONLY when NOT in edit mode
-            editablePolygon.on('click', (e: L.LeafletMouseEvent) => {
-              if (!isInEditMode) {
-                L.DomEvent.stopPropagation(e)
-                console.log('Click on selected field - ignoring (already selected)')
-              }
-            })
-
-            // Fit map to field bounds, then zoom out by 1 level
-            map.fitBounds(editablePolygon.getBounds(), { padding: [50, 50] })
-            setTimeout(() => {
-              const currentZoom = map.getZoom()
-              map.setZoom(currentZoom - 1)
-            }, 100)
-          } else {
-            setValidationError('No field found at this location. Try clicking inside a field boundary.')
+            console.log('✅ Click EDIT LAYERS (pencil icon) in top-right')
+            console.log('💡 Edit handles should appear as small circles at each vertex when editing')
           }
-        } catch (error) {
-          console.error('Error selecting field:', error)
-          setValidationError('Failed to select field. Please try again.')
-        } finally {
-          setIsSelectingField(false)
-        }
-      }
+          
+          selectedFieldLayerRef.current = editablePolygon
 
-      if (mode === 'browse') {
-        map.on('click', handleMapClick)
-        mapClickHandlerRef.current = handleMapClick
-      }
+          // Clear previous vertex markers
+          vertexMarkersRef.current.forEach(marker => marker.remove())
+          vertexMarkersRef.current = []
 
-      return () => {
-        clearTimeout(updateTimeout)
-        map.off('moveend', handleMapChange)
-        map.off('zoomend', handleMapChange)
-        if (mode === 'browse' && mapClickHandlerRef.current) {
-          map.off('click', mapClickHandlerRef.current)
+          // Add vertex markers to show individual vertices (will be hidden during edit mode)
+          latlngs.forEach((latlng: [number, number]) => {
+            const vertexMarker = L.circleMarker(latlng, {
+              radius: 5,
+              fillColor: '#ffffff',
+              color: '#3b82f6',
+              weight: 2,
+              fillOpacity: 1,
+              opacity: 1,
+              interactive: false, // Don't interfere with Leaflet.Draw's handles
+            })
+            vertexMarker.addTo(map)
+            vertexMarkersRef.current.push(vertexMarker)
+          })
+          console.log(`✅ Showing ${latlngs.length} vertices. Click pencil icon to edit - drag handles to move, drag midpoints to add vertices`)
+          
+          // Prevent clicks on selected field from selecting adjacent fields
+          // BUT ONLY when NOT in edit mode
+          editablePolygon.on('click', (e: L.LeafletMouseEvent) => {
+            if (!isInEditMode) {
+              L.DomEvent.stopPropagation(e)
+              console.log('Click on selected field - ignoring (already selected)')
+            }
+          })
+
+          // Fit map to field bounds, then zoom out by 1 level
+          map.fitBounds(editablePolygon.getBounds(), { padding: [50, 50] })
+          setTimeout(() => {
+            const currentZoom = map.getZoom()
+            map.setZoom(currentZoom - 1)
+          }, 100)
+        } else {
+          setValidationError('No field found at this location. Try clicking inside a field boundary.')
         }
-        // Don't remove tile layer here - it's controlled by showCSBTileLayer
-        if (csbGeoJsonLayerRef.current) {
-          map.removeLayer(csbGeoJsonLayerRef.current)
-          csbGeoJsonLayerRef.current = null
-        }
-        // Don't remove selected field layer - it should persist independently of CSB layer toggle
+      } catch (error) {
+        console.error('Error selecting field:', error)
+        setValidationError('Failed to select field. Please try again.')
+      } finally {
+        setIsSelectingField(false)
       }
-    } else {
-      // Remove GeoJSON boundaries if toggled off, but keep tile layer and selected field
-      if (csbGeoJsonLayerRef.current) {
-        map.removeLayer(csbGeoJsonLayerRef.current)
-        csbGeoJsonLayerRef.current = null
-      }
+    }
+
+    map.on('click', handleMapClick)
+    mapClickHandlerRef.current = handleMapClick
+
+    return () => {
+      map.off('click', handleMapClick)
       // Don't remove selected field layer - it should persist independently of CSB layer toggle
     }
   }, [showCSBLayer, mapInitialized, mode, isInEditMode, onFieldSelected, selectedCSBField])
@@ -2276,19 +2354,19 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
     }
 
     // NDVI / Vegetation (GEE)
-    if (activeLayers.includes('ndvi') && assessment?.productivity?.visualization?.mean_ndvi_tile_url) {
-      const tileUrl = assessment.productivity.visualization.mean_ndvi_tile_url
+    const vegetationNdviTileUrl = getOverallProductivityTileUrl('overall-mean-ndvi', assessment, cropProductivity)
+    if (activeLayers.includes('ndvi') && vegetationNdviTileUrl) {
+      const tileUrl = vegetationNdviTileUrl
       const layer = L.tileLayer(tileUrl, { opacity: opacity, attribution: 'Google Earth Engine - NDVI' })
       layer.addTo(mapRef.current)
       layers.push(layer)
       overlayLayersRef.current.push(layer)
     }
 
-    const overallProductivityViz = cropProductivity?.overall_assessment?.visualization || assessment?.productivity?.visualization
-
     // Productivity: Yield Gap (Overall / All Years)
-    if ((activeLayers.includes('overall-yield-gap') || activeLayers.includes('yield-gap')) && overallProductivityViz?.yield_gap_tile_url) {
-      const tileUrl = overallProductivityViz.yield_gap_tile_url
+    const overallYieldGapTileUrl = getOverallProductivityTileUrl('overall-yield-gap', assessment, cropProductivity)
+    if ((activeLayers.includes('overall-yield-gap') || activeLayers.includes('yield-gap')) && overallYieldGapTileUrl) {
+      const tileUrl = overallYieldGapTileUrl
       const layer = L.tileLayer(tileUrl, { opacity: opacity, attribution: 'Google Earth Engine - Yield Gap' })
       layer.addTo(mapRef.current)
       layers.push(layer)
@@ -2296,8 +2374,9 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
     }
 
     // Productivity: Mean NDVI (Overall / All Years)
-    if ((activeLayers.includes('overall-mean-ndvi') || activeLayers.includes('mean-ndvi')) && overallProductivityViz?.mean_ndvi_tile_url) {
-      const tileUrl = overallProductivityViz.mean_ndvi_tile_url
+    const overallMeanNdviTileUrl = getOverallProductivityTileUrl('overall-mean-ndvi', assessment, cropProductivity)
+    if ((activeLayers.includes('overall-mean-ndvi') || activeLayers.includes('mean-ndvi')) && overallMeanNdviTileUrl) {
+      const tileUrl = overallMeanNdviTileUrl
       const layer = L.tileLayer(tileUrl, { opacity: opacity, attribution: 'Google Earth Engine - Mean NDVI' })
       layer.addTo(mapRef.current)
       layers.push(layer)
@@ -2305,8 +2384,9 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
     }
 
     // Productivity: Max NDVI (Overall / All Years)
-    if ((activeLayers.includes('overall-max-ndvi') || activeLayers.includes('max-ndvi')) && overallProductivityViz?.max_ndvi_tile_url) {
-      const tileUrl = overallProductivityViz.max_ndvi_tile_url
+    const overallMaxNdviTileUrl = getOverallProductivityTileUrl('overall-max-ndvi', assessment, cropProductivity)
+    if ((activeLayers.includes('overall-max-ndvi') || activeLayers.includes('max-ndvi')) && overallMaxNdviTileUrl) {
+      const tileUrl = overallMaxNdviTileUrl
       const layer = L.tileLayer(tileUrl, { opacity: opacity, attribution: 'Google Earth Engine - Max NDVI' })
       layer.addTo(mapRef.current)
       layers.push(layer)
@@ -2314,43 +2394,45 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
     }
 
     // Productivity: NCCPI Crop-Specific Layers (from crop-specific endpoint)
-    const nccpiViz = cropProductivity?.soil_productivity?.visualization
-    const legacyNccpiViz = cropProductivity?.soil_productivity?.nccpi_visualization
-
-    if (activeLayers.includes('nccpi-all') && (nccpiViz?.all_crops?.tile_url || legacyNccpiViz?.nccpi_all_tile_url)) {
-      const tileUrl = nccpiViz?.all_crops?.tile_url || legacyNccpiViz?.nccpi_all_tile_url
+    const nccpiAllTileUrl = getNCCPITileUrl('nccpi-all', cropProductivity, assessment)
+    if (activeLayers.includes('nccpi-all') && nccpiAllTileUrl) {
+      const tileUrl = nccpiAllTileUrl
       const layer = L.tileLayer(tileUrl, { opacity: opacity, attribution: 'GEE - NCCPI All Crops' })
       layer.addTo(mapRef.current)
       layers.push(layer)
       overlayLayersRef.current.push(layer)
     }
 
-    if (activeLayers.includes('nccpi-corn') && (nccpiViz?.corn?.tile_url || legacyNccpiViz?.nccpi_corn_tile_url)) {
-      const tileUrl = nccpiViz?.corn?.tile_url || legacyNccpiViz?.nccpi_corn_tile_url
+    const nccpiCornTileUrl = getNCCPITileUrl('nccpi-corn', cropProductivity, assessment)
+    if (activeLayers.includes('nccpi-corn') && nccpiCornTileUrl) {
+      const tileUrl = nccpiCornTileUrl
       const layer = L.tileLayer(tileUrl, { opacity: opacity, attribution: 'GEE - NCCPI Corn' })
       layer.addTo(mapRef.current)
       layers.push(layer)
       overlayLayersRef.current.push(layer)
     }
 
-    if (activeLayers.includes('nccpi-soy') && (nccpiViz?.soybeans?.tile_url || legacyNccpiViz?.nccpi_soy_tile_url)) {
-      const tileUrl = nccpiViz?.soybeans?.tile_url || legacyNccpiViz?.nccpi_soy_tile_url
+    const nccpiSoyTileUrl = getNCCPITileUrl('nccpi-soy', cropProductivity, assessment)
+    if (activeLayers.includes('nccpi-soy') && nccpiSoyTileUrl) {
+      const tileUrl = nccpiSoyTileUrl
       const layer = L.tileLayer(tileUrl, { opacity: opacity, attribution: 'GEE - NCCPI Soybean' })
       layer.addTo(mapRef.current)
       layers.push(layer)
       overlayLayersRef.current.push(layer)
     }
 
-    if (activeLayers.includes('nccpi-sg') && (nccpiViz?.small_grains?.tile_url || legacyNccpiViz?.nccpi_sg_tile_url)) {
-      const tileUrl = nccpiViz?.small_grains?.tile_url || legacyNccpiViz?.nccpi_sg_tile_url
+    const nccpiSmallGrainsTileUrl = getNCCPITileUrl('nccpi-sg', cropProductivity, assessment)
+    if (activeLayers.includes('nccpi-sg') && nccpiSmallGrainsTileUrl) {
+      const tileUrl = nccpiSmallGrainsTileUrl
       const layer = L.tileLayer(tileUrl, { opacity: opacity, attribution: 'GEE - NCCPI Small Grains' })
       layer.addTo(mapRef.current)
       layers.push(layer)
       overlayLayersRef.current.push(layer)
     }
 
-    if (activeLayers.includes('nccpi-cotton') && (nccpiViz?.cotton?.tile_url || legacyNccpiViz?.nccpi_cotton_tile_url)) {
-      const tileUrl = nccpiViz?.cotton?.tile_url || legacyNccpiViz?.nccpi_cotton_tile_url
+    const nccpiCottonTileUrl = getNCCPITileUrl('nccpi-cotton', cropProductivity, assessment)
+    if (activeLayers.includes('nccpi-cotton') && nccpiCottonTileUrl) {
+      const tileUrl = nccpiCottonTileUrl
       const layer = L.tileLayer(tileUrl, { opacity: opacity, attribution: 'GEE - NCCPI Cotton' })
       layer.addTo(mapRef.current)
       layers.push(layer)
@@ -2484,7 +2566,22 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
                   
                   // Show other legends normally
                   otherLayers.forEach(id => {
-                    const layerLegend = id === 'flow-accumulation'
+                    const isContinuousNDVILayer =
+                      id === 'overall-mean-ndvi' ||
+                      id === 'mean-ndvi' ||
+                      id === 'overall-max-ndvi' ||
+                      id === 'max-ndvi'
+
+                    const productivityLegendConfig =
+                      id === 'overall-yield-gap' || id === 'yield-gap' || id === 'overall-mean-ndvi' || id === 'mean-ndvi' || id === 'overall-max-ndvi' || id === 'max-ndvi'
+                        ? getOverallProductivityLegendConfig(
+                            id as 'overall-yield-gap' | 'yield-gap' | 'overall-mean-ndvi' | 'mean-ndvi' | 'overall-max-ndvi' | 'max-ndvi',
+                            assessmentData,
+                            geeData?.cropProductivity
+                          )
+                        : null
+
+                    const layerLegend: any = id === 'flow-accumulation'
                       ? {
                           title: LEGEND_DATA['flow-accumulation'].title,
                           items: getConcentratedFlowLegendItems(assessmentData)
@@ -2526,19 +2623,53 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
                               ? getErosionLegendItems('slope', assessmentData)
                               : getTerrainLegendItems(id as 'slope' | 'elevation' | 'aspect', assessmentData, geeData)
                           }
+                      : (id === 'overall-yield-gap' || id === 'yield-gap' || id === 'overall-mean-ndvi' || id === 'mean-ndvi' || id === 'overall-max-ndvi' || id === 'max-ndvi')
+                        ? {
+                            title: LEGEND_DATA[id].title,
+                            items: getOverallProductivityLegendItems(
+                              id as 'overall-yield-gap' | 'yield-gap' | 'overall-mean-ndvi' | 'mean-ndvi' | 'overall-max-ndvi' | 'max-ndvi',
+                              assessmentData,
+                              geeData?.cropProductivity
+                            ),
+                            continuousConfig: isContinuousNDVILayer ? productivityLegendConfig : null,
+                          }
                         : LEGEND_DATA[id]
 
                     legendElements.push(
                       <div key={id} className="last:mb-0">
                         <h4 className="text-xs font-bold text-gray-800 mb-2 pb-1 border-b border-gray-100">{layerLegend.title}</h4>
-                        <div className="space-y-1.5">
-                          {layerLegend.items.map((item, i) => (
-                            <div key={i} className="flex items-center gap-2">
-                              <span className="w-3 h-3 rounded-full shadow-sm flex-shrink-0" style={{ backgroundColor: item.color, border: '1px solid rgba(0,0,0,0.1)' }}></span>
-                              <span className="text-xs text-gray-600 font-medium leading-tight">{item.label}</span>
+                        {layerLegend.continuousConfig &&
+                        Array.isArray(layerLegend.continuousConfig.palette) &&
+                        layerLegend.continuousConfig.palette.length > 1 &&
+                        Number.isFinite(Number(layerLegend.continuousConfig.min_value ?? layerLegend.continuousConfig.min)) &&
+                        Number.isFinite(Number(layerLegend.continuousConfig.max_value ?? layerLegend.continuousConfig.max)) ? (
+                          <div className="space-y-2">
+                            <div
+                              className="h-3 rounded-full border border-gray-200"
+                              style={{
+                                background: `linear-gradient(to right, ${layerLegend.continuousConfig.palette.join(', ')})`,
+                              }}
+                            />
+                            <div className="flex items-center justify-between text-[11px] font-medium text-gray-600">
+                              <span>{formatLegendValue(Number(layerLegend.continuousConfig.min_value ?? layerLegend.continuousConfig.min))}</span>
+                              <span>{formatLegendValue(Number(layerLegend.continuousConfig.max_value ?? layerLegend.continuousConfig.max))}</span>
                             </div>
-                          ))}
-                        </div>
+                            {layerLegend.continuousConfig.units && (
+                              <div className="text-[11px] text-gray-500 uppercase tracking-wide">
+                                {layerLegend.continuousConfig.units}
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          <div className="space-y-1.5">
+                            {layerLegend.items.map((item, i) => (
+                              <div key={i} className="flex items-center gap-2">
+                                <span className="w-3 h-3 rounded-full shadow-sm flex-shrink-0" style={{ backgroundColor: item.color, border: '1px solid rgba(0,0,0,0.1)' }}></span>
+                                <span className="text-xs text-gray-600 font-medium leading-tight">{item.label}</span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     )
                   })
@@ -2621,6 +2752,7 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
                 onChange={(e) => {
                   const checked = e.target.checked
                   setShowCSBTileLayer(checked)
+                  showCSBTileLayerRef.current = checked
                   // Toggle tile layer visibility
                   if (csbLayerRef.current && mapRef.current) {
                     if (checked) {
@@ -2770,7 +2902,7 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
             {/* Rotation Analysis & Sustainability Metrics */}
             {selectedCSBField.rotation_analysis && selectedCSBField.sustainability_metrics && (
               <div className="mb-4 p-3 rounded-lg" style={{ backgroundColor: '#f0fdf4', border: '1px solid #86efac' }}>
-                <h4 className="font-semibold text-gray-900 text-xs mb-2">Crop Rotation Analysis (2017-2023)</h4>
+                <h4 className="font-semibold text-gray-900 text-xs mb-2">Crop Rotation Analysis (2018-2025)</h4>
                 
                 {/* Sustainability Score */}
                 <div className="mb-3">
@@ -2872,6 +3004,8 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
                     state: selectedCSBField.state,
                     county: selectedCSBField.county,
                     geometry: selectedCSBField.geometry,
+                    // CDL crop code per year from the CSB tiles; used for crop-specific productivity
+                    cropByYear: getCropsByYear(selectedCSBField.properties ?? {}),
                     method: 'csb-selected',
                   })
                 }

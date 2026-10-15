@@ -279,28 +279,8 @@ export interface LSFactorResponse {
 }
 
 // ============================================================================
-// CSB (Common Land Unit) Types
+// CSB (Crop Sequence Boundaries) Types
 // ============================================================================
-
-export interface CSBBounds {
-  type: 'FeatureCollection'
-  features: Array<{
-    type: 'Feature'
-    properties: {
-      clu_id: string
-      acres: number
-      state: string
-      county: string
-      farm_number?: string
-      tract_number?: string
-      field_number?: string
-    }
-    geometry: {
-      type: 'Polygon' | 'MultiPolygon'
-      coordinates: number[][][] | number[][][][]
-    }
-  }>
-}
 
 export interface CSBFieldDetails {
   clu_id: string
@@ -337,26 +317,6 @@ export interface CSBFieldDetails {
     has_nitrogen_fixers: boolean
     unique_crops_count: number
   }
-}
-
-export interface CSBQueryParams {
-  minLon: number
-  minLat: number
-  maxLon: number
-  maxLat: number
-  zoom?: number // Map zoom level (1-20, default: 10)
-  limit?: number // Max features to return (1-5000, default: 1000)
-}
-
-export interface CSBTileUrlRequest {
-  opacity?: number
-  min_complexity?: number
-  max_complexity?: number
-}
-
-export interface CSBTileUrlResponse {
-  tile_url: string
-  description: string
 }
 
 // ============================================================================
@@ -596,6 +556,12 @@ export interface ComprehensiveFieldAssessment {
       max_risk: number
       std_dev: number
       high_risk_area_pct: number
+      mean_slope_pct?: number
+      max_slope_pct?: number
+      slope_pct_mean?: number
+      slope_pct_max?: number
+      p95_slope_pct?: number
+      slope_p95?: number
     }
     risk_levels: Record<string, any>
     visualization: {
@@ -699,6 +665,27 @@ export interface ComprehensiveFieldAssessment {
       mean_ndvi_tile_url: string
       max_ndvi_tile_url: string
       yield_gap_thumbnail_url: string
+      yield_gap_legend?: {
+        min_value: number
+        max_value: number
+        palette: string[]
+        units?: string
+        labels?: string[] | null
+      }
+      mean_ndvi_legend?: {
+        min_value: number
+        max_value: number
+        palette: string[]
+        units?: string
+        labels?: string[] | null
+      }
+      max_ndvi_legend?: {
+        min_value: number
+        max_value: number
+        palette: string[]
+        units?: string
+        labels?: string[] | null
+      }
       nccpi_corn_tile_url?: string
       nccpi_soy_tile_url?: string
       nccpi_sg_tile_url?: string
@@ -779,6 +766,7 @@ export interface ComprehensiveAssessmentRequest {
   wkt: string
   year?: number
   include_visualizations?: boolean
+  include_map_layer?: boolean
 }
 
 export interface CoreAssessmentResponse {
@@ -806,6 +794,34 @@ export interface MultitemporalAssessmentResponse {
       p75_gap_pct: number
       p90_gap_pct: number
     }
+    visualization?: {
+      yield_gap_tile_url?: string
+      mean_ndvi_tile_url?: string
+      max_ndvi_tile_url?: string
+      yield_gap_thumbnail_url?: string
+      yield_gap_legend?: {
+        min_value: number
+        max_value: number
+        palette: string[]
+        units?: string
+        labels?: string[] | null
+      }
+      mean_ndvi_legend?: {
+        min_value: number
+        max_value: number
+        palette: string[]
+        units?: string
+        labels?: string[] | null
+      }
+      max_ndvi_legend?: {
+        min_value: number
+        max_value: number
+        palette: string[]
+        units?: string
+        labels?: string[] | null
+      }
+      description?: string
+    }
     methodology?: string
   }
 }
@@ -816,7 +832,9 @@ export interface MultitemporalAssessmentResponse {
 
 export interface ClimateHistoryRequest {
   wkt: string
-  year?: number // Assessment year context
+  year?: number // Backward-compatible assessment year context
+  start_year?: number
+  end_year?: number
 }
 
 // ============================================================================
@@ -824,8 +842,11 @@ export interface ClimateHistoryRequest {
 // ============================================================================
 
 export interface ProductivityCropSpecificRequest {
+  /** @deprecated Legacy GEE CSB 2017-2023 id; R2 CSB 2018-2025 ids are not resolvable in GEE. Send wkt + crop_by_year. */
   csbid?: string
   wkt?: string
+  /** CDL crop code per year (e.g. from CSB tile attributes); used instead of a CDL lookup inside the polygon */
+  crop_by_year?: Record<number, number>
   start_year?: number
   end_year?: number
 }
@@ -938,7 +959,9 @@ export interface ProductivityCropSpecificResponse {
 
 export interface ClimateHistoryRequest {
   wkt: string
-  year?: number // Assessment year context
+  year?: number // Backward-compatible assessment year context
+  start_year?: number
+  end_year?: number
 }
 
 export interface ClimateHistoryResponse {
@@ -1088,12 +1111,6 @@ export interface GEEAPIError {
   error: string
   detail?: string
   status?: number
-}
-
-export interface CSBTileParams {
-  z: number
-  x: number
-  y: number
 }
 
 // ============================================================================

@@ -2,7 +2,7 @@
 
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
@@ -30,6 +30,10 @@ import DashboardView from '#components/FieldAnalysis/layouts/DashboardView'
 import DetailView, { TAB_LAYER_CONFIG, type TabId } from '#components/FieldAnalysis/layouts/DetailView'
 import { useFieldSSURGO, type ProcessedFieldData } from '#hooks/useFieldSSURGO'
 import { useComprehensiveFieldAssessment } from '#hooks/useComprehensiveFieldAssessment'
+import { getDisplayedTabIds } from '#hooks/useFilteredTabs'
+import { prefetchClimateHistory } from '#hooks/useClimateHistory'
+import { prefetchDroughtAssessment } from '#hooks/useDroughtAssessment'
+import { geoJsonToWkt } from '#utils/geoJsonToWkt'
 import { getLandType } from '@/config/land-types'
 import { getUseCase } from '@/config/use-cases'
 
@@ -49,6 +53,10 @@ interface FieldData {
   name: string
   area: number
   clu_id?: string
+  csb_id?: string
+  csbid?: string
+  cropByYear?: Record<number, number>
+  method?: string
   boundary: any
   soils?: any[]
   cropHistory?: any[]
@@ -78,6 +86,7 @@ export default function FieldAnalysisDetail() {
   const [activeDetailTab, setActiveDetailTab] = useState('soil')
   const [selectedUseCase, setSelectedUseCase] = useState<string | null>(null)
   const [selectedLandType, setSelectedLandType] = useState<string | null>(null)
+  const prefetchKeyRef = useRef<string | null>(null)
   
   // SSURGO integration
   const { fieldData: ssurgoData, loading: ssurgoLoading, error: ssurgoError, queryField } = useFieldSSURGO()
@@ -123,15 +132,10 @@ export default function FieldAnalysisDetail() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fieldId, router.query.useCase])
 
-  // Separate effect to trigger GEE assessment after SSURGO data loads
+  // Trigger GEE assessment as soon as a field boundary is available.
   useEffect(() => {
     const runGeeAssessment = async () => {
-      // Only run if:
-      // 1. We have field data with a boundary
-      // 2. SSURGO data has loaded
-      // 3. We haven't already assessed this field
-      // 4. We're not currently loading SSURGO
-      if (fieldData?.boundary && ssurgoData && !geeAssessed && !ssurgoLoading) {
+      if (fieldData?.boundary && !geeAssessed) {
         console.log('Querying GEE comprehensive assessment...')
         setGeeAssessed(true) // Set flag before calling to prevent duplicates
         try {
@@ -142,7 +146,7 @@ export default function FieldAnalysisDetail() {
           }
           
           // Pass fieldId for better cache management (crop-specific will be lazy loaded)
-          await assessField(geometry, ssurgoData, new Date().getFullYear(), fieldData.id || fieldData.clu_id)
+          await assessField(geometry, ssurgoData || null, new Date().getFullYear(), fieldData.id || fieldData.clu_id)
         } catch (error) {
           console.error('Failed to query GEE assessment:', error)
           setGeeAssessed(false) // Reset flag on error to allow retry
@@ -151,7 +155,102 @@ export default function FieldAnalysisDetail() {
     }
 
     runGeeAssessment()
-  }, [fieldData?.boundary, fieldData?.id, fieldData?.clu_id, ssurgoData, geeAssessed, ssurgoLoading, assessField])
+  }, [fieldData?.boundary, fieldData?.id, fieldData?.clu_id, ssurgoData, geeAssessed, assessField])
+
+  useEffect(() => {
+    const runBackgroundPrefetch = async () => {
+      if (!fieldData?.boundary) {
+        return
+      }
+
+      let geometry: any = fieldData.boundary
+      let wkt: string | undefined
+
+      if (typeof geometry === 'string') {
+        wkt = geometry
+      } else if (geometry?.type === 'Feature' && geometry.geometry) {
+        geometry = geometry.geometry
+      }
+
+      if (!wkt && geometry?.type && geometry?.coordinates) {
+        wkt = geoJsonToWkt(geometry)
+      }
+
+      if (!wkt || !geometry) {
+        return
+      }
+
+      const fieldKey = fieldData.id || fieldData.clu_id || fieldId
+      const tabs = getDisplayedTabIds(selectedUseCase)
+      const prefetchKey = `${fieldKey || 'unknown'}::${selectedUseCase || 'comprehensive'}::${wkt.substring(0, 64)}`
+
+      if (prefetchKeyRef.current === prefetchKey) {
+        return
+      }
+      prefetchKeyRef.current = prefetchKey
+
+      const tasks: Promise<any>[] = []
+
+      // Core + multitemporal (via assessField) are triggered separately above.
+      if (tabs.includes('productivity')) {
+        const isCustomField = fieldData?.method === 'drawn' || 
+          fieldData?.clu_id?.startsWith('custom-') ||
+          fieldData?.id?.startsWith('custom-')
+        const csbId = isCustomField ? undefined : (fieldData?.clu_id || fieldData?.csb_id || fieldData?.csbid)
+
+        tasks.push(
+          assessCropProductivity({
+            csbId,
+            wkt,
+            cropByYear: isCustomField ? undefined : fieldData?.cropByYear,
+            startYear: 2017,
+            endYear: new Date().getFullYear(),
+            fieldId: fieldData?.id || fieldData?.clu_id,
+          })
+        )
+      }
+
+      if (tabs.includes('climate')) {
+        tasks.push(
+          prefetchClimateHistory({
+            wkt,
+            year: new Date().getFullYear(),
+          })
+        )
+      }
+
+      if (tabs.includes('drought')) {
+        tasks.push(
+          prefetchDroughtAssessment({
+            wkt,
+          })
+        )
+      }
+
+      if (tasks.length) {
+        const results = await Promise.allSettled(tasks)
+        const rejected = results.filter((r) => r.status === 'rejected')
+        if (rejected.length) {
+          console.warn(`[FieldAnalysisDetail] Background prefetch completed with ${rejected.length} failed task(s)`)
+        }
+      }
+    }
+
+    runBackgroundPrefetch().catch((error) => {
+      console.warn('[FieldAnalysisDetail] Background prefetch failed:', error)
+    })
+  }, [
+    fieldData?.boundary,
+    fieldData?.id,
+    fieldData?.clu_id,
+    fieldData?.method,
+    fieldData?.csb_id,
+    fieldData?.csbid,
+    fieldData?.cropByYear,
+    fieldId,
+    selectedUseCase,
+    assessCropProductivity,
+  ])
 
   const loadFieldData = async (id: string) => {
     setLoading(true)

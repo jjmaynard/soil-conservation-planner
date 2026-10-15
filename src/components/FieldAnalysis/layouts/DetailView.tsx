@@ -50,7 +50,7 @@ interface DetailViewProps {
   onCSBLayerToggle?: () => void
   onLayerToggle?: (layerId: string) => void
   selectedUseCase?: string | null
-  assessCropProductivity?: (params: { csbId?: string; wkt?: string; startYear?: number; endYear?: number; fieldId?: string }) => Promise<void>
+  assessCropProductivity?: (params: { csbId?: string; wkt?: string; cropByYear?: Record<number, number>; startYear?: number; endYear?: number; fieldId?: string }) => Promise<void>
 }
 
 export type TabId = 'soil' | 'erosion' | 'drainage' | 'productivity' | 'svi' | 'flow' | 'drought' | 'vegetation' | 'terrain' | 'climate' | 'concerns' | 'practices' | 'zones'
@@ -386,6 +386,7 @@ export default function DetailView({
                 fieldId={fieldData?.id || fieldData?.clu_id}
                 ssurgoData={ssurgoData}
                 geeData={geeData}
+                geeLoading={geeLoading}
               />
             )}
 
@@ -422,6 +423,7 @@ export default function DetailView({
                     await assessCropProductivity({
                       csbId,
                       wkt,
+                      cropByYear: isCustomField ? undefined : fieldData?.cropByYear,
                       startYear: 2017,
                       endYear: new Date().getFullYear(),
                       fieldId: fieldData?.id || fieldData?.clu_id
@@ -437,6 +439,7 @@ export default function DetailView({
                 geeData={geeData}
                 geeLoading={geeLoading}
                 geeError={geeError}
+                wkt={getFieldBoundaryWkt()}
               />
             )}
 
@@ -444,6 +447,8 @@ export default function DetailView({
               <ConcentratedFlowAnalysis 
                 fieldId={fieldData?.id || fieldData?.clu_id}
                 geeData={geeData}
+                geeLoading={geeLoading}
+                wkt={getFieldBoundaryWkt()}
               />
             )}
 

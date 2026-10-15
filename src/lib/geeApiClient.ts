@@ -14,11 +14,6 @@ import type {
   RFactorResponse,
   LSFactorRequest,
   LSFactorResponse,
-  CSBBounds,
-  CSBFieldDetails,
-  CSBQueryParams,
-  CSBTileUrlRequest,
-  CSBTileUrlResponse,
   TerrainRequest,
   TerrainResponse,
   SentinelRequest,
@@ -51,6 +46,11 @@ import type {
 export interface GEEClientConfig {
   baseURL?: string
   timeout?: number
+}
+
+interface AssessmentWktRequest {
+  wkt: string
+  year?: number
 }
 
 // ============================================================================
@@ -105,9 +105,6 @@ function handleAPIError(error: unknown): never {
 
 class GEEAPIClient {
   private client: AxiosInstance
-  private fieldDetailsCache: Map<string, { data: CSBFieldDetails; timestamp: number }> = new Map()
-  private boundsCache: Map<string, { data: CSBBounds; timestamp: number }> = new Map()
-  private readonly CACHE_TTL = 5 * 60 * 1000 // 5 minutes
 
   constructor(config: GEEClientConfig = {}) {
     // Use local Next.js API routes as proxy to avoid CORS issues
@@ -299,237 +296,21 @@ class GEEAPIClient {
     }
   }
 
-  // ==========================================================================
-  // CSB (Common Land Unit) Endpoints
-  // ==========================================================================
-
-  /**
-   * Get CSB tile URL template from API
-   */
-  async getCSBTileURL(options: CSBTileUrlRequest = {}): Promise<CSBTileUrlResponse> {
+  async getConcentratedFlowAssessment(request: AssessmentWktRequest): Promise<any> {
     try {
-      const { data } = await this.client.get<CSBTileUrlResponse>('/api/csb/tiles', {
-        params: {
-          opacity: options.opacity || 0.7,
-          min_complexity: options.min_complexity || 1,
-          max_complexity: options.max_complexity || 4,
-        },
-      })
+      const { data } = await this.client.post('/api/assessment/concentrated-flow', request)
       return data
     } catch (error) {
       return handleAPIError(error)
     }
   }
 
-  /**
-   * Get CSB field boundaries within a bounding box
-   */
-  async getCSBBounds(params: CSBQueryParams): Promise<CSBBounds> {
-    // Use the limit parameter with 1000 as default (API default)
-    const limit = params.limit || 1000
-    
-    // Create cache key from bounds parameters
-    const cacheKey = `${params.minLon.toFixed(4)},${params.minLat.toFixed(4)},${params.maxLon.toFixed(4)},${params.maxLat.toFixed(4)},${limit}`
-    
-    // Check cache first
-    const cached = this.boundsCache.get(cacheKey)
-    if (cached && Date.now() - cached.timestamp < this.CACHE_TTL) {
-      console.log('[GEE API] Returning cached bounds data')
-      return cached.data
-    }
-    
-    const maxRetries = 3
-    let lastError: any
-    
-    for (let attempt = 1; attempt <= maxRetries; attempt++) {
-      try {
-        console.log(`[GEE API] Fetching CSB bounds (attempt ${attempt}/${maxRetries}) with limit ${limit}...`)
-        
-        const response = await this.client.get<CSBBounds>('/api/csb/bounds', {
-          params: {
-            min_lon: params.minLon,
-            min_lat: params.minLat,
-            max_lon: params.maxLon,
-            max_lat: params.maxLat,
-            zoom: params.zoom,
-            limit: limit,
-          },
-          timeout: 60000, // 60 second timeout
-        })
-        
-        console.log(`[GEE API] Successfully fetched ${response.data.features?.length || 0} field boundaries`)
-        
-        // Cache the result
-        this.boundsCache.set(cacheKey, {
-          data: response.data,
-          timestamp: Date.now()
-        })
-        
-        return response.data
-      } catch (error) {
-        lastError = error
-        console.warn(`[GEE API] Attempt ${attempt} failed:`, (error as any)?.message)
-        
-        // Don't retry on 4xx errors (client errors)
-        const status = (error as any)?.response?.status
-        if (status && status >= 400 && status < 500) {
-          console.error('[GEE API] Client error, not retrying')
-          return handleAPIError(error)
-        }
-        
-        // Wait before retry (exponential backoff)
-        if (attempt < maxRetries) {
-          const delay = Math.min(1000 * Math.pow(2, attempt - 1), 5000)
-          console.log(`[GEE API] Waiting ${delay}ms before retry...`)
-          await new Promise(resolve => setTimeout(resolve, delay))
-        }
-      }
-    }
-    
-    console.error('[GEE API] All retry attempts failed')
-    return handleAPIError(lastError)
-  }
-
-  /**
-   * Get detailed field information for a specific CSB ID
-   */
-  async getFieldDetails(csbid: string): Promise<CSBFieldDetails> {
+  async getSVIAssessment(request: AssessmentWktRequest): Promise<any> {
     try {
-      // Check cache first
-      const cached = this.fieldDetailsCache.get(csbid)
-      if (cached && Date.now() - cached.timestamp < this.CACHE_TTL) {
-        console.log('[GEE API] Returning cached field details for:', csbid)
-        return cached.data
-      }
-
-      const response = await this.client.get<any>(
-        `/api/csb/field/${csbid}`,
-        { timeout: 10000 } // 10 second timeout for field details
-      )
-      
-      console.log('[GEE API] Raw field details response:', response.data)
-      
-      // Transform API response to match our interface
-      // Backend returns field_id, we use clu_id
-      // Properties may be uppercase (ACRES, STATE, etc.)
-      const data = response.data
-      const props = data.properties || {}
-      
-      const transformedData: CSBFieldDetails = {
-        clu_id: data.field_id || data.clu_id || csbid,
-        acres: props.ACRES || props.acres || data.acres || 0,
-        state: props.STATE || props.STATEFIPS || props.state || data.state || '',
-        county: props.COUNTY || props.CNTY || props.county || data.county || '',
-        farm_number: props.FARM_NUMBER || props.farm_number || data.farm_number,
-        tract_number: props.TRACT_NUMBER || props.tract_number || data.tract_number,
-        field_number: props.FIELD_NUMBER || props.field_number || data.field_number,
-        geometry: data.geometry,
-        centroid: data.centroid || { lat: 0, lng: 0 },
-        properties: data.properties,
-        rotation_analysis: data.rotation_analysis,
-        crop_names: data.crop_names,
-        sustainability_metrics: data.sustainability_metrics,
-      }
-      
-      // Cache the result
-      this.fieldDetailsCache.set(csbid, {
-        data: transformedData,
-        timestamp: Date.now()
-      })
-      
-      return transformedData
+      const { data } = await this.client.post('/api/assessment/svi', request)
+      return data
     } catch (error) {
       return handleAPIError(error)
-    }
-  }
-
-  /**
-   * Query CSB field at a specific point (for click handlers)
-   * Creates a small bounding box around the point
-   */
-  async queryFieldAtPoint(lat: number, lng: number): Promise<CSBFieldDetails | null> {
-    try {
-      // Create small bounding box (approx 100m at mid-latitudes)
-      const buffer = 0.001 // ~111m
-      const bounds = await this.getCSBBounds({
-        minLon: lng - buffer,
-        minLat: lat - buffer,
-        maxLon: lng + buffer,
-        maxLat: lat + buffer,
-        limit: 1,
-      })
-
-      if (bounds.features.length === 0) {
-        return null
-      }
-
-      // Get the first (nearest) field from bounds
-      const feature = bounds.features[0]
-      console.log('[GEE API] Raw feature from bounds:', feature)
-      console.log('[GEE API] Feature properties:', feature.properties)
-
-      // Handle both uppercase (legacy) and lowercase property names from backend
-      const props = feature.properties as any
-      const featureAny = feature as any
-      const fieldId = props.clu_id || props.CSBID || props.CLU_ID || featureAny.id
-      
-      // Build basic field info from bounds response
-      const basicFieldInfo = {
-        clu_id: fieldId || 'unknown',
-        acres: props.acres || props.CSBACRES || props.ACRES || 0,
-        state: props.state || props.STATEFIPS || props.STATE || '',
-        county: props.county || props.CNTY || props.COUNTY || '',
-        farm_number: props.farm_number || props.FARM_NUMBER,
-        tract_number: props.tract_number || props.TRACT_NUMBER,
-        field_number: props.field_number || props.FIELD_NUMBER,
-        geometry: feature.geometry,
-        centroid: {
-          lat: lat,
-          lng: lng,
-        },
-      }
-      
-      // If we have a field ID, get detailed info including rotation analysis
-      if (fieldId && fieldId !== 'unknown') {
-        try {
-          console.log('[GEE API] Fetching detailed field data for:', fieldId)
-          
-          // Set a shorter timeout for field details to avoid long waits
-          const detailedFieldPromise = this.getFieldDetails(fieldId)
-          const timeoutPromise = new Promise<null>((resolve) => 
-            setTimeout(() => resolve(null), 5000) // 5 second max wait
-          )
-          
-          const detailedField = await Promise.race([detailedFieldPromise, timeoutPromise])
-          
-          if (detailedField) {
-            console.log('[GEE API] Received detailed field data:', detailedField)
-            
-            // Merge basic info with detailed rotation data
-            return {
-              ...basicFieldInfo,
-              ...detailedField,
-              // Ensure basic properties aren't overwritten with undefined
-              clu_id: detailedField.clu_id || basicFieldInfo.clu_id,
-              acres: detailedField.acres ?? basicFieldInfo.acres,
-              state: detailedField.state || basicFieldInfo.state,
-              county: detailedField.county || basicFieldInfo.county,
-              geometry: detailedField.geometry || basicFieldInfo.geometry,
-            }
-          } else {
-            console.warn('[GEE API] Field details fetch timed out, using basic info')
-          }
-        } catch (error) {
-          console.warn('[GEE API] Failed to get detailed field data, using basic info:', error)
-          // Fall back to basic info if detailed fetch fails
-        }
-      }
-      
-      // Fallback: return basic field info from bounds
-      return basicFieldInfo
-    } catch (error) {
-      console.error('Error querying field at point:', error)
-      return null
     }
   }
 
@@ -653,9 +434,11 @@ class GEEAPIClient {
       
       if (request.include_visualizations !== undefined) {
         body.include_visualizations = request.include_visualizations
+        // Backward/forward compatibility: some API versions use include_map_layer.
+        body.include_map_layer = request.include_visualizations
       }
 
-      const [coreResponse, multitemporalResponse] = await Promise.all([
+      const [coreResult, multitemporalResult] = await Promise.allSettled([
         this.client.post<CoreAssessmentResponse>(
           '/api/assessment/core',
           body,
@@ -668,44 +451,200 @@ class GEEAPIClient {
         )
       ])
 
-      const core = coreResponse.data
-      const multitemporal = multitemporalResponse.data
+      const core = coreResult.status === 'fulfilled' ? coreResult.value.data : null
+      const multitemporal = multitemporalResult.status === 'fulfilled' ? multitemporalResult.value.data : null
+
+      if (!core && !multitemporal) {
+        const rejectionReason =
+          coreResult.status === 'rejected'
+            ? coreResult.reason
+            : multitemporalResult.status === 'rejected'
+              ? multitemporalResult.reason
+              : new Error('Assessment endpoints returned no data')
+        throw rejectionReason
+      }
+
+      if (!core) {
+        console.warn('[GEE API] Core assessment unavailable; returning multitemporal-only merged assessment')
+      }
+
+      if (!multitemporal) {
+        console.warn('[GEE API] Multitemporal assessment unavailable; returning core-only merged assessment')
+      }
+
+      const emptySoilProductivity = {
+        all_crops: { mean: 0, min: 0, max: 0, std: 0 },
+        corn: { mean: 0, min: 0, max: 0, std: 0 },
+        soybeans: { mean: 0, min: 0, max: 0, std: 0 },
+        small_grains: { mean: 0, min: 0, max: 0, std: 0 },
+        cotton: { mean: 0, min: 0, max: 0, std: 0 },
+        visualization: {
+          all_crops: { tile_url: '', min: 0, max: 1, palette: [] },
+          corn: { tile_url: '', min: 0, max: 1, palette: [] },
+          soybeans: { tile_url: '', min: 0, max: 1, palette: [] },
+          small_grains: { tile_url: '', min: 0, max: 1, palette: [] },
+          cotton: { tile_url: '', min: 0, max: 1, palette: [] },
+        },
+        description: '',
+      }
+
+      const safeCore = core || {
+        assessment_year: body.year,
+        timestamp: new Date().toISOString(),
+        erosion_risk: {
+          statistics: {
+            mean_risk: 0,
+            min_risk: 0,
+            max_risk: 0,
+            std_dev: 0,
+            high_risk_area_pct: 0,
+          },
+          risk_levels: {},
+          visualization: {
+            thumbnail_url: '',
+            tile_url: '',
+            description: '',
+          },
+          methodology: '',
+        },
+        concentrated_flow: {
+          flow_metrics: {
+            channel_density_m_per_ha: 0,
+            convergent_area_pct: 0,
+            high_gully_risk_pct: 0,
+          },
+          twi_stats: { mean: 0, p75: 0, p90: 0 },
+          spi_stats: { mean: 0, max: 0, p90: 0, p95: 0 },
+          visualization: {
+            spi_tile_url: '',
+            twi_tile_url: '',
+            channels_tile_url: '',
+            spi_thumbnail_url: '',
+            description: '',
+          },
+          methodology: '',
+        },
+        ponding: {
+          ponding_metrics: {
+            depression_area_pct: 0,
+            twi_above_12_pct: 0,
+            high_ponding_risk_pct: 0,
+          },
+          twi_stats: { mean: 0, p75: 0, p90: 0 },
+          visualization: {
+            twi_tile_url: '',
+            depressions_tile_url: '',
+            wet_areas_tile_url: '',
+            twi_thumbnail_url: '',
+            description: '',
+          },
+          methodology: '',
+        },
+        drought: {
+          water_balance: {
+            growing_season_precip_mm: 0,
+            growing_season_eto_mm: 0,
+            balance_mm: 0,
+          },
+          drought_indices: {
+            pdsi_mean: 0,
+            pdsi_min: 0,
+          },
+          visualization: {
+            water_deficit_tile_url: '',
+            vpd_tile_url: '',
+            deficit_thumbnail_url: '',
+            description: '',
+          },
+          methodology: '',
+        },
+        soil_productivity: emptySoilProductivity,
+        svi: {
+          svi_metrics: {},
+          visualization: {
+            surface_tile_url: '',
+            subsurface_drained_tile_url: '',
+            subsurface_undrained_tile_url: '',
+            surface_thumbnail_url: '',
+            description: '',
+          },
+          methodology: '',
+        },
+      }
+
+      const safeMultitemporal = multitemporal || {
+        assessment_year: body.year,
+        timestamp: new Date().toISOString(),
+        soil_quality: {
+          productivity_stability: {
+            ndvi_peak_mean: 0,
+            ndvi_peak_std: 0,
+            ndvi_peak_cv: 0,
+            years_analyzed: 0,
+          },
+        },
+        productivity: {
+          productivity_metrics: {
+            ndvi_peak_mean: 0,
+            ndvi_peak_std: 0,
+          },
+          yield_gap: {
+            mean_gap_pct: 0,
+            p75_gap_pct: 0,
+            p90_gap_pct: 0,
+          },
+          visualization: {
+            yield_gap_tile_url: '',
+            mean_ndvi_tile_url: '',
+            max_ndvi_tile_url: '',
+            yield_gap_thumbnail_url: '',
+            yield_gap_legend: undefined,
+            mean_ndvi_legend: undefined,
+            max_ndvi_legend: undefined,
+            description: '',
+          },
+          methodology: '',
+        },
+      }
 
       const productivityVisualization = {
-        yield_gap_tile_url: '',
-        mean_ndvi_tile_url: '',
-        max_ndvi_tile_url: '',
-        yield_gap_thumbnail_url: '',
-        nccpi_corn_tile_url: core.soil_productivity.visualization.corn.tile_url,
-        nccpi_soy_tile_url: core.soil_productivity.visualization.soybeans.tile_url,
-        nccpi_sg_tile_url: core.soil_productivity.visualization.small_grains.tile_url,
-        nccpi_cotton_tile_url: core.soil_productivity.visualization.cotton.tile_url,
-        nccpi_all_tile_url: core.soil_productivity.visualization.all_crops.tile_url,
-        description: core.soil_productivity.description,
+        yield_gap_tile_url: safeMultitemporal.productivity.visualization?.yield_gap_tile_url || '',
+        mean_ndvi_tile_url: safeMultitemporal.productivity.visualization?.mean_ndvi_tile_url || '',
+        max_ndvi_tile_url: safeMultitemporal.productivity.visualization?.max_ndvi_tile_url || '',
+        yield_gap_thumbnail_url: safeMultitemporal.productivity.visualization?.yield_gap_thumbnail_url || '',
+        yield_gap_legend: safeMultitemporal.productivity.visualization?.yield_gap_legend,
+        mean_ndvi_legend: safeMultitemporal.productivity.visualization?.mean_ndvi_legend,
+        max_ndvi_legend: safeMultitemporal.productivity.visualization?.max_ndvi_legend,
+        nccpi_corn_tile_url: safeCore.soil_productivity.visualization.corn.tile_url,
+        nccpi_soy_tile_url: safeCore.soil_productivity.visualization.soybeans.tile_url,
+        nccpi_sg_tile_url: safeCore.soil_productivity.visualization.small_grains.tile_url,
+        nccpi_cotton_tile_url: safeCore.soil_productivity.visualization.cotton.tile_url,
+        nccpi_all_tile_url: safeCore.soil_productivity.visualization.all_crops.tile_url,
+        description: safeMultitemporal.productivity.visualization?.description || safeCore.soil_productivity.description,
       }
 
       const merged: ComprehensiveFieldAssessment = {
-        assessment_year: core.assessment_year || multitemporal.assessment_year,
-        timestamp: core.timestamp || multitemporal.timestamp,
-        erosion_risk: core.erosion_risk,
-        concentrated_flow: core.concentrated_flow,
-        ponding: core.ponding,
-        drought: core.drought,
-        soil_quality: multitemporal.soil_quality,
+        assessment_year: safeCore.assessment_year || safeMultitemporal.assessment_year,
+        timestamp: safeCore.timestamp || safeMultitemporal.timestamp,
+        erosion_risk: safeCore.erosion_risk,
+        concentrated_flow: safeCore.concentrated_flow,
+        ponding: safeCore.ponding,
+        drought: safeCore.drought,
+        soil_quality: safeMultitemporal.soil_quality,
         productivity: {
-          productivity_metrics: multitemporal.productivity.productivity_metrics,
-          yield_gap: multitemporal.productivity.yield_gap,
+          productivity_metrics: safeMultitemporal.productivity.productivity_metrics,
+          yield_gap: safeMultitemporal.productivity.yield_gap,
           nccpi_metrics: {
-            corn_mean: core.soil_productivity.corn.mean,
-            soybean_mean: core.soil_productivity.soybeans.mean,
-            small_grains_mean: core.soil_productivity.small_grains.mean,
-            cotton_mean: core.soil_productivity.cotton.mean,
-            all_crops_mean: core.soil_productivity.all_crops.mean,
+            corn_mean: safeCore.soil_productivity.corn.mean,
+            soybean_mean: safeCore.soil_productivity.soybeans.mean,
+            small_grains_mean: safeCore.soil_productivity.small_grains.mean,
+            cotton_mean: safeCore.soil_productivity.cotton.mean,
+            all_crops_mean: safeCore.soil_productivity.all_crops.mean,
           },
           visualization: productivityVisualization,
-          methodology: multitemporal.productivity.methodology || 'Merged core + multitemporal assessment',
+          methodology: safeMultitemporal.productivity.methodology || 'Merged core + multitemporal assessment',
         },
-        svi: core.svi,
+        svi: safeCore.svi,
       }
 
       return merged
