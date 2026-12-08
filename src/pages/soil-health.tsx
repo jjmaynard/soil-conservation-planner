@@ -176,6 +176,7 @@ export default function SoilHealth() {
             <div className="flex items-center gap-2">
               <Filter className="w-5 h-5 text-text-secondary" />
               <select
+                aria-label="Filter assessments by status"
                 value={filter}
                 onChange={(e) => setFilter(e.target.value as any)}
                 className="form-input px-3 py-2 rounded-lg border border-border bg-surface text-text focus:border-soil-health"

@@ -113,6 +113,8 @@ export default function MapSearch({ onLocationSelect, className = '' }: MapSearc
       {!isExpanded && (
         <button
           onClick={() => setIsExpanded(true)}
+          aria-label="Search location"
+          aria-expanded={false}
           className="shadow-lg hover:shadow-xl transition-all"
           style={{
             backgroundColor: 'rgba(255, 255, 255, 0.95)',
@@ -147,6 +149,7 @@ export default function MapSearch({ onLocationSelect, className = '' }: MapSearc
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
+            aria-label="Search address, city, state, or coordinates"
             placeholder="Search address, city, state, or lat,lng..."
             className="flex-1 outline-none bg-transparent text-sm"
             style={{ color: '#111827' }}
@@ -158,6 +161,7 @@ export default function MapSearch({ onLocationSelect, className = '' }: MapSearc
                 setShowSuggestions(false)
                 setSuggestions([])
               }}
+              aria-label="Clear search"
               className="text-gray-400 hover:text-gray-600 transition-colors"
             >
               <X className="h-4 w-4" />

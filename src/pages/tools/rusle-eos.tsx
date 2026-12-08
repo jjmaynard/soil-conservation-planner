@@ -394,7 +394,7 @@ See RUSLE_GEE_API_TROUBLESHOOTING.md for technical details.`
                   <div className="space-y-2">
                     <input
                       type="date"
-                      value={startDate}
+                      aria-label="Analysis start date" value={startDate}
                       onChange={(e) => setStartDate(e.target.value)}
                       className="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:ring-2"
                       style={{ borderColor: '#BFC4C4', backgroundColor: '#FCFAF6' }}
@@ -403,7 +403,7 @@ See RUSLE_GEE_API_TROUBLESHOOTING.md for technical details.`
                     />
                     <input
                       type="date"
-                      value={endDate}
+                      aria-label="Analysis end date" value={endDate}
                       onChange={(e) => setEndDate(e.target.value)}
                       className="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:ring-2"
                       style={{ borderColor: '#BFC4C4', backgroundColor: '#FCFAF6' }}
@@ -420,7 +420,7 @@ See RUSLE_GEE_API_TROUBLESHOOTING.md for technical details.`
                     Conservation Practice
                   </label>
                   <select
-                    value={selectedPractice.id}
+                    aria-label="Conservation practice" value={selectedPractice.id}
                     onChange={(e) => {
                       const practice = CONSERVATION_PRACTICES.find(p => p.id === e.target.value)
                       if (practice) setSelectedPractice(practice)
@@ -1345,7 +1345,7 @@ function ComprehensiveMapGalleryFullScreen({
       {/* Map Layer Selector */}
       <div className="p-4 border-b border-gray-200">
         <select
-          value={selectedFactorMap}
+          aria-label="Map layer" value={selectedFactorMap}
           onChange={(e) => setSelectedFactorMap(e.target.value as any)}
           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 font-medium"
         >
@@ -1965,7 +1965,7 @@ function ComprehensiveMapGallery({ result, fieldGeometry }: { result: RUSLERespo
           Select Map Layer
         </label>
         <select
-          value={activeMap}
+          aria-label="Map layer" value={activeMap}
           onChange={(e) => setActiveMap(e.target.value as any)}
           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
         >
@@ -2317,7 +2317,7 @@ function AllScenariosExplorerCard({ result }: { result: RUSLEResponse }) {
             Sort by:
           </label>
           <select
-            value={sortBy}
+            aria-label="Sort by" value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
             className="px-3 py-1.5 text-sm border rounded-lg"
             style={{ borderColor: '#BFC4C4', color: '#3E4A4A' }}
