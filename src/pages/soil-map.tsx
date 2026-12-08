@@ -235,13 +235,6 @@ export default function SoilMapPage() {
             </div>
           )}
 
-          {/* Map Search Navigation - Positioned at top center */}
-          {!isSelectMode && (
-            <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-[2000]">
-              <MapSearch onLocationSelect={handleLocationSearch} />
-            </div>
-          )}
-
           {/* Location Confirmation Panel */}
           {isSelectMode && selectedLocation && (
             <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-[2000]">
@@ -280,8 +273,8 @@ export default function SoilMapPage() {
             </div>
           )}
 
-          {/* Map Search Navigation - Positioned at top center */}
-          <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-[2000]">
+          {/* Map Search Navigation - top-right stack below md (clear of the layer panel), top center from md up */}
+          <div className="absolute top-[4.5rem] right-4 md:top-4 md:right-auto md:left-1/2 md:-translate-x-1/2 z-[2000]">
             <MapSearch onLocationSelect={handleLocationSearch} />
           </div>
 
