@@ -177,7 +177,7 @@ export default function LayerControl({
               >
                 <button
                   onClick={() => toggleSection('soil-data')}
-                  className="flex w-full items-center justify-between transition-all duration-200"
+                  className="flex w-full items-center justify-between min-h-11 lg:min-h-0 transition-all duration-200"
                   style={{ 
                     padding: '6px 8px', 
                     backgroundColor: 'transparent',
@@ -233,7 +233,7 @@ export default function LayerControl({
               >
                 <button
                   onClick={() => toggleSection('land-use')}
-                  className="flex w-full items-center justify-between transition-all duration-200"
+                  className="flex w-full items-center justify-between min-h-11 lg:min-h-0 transition-all duration-200"
                   style={{ 
                     padding: '6px 8px', 
                     backgroundColor: 'transparent',
@@ -291,7 +291,7 @@ export default function LayerControl({
               >
                 <button
                   onClick={() => toggleSection('gee-soil')}
-                  className="flex w-full items-center justify-between transition-all duration-200"
+                  className="flex w-full items-center justify-between min-h-11 lg:min-h-0 transition-all duration-200"
                   style={{ 
                     padding: '6px 8px', 
                     backgroundColor: 'transparent',
@@ -347,7 +347,7 @@ export default function LayerControl({
               >
                 <button
                   onClick={() => toggleSection('interpretations')}
-                  className="flex w-full items-center justify-between transition-all duration-200"
+                  className="flex w-full items-center justify-between min-h-11 lg:min-h-0 transition-all duration-200"
                   style={{ 
                     padding: '6px 8px', 
                     backgroundColor: 'transparent',
@@ -403,7 +403,7 @@ export default function LayerControl({
               >
                 <button
                   onClick={() => toggleSection('gee-terrain')}
-                  className="flex w-full items-center justify-between transition-all duration-200"
+                  className="flex w-full items-center justify-between min-h-11 lg:min-h-0 transition-all duration-200"
                   style={{ 
                     padding: '6px 8px', 
                     backgroundColor: 'transparent',
@@ -478,7 +478,7 @@ const LayerItem = ({ layer, onToggle, onOpacityChange, cdlYear, onCdlYearChange 
     }}
   >
     <div className="flex items-center justify-between">
-      <label className="flex flex-1 cursor-pointer items-center gap-2">
+      <label className="flex flex-1 cursor-pointer items-center gap-2 min-h-11 lg:min-h-0">
         <input
           type="checkbox"
           checked={layer.visible}

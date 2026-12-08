@@ -90,7 +90,7 @@ export default function LocationInput({ location, onChange, onSelectFromMap }: L
         <button
           type="button"
           onClick={handleGetCurrentLocation}
-          className="text-sm flex items-center gap-1 transition-colors text-ocean-600 hover:text-ocean-700"
+          className="text-sm flex items-center gap-1 min-h-11 lg:min-h-0 transition-colors text-ocean-600 hover:text-ocean-700"
         >
           <MapPin className="h-4 w-4" />
           Use my current location
@@ -101,7 +101,7 @@ export default function LocationInput({ location, onChange, onSelectFromMap }: L
             <button
               type="button"
               onClick={onSelectFromMap}
-              className="text-sm flex items-center gap-1 transition-colors text-forest-500 hover:text-forest-600"
+              className="text-sm flex items-center gap-1 min-h-11 lg:min-h-0 transition-colors text-forest-500 hover:text-forest-600"
             >
               <Map className="h-4 w-4" />
               Select from Soil Map Explorer
