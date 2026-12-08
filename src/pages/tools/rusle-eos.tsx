@@ -396,7 +396,7 @@ See RUSLE_GEE_API_TROUBLESHOOTING.md for technical details.`
                       type="date"
                       aria-label="Analysis start date" value={startDate}
                       onChange={(e) => setStartDate(e.target.value)}
-                      className="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:ring-2"
+                      className="w-full px-3 py-2 text-base md:text-sm border rounded-lg focus:outline-none focus:ring-2"
                       style={{ borderColor: '#BFC4C4', backgroundColor: '#FCFAF6' }}
                       onFocus={(e) => e.currentTarget.style.boxShadow = '0 0 0 2px #BDD7E5'}
                       onBlur={(e) => e.currentTarget.style.boxShadow = 'none'}
@@ -405,7 +405,7 @@ See RUSLE_GEE_API_TROUBLESHOOTING.md for technical details.`
                       type="date"
                       aria-label="Analysis end date" value={endDate}
                       onChange={(e) => setEndDate(e.target.value)}
-                      className="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:ring-2"
+                      className="w-full px-3 py-2 text-base md:text-sm border rounded-lg focus:outline-none focus:ring-2"
                       style={{ borderColor: '#BFC4C4', backgroundColor: '#FCFAF6' }}
                       onFocus={(e) => e.currentTarget.style.boxShadow = '0 0 0 2px #BDD7E5'}
                       onBlur={(e) => e.currentTarget.style.boxShadow = 'none'}
@@ -425,7 +425,7 @@ See RUSLE_GEE_API_TROUBLESHOOTING.md for technical details.`
                       const practice = CONSERVATION_PRACTICES.find(p => p.id === e.target.value)
                       if (practice) setSelectedPractice(practice)
                     }}
-                    className="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:ring-2"
+                    className="w-full px-3 py-2 text-base md:text-sm border rounded-lg focus:outline-none focus:ring-2"
                     style={{ borderColor: '#BFC4C4', backgroundColor: '#FCFAF6' }}
                     onFocus={(e) => e.currentTarget.style.boxShadow = '0 0 0 2px #BDD7E5'}
                     onBlur={(e) => e.currentTarget.style.boxShadow = 'none'}
@@ -2319,7 +2319,7 @@ function AllScenariosExplorerCard({ result }: { result: RUSLEResponse }) {
           <select
             aria-label="Sort by" value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
-            className="px-3 py-1.5 text-sm border rounded-lg"
+            className="px-3 py-1.5 text-base md:text-sm border rounded-lg"
             style={{ borderColor: '#BFC4C4', color: '#3E4A4A' }}
           >
             <option value="effectiveness">Effectiveness (%)</option>

@@ -151,7 +151,7 @@ export default function MapSearch({ onLocationSelect, className = '' }: MapSearc
             onKeyDown={handleKeyDown}
             aria-label="Search address, city, state, or coordinates"
             placeholder="Search address, city, state, or lat,lng..."
-            className="flex-1 outline-none bg-transparent text-sm"
+            className="flex-1 outline-none bg-transparent text-base md:text-sm"
             style={{ color: '#111827' }}
           />
           {query && (
