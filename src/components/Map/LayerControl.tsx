@@ -111,7 +111,8 @@ export default function LayerControl({
         boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
         border: '1px solid rgba(255, 255, 255, 0.8)',
         zIndex: 1000,
-        minWidth: '280px'
+        // 280px, but leave room for the right-hand map controls on very narrow screens (<360px)
+        minWidth: 'min(280px, calc(100vw - 5rem))'
       }}
     >
       {/* Header */}
@@ -163,7 +164,7 @@ export default function LayerControl({
 
       {/* Layer List */}
       {isExpanded && (
-        <div className="max-h-96 overflow-y-auto p-2" style={{ paddingTop: '6px', paddingBottom: '6px' }}>
+        <div className="max-h-[min(24rem,35dvh)] lg:max-h-96 overflow-y-auto p-2" style={{ paddingTop: '6px', paddingBottom: '6px' }}>
           <div className="space-y-1.5">
             {/* Soil Data - Moved to top */}
             {layers.filter(l => (l.type === 'vector' || l.type === 'wms') && l.id !== 'cdl').length > 0 && (
