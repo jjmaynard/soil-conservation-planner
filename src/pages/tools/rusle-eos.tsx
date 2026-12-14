@@ -640,6 +640,48 @@ interface SplitScreenResultsProps {
   setSelectedFactorMap: (map: 'soil_loss' | 'r' | 'k' | 'ls' | 'c' | 'p') => void
 }
 
+type RUSLEFactorKey = 'r_factor' | 'k_factor' | 'ls_factor' | 'c_factor' | 'p_factor'
+
+const getFirstValidUrl = (...values: Array<unknown>): string | undefined => {
+  for (const value of values) {
+    if (typeof value === 'string' && value.trim().length > 0) {
+      return value
+    }
+  }
+  return undefined
+}
+
+const getSoilLossMapUrl = (result: RUSLEResponse): string | undefined => {
+  const data = result as any
+  return getFirstValidUrl(
+    result.soil_loss_map_url,
+    data.soil_loss?.map_url,
+    data.soil_loss?.tile_url,
+    data.soil_loss?.visualization?.tile_url,
+    data.visualization?.soil_loss?.tile_url,
+    data.factor_maps?.soil_loss,
+    data.factor_maps?.soil_loss_map,
+    data.factor_maps?.soil_loss_rate,
+    data.factor_maps?.a
+  )
+}
+
+const getFactorMapUrl = (result: RUSLEResponse, factorKey: RUSLEFactorKey, shortKey: 'r' | 'k' | 'ls' | 'c' | 'p'): string | undefined => {
+  const data = result as any
+  const factor = data[factorKey]
+
+  return getFirstValidUrl(
+    factor?.map_url,
+    factor?.tile_url,
+    factor?.visualization?.tile_url,
+    data.factor_maps?.[factorKey],
+    data.factor_maps?.[shortKey],
+    data.factor_maps?.[`${shortKey}_factor`],
+    data.factor_maps?.[`${shortKey}_map_url`],
+    data.factor_maps?.[`${shortKey}_tile_url`]
+  )
+}
+
 function SplitScreenResults({ result, fieldAcres, fieldGeometry, selectedFactorMap, setSelectedFactorMap }: SplitScreenResultsProps) {
   // Listen for factor selection events from the interactive equation
   useEffect(() => {
@@ -1141,42 +1183,49 @@ function ComprehensiveMapGalleryFullScreen({
   const tileLayerRef = useRef<LeafletTypes.TileLayer | null>(null)
   const fieldLayerRef = useRef<LeafletTypes.GeoJSON | null>(null)
   const [mapInitialized, setMapInitialized] = useState(false)
+
+  const soilLossMapUrl = getSoilLossMapUrl(result)
+  const rMapUrl = getFactorMapUrl(result, 'r_factor', 'r')
+  const kMapUrl = getFactorMapUrl(result, 'k_factor', 'k')
+  const lsMapUrl = getFactorMapUrl(result, 'ls_factor', 'ls')
+  const cMapUrl = getFactorMapUrl(result, 'c_factor', 'c')
+  const pMapUrl = getFactorMapUrl(result, 'p_factor', 'p')
   
   const maps = [
     {
       id: 'soil_loss' as const,
       name: 'Soil Loss Distribution',
-      url: result.soil_loss_map_url,
+      url: soilLossMapUrl,
       legend: 'Blue = low loss, Red = high loss',
     },
     {
       id: 'r' as const,
       name: 'R-factor (Rainfall)',
-      url: result.r_factor.map_url,
+      url: rMapUrl,
       legend: 'Blue = low erosivity, Red = high erosivity',
     },
     {
       id: 'k' as const,
       name: 'K-factor (Soil)',
-      url: result.k_factor.map_url,
+      url: kMapUrl,
       legend: 'Blue = resistant, Red = erodible',
     },
     {
       id: 'ls' as const,
       name: 'LS-factor (Topography)',
-      url: result.ls_factor.map_url,
+      url: lsMapUrl,
       legend: 'Blue = gentle, Red = steep',
     },
     {
       id: 'c' as const,
       name: 'C-factor (Cover)',
-      url: result.c_factor.map_url,
+      url: cMapUrl,
       legend: 'Green = good cover, Red = bare',
     },
     {
       id: 'p' as const,
       name: 'P-factor (Practice)',
-      url: result.p_factor.map_url,
+      url: pMapUrl,
       legend: 'Blue = effective, Red = none',
     },
   ].filter(map => map.url)
@@ -1473,6 +1522,12 @@ function RUSLEResultsCard({
 // ============================================================================
 
 function RUSLEFactorsCard({ result }: { result: RUSLEResponse }) {
+  const rMapUrl = getFactorMapUrl(result, 'r_factor', 'r')
+  const kMapUrl = getFactorMapUrl(result, 'k_factor', 'k')
+  const lsMapUrl = getFactorMapUrl(result, 'ls_factor', 'ls')
+  const cMapUrl = getFactorMapUrl(result, 'c_factor', 'c')
+  const pMapUrl = getFactorMapUrl(result, 'p_factor', 'p')
+
   const factors = [
     {
       letter: 'R',
@@ -1481,7 +1536,7 @@ function RUSLEFactorsCard({ result }: { result: RUSLEResponse }) {
       unit: '',
       color: 'bg-blue-100 text-blue-800',
       description: result.r_factor.data_source || 'Rainfall erosivity factor',
-      mapUrl: result.r_factor.map_url,
+      mapUrl: rMapUrl,
       stats: result.r_factor.statistics,
     },
     {
@@ -1491,7 +1546,7 @@ function RUSLEFactorsCard({ result }: { result: RUSLEResponse }) {
       unit: '',
       color: 'bg-amber-100 text-amber-800',
       description: result.k_factor.data_source || 'Soil erodibility factor',
-      mapUrl: result.k_factor.map_url,
+      mapUrl: kMapUrl,
       stats: result.k_factor.statistics,
     },
     {
@@ -1501,7 +1556,7 @@ function RUSLEFactorsCard({ result }: { result: RUSLEResponse }) {
       unit: '',
       color: 'bg-green-100 text-green-800',
       description: result.ls_factor.data_source || 'Topographic factor',
-      mapUrl: result.ls_factor.map_url,
+      mapUrl: lsMapUrl,
       stats: result.ls_factor.statistics,
     },
     {
@@ -1511,7 +1566,7 @@ function RUSLEFactorsCard({ result }: { result: RUSLEResponse }) {
       unit: '',
       color: 'bg-emerald-100 text-emerald-800',
       description: result.c_factor.data_source || 'Cover management factor',
-      mapUrl: result.c_factor.map_url,
+      mapUrl: cMapUrl,
       stats: result.c_factor.statistics,
     },
     {
@@ -1521,7 +1576,7 @@ function RUSLEFactorsCard({ result }: { result: RUSLEResponse }) {
       unit: '',
       color: 'bg-purple-100 text-purple-800',
       description: result.p_factor.data_source || 'Conservation practice factor',
-      mapUrl: result.p_factor.map_url,
+      mapUrl: pMapUrl,
       stats: result.p_factor.statistics,
     },
   ]
@@ -1774,47 +1829,54 @@ function ComprehensiveMapGallery({ result, fieldGeometry }: { result: RUSLERespo
   const mapRef = useRef<LeafletTypes.Map | null>(null)
   const tileLayerRef = useRef<LeafletTypes.TileLayer | null>(null)
   const fieldLayerRef = useRef<LeafletTypes.GeoJSON | null>(null)
+
+  const soilLossMapUrl = getSoilLossMapUrl(result)
+  const rMapUrl = getFactorMapUrl(result, 'r_factor', 'r')
+  const kMapUrl = getFactorMapUrl(result, 'k_factor', 'k')
+  const lsMapUrl = getFactorMapUrl(result, 'ls_factor', 'ls')
+  const cMapUrl = getFactorMapUrl(result, 'c_factor', 'c')
+  const pMapUrl = getFactorMapUrl(result, 'p_factor', 'p')
   
   const maps = [
     {
       id: 'soil_loss' as const,
       name: 'Soil Loss Distribution',
-      url: result.soil_loss_map_url,
+      url: soilLossMapUrl,
       description: 'Total annual soil loss (tons/acre/year)',
       legend: 'Blue = low loss, Red = high loss',
     },
     {
       id: 'r' as const,
       name: 'R-factor (Rainfall Erosivity)',
-      url: result.r_factor.map_url,
+      url: rMapUrl,
       description: 'Rainfall erosive power',
       legend: 'Blue = low erosivity, Red = high erosivity',
     },
     {
       id: 'k' as const,
       name: 'K-factor (Soil Erodibility)',
-      url: result.k_factor.map_url,
+      url: kMapUrl,
       description: 'Soil susceptibility to erosion',
       legend: 'Blue = resistant soils, Red = erodible soils',
     },
     {
       id: 'ls' as const,
       name: 'LS-factor (Topography)',
-      url: result.ls_factor.map_url,
+      url: lsMapUrl,
       description: 'Slope length and steepness',
       legend: 'Blue = gentle slopes, Red = steep slopes',
     },
     {
       id: 'c' as const,
       name: 'C-factor (Cover Management)',
-      url: result.c_factor.map_url,
+      url: cMapUrl,
       description: 'Vegetation and crop cover',
       legend: 'Green = good cover, Red = bare soil',
     },
     {
       id: 'p' as const,
       name: 'P-factor (Support Practices)',
-      url: result.p_factor.map_url,
+      url: pMapUrl,
       description: 'Conservation practice effectiveness',
       legend: 'Blue = effective practices, Red = no practices',
     },
