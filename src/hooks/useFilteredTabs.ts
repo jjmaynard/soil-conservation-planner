@@ -22,6 +22,21 @@ const useCaseTabMapping: Record<UseCaseId, TabId[]> = {
   comprehensive: ['soil', 'erosion', 'drainage', 'productivity', 'svi', 'flow', 'drought', 'vegetation', 'terrain', 'climate', 'concerns', 'practices', 'zones']
 }
 
+export function getDisplayedTabIds(selectedUseCase: string | null): TabId[] {
+  // Return all tabs for all use cases until land type/land-use sub models are developed.
+  if (!selectedUseCase) {
+    return useCaseTabMapping.comprehensive
+  }
+
+  return useCaseTabMapping.comprehensive
+
+  // Original filtering logic (commented out for now):
+  // if (selectedUseCase === 'comprehensive') {
+  //   return useCaseTabMapping.comprehensive
+  // }
+  // return useCaseTabMapping[selectedUseCase as UseCaseId] || useCaseTabMapping.comprehensive
+}
+
 export function useFilteredTabs(allTabs: Tab[], selectedUseCase: string | null): Tab[] {
   return useMemo(() => {
     // Return all tabs for all use cases until land type/land-use sub models are developed

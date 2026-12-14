@@ -64,29 +64,31 @@ export const TAB_NARRATIVES: Record<FieldAnalysisTabId, TabNarrative> = {
   },
   erosion: {
     whatThisShows:
-      'Estimated erosion risk and soil loss patterns by combining terrain, slope, and erosivity information with SSURGO and GEE-derived indicators.',
+      'Two complementary erosion views: SSURGO physical soil-loss estimate (T/A/Y) and GEE spatial erosion risk index (0-1, shown as percent).',
     howToInterpret:
-      'Treat high-risk zones as intervention priorities, especially where slope and erosive flow align. Moderate zones often respond to management timing and residue cover.',
+      'Use SSURGO to judge baseline loss versus tolerable soil loss (T), then use GEE to see how much of the field is spatially concentrated in higher-risk zones.',
     decisionSupportValue:
       'Supports conservation planning, compliance documentation, and practice selection such as contouring, reduced tillage, strip cropping, or cover crop placement.',
     practicalExample:
-      'Before fall tillage, a field scientist identifies a severe-risk shoulder slope and recommends splitting management: no-till with cover on the shoulder and standard operations on lower-risk portions.',
+      'Before fall tillage, a field scientist sees SSURGO erosion near tolerance and GEE high-risk clusters on shoulder slopes, then assigns no-till with cover to those zones while keeping standard operations in lower-risk areas.',
     properties: [
-      { name: 'Average Risk Score', expectedRange: '0-10 index', meaning: 'Overall erosion risk intensity for the field.', interpretation: 'Scores above 5 indicate meaningful management risk and elevated conservation need.' },
+      { name: 'SSURGO Average Erosion', expectedRange: 'T/A/Y', meaning: 'Estimated annual soil loss from soil/slope context.', interpretation: 'Values approaching or exceeding tolerable soil loss indicate stronger long-term degradation risk.' },
+      { name: 'SSURGO Tolerable Soil Loss (T)', expectedRange: 'Typically 1-5 T/A/Y', meaning: 'Benchmark annual loss threshold for sustained productivity.', interpretation: 'If estimated erosion exceeds T, conservation action urgency rises.' },
+      { name: 'GEE Average Risk Score', expectedRange: '0-1 (display as % and x/1.00)', meaning: 'Normalized field-level erosion risk intensity from spatial analysis.', interpretation: 'Higher values indicate broader or stronger erosion pressure; values at or above 0.50 indicate elevated concern.' },
       { name: 'High-Risk Area Percent', expectedRange: '0-100%', meaning: 'Portion of field mapped as high erosion risk.', interpretation: 'Higher percentages indicate broader intervention need, not just isolated hotspots.' },
       { name: 'Mean Slope %', expectedRange: '0-30%+', meaning: 'Terrain steepness contributing to erosive force.', interpretation: 'Slope amplifies runoff energy and can shift priorities from nutrient to structural practices.' },
       { name: 'K-Factor', expectedRange: 'Approx. 0.02-0.7', meaning: 'Soil erodibility susceptibility.', interpretation: 'Higher K values increase sediment detachment risk under similar rainfall/runoff.' },
       { name: 'Mean T Value', expectedRange: 'Typically 1-5 T/A/Y', meaning: 'Estimated tolerable annual soil loss benchmark.', interpretation: 'If observed risk suggests loss beyond T, long-term productivity decline risk rises.' }
     ],
     synthesisGuide: [
-      'Use risk score for overall urgency, then use high-risk area percent to size intervention scope.',
-      'Explain high-risk patches by combining slope and K-factor context.',
-      'Validate whether likely losses exceed tolerable soil loss (T) before selecting practices.'
+      'Read SSURGO first for physical erosion context (T/A/Y vs T), then read GEE for spatial concentration and intervention footprint.',
+      'Use GEE percent + high-risk area to estimate urgency and scope, not as a direct soil-loss rate.',
+      'Explain hotspots by combining slope and K-factor context, then select zone-appropriate practices.'
     ],
     decisionRules: [
-      { condition: 'Average risk score > 5 or high-risk area > 15%', action: 'Initiate conservation action plan with residue and runoff controls.' },
+      { condition: 'SSURGO average erosion >= T or GEE average risk >= 0.50 (50%) or high-risk area > 15%', action: 'Initiate conservation action plan with residue and runoff controls.' },
       { condition: 'High-risk area > 30%', action: 'Prioritize structural practices and zone-specific operations immediately.' },
-      { condition: 'Moderate score with localized hotspots', action: 'Target only hotspot corridors first and monitor response next season.' }
+      { condition: 'Moderate GEE risk with localized hotspots', action: 'Target hotspot corridors first and monitor next season response.' }
     ]
   },
   drainage: {

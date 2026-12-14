@@ -2,26 +2,100 @@ import { useState, useCallback, useEffect, useRef } from 'react'
 import { geeApi } from '@/lib/geeApiClient'
 import type { ClimateHistoryRequest, ClimateHistoryResponse } from '@/types/geeApi'
 
-const CACHE_TTL_MS = 30 * 60 * 1000
-const climateHistoryCache = new Map<string, { data: ClimateHistoryResponse; timestamp: number }>()
+const CACHE_DURATION_HOURS = 24
+const CACHE_KEY_PREFIX = 'climate_history_'
 const climateHistoryInFlight = new Map<string, Promise<ClimateHistoryResponse>>()
 
 function getClimateHistoryCacheKey(wkt?: string, year?: number): string {
-  return `${wkt || ''}::${year || 'default'}`
+  return `${CACHE_KEY_PREFIX}${wkt || ''}::${year || 'default'}`
+}
+
+function getClimateYearRange(year?: number): { start_year: number; end_year: number } {
+  if (!year) {
+    return { start_year: 2010, end_year: 2024 }
+  }
+
+  return {
+    start_year: Math.max(2008, year - 14),
+    end_year: year,
+  }
 }
 
 function getCachedClimateHistory(cacheKey: string): ClimateHistoryResponse | null {
-  const cached = climateHistoryCache.get(cacheKey)
-  if (!cached) {
+  if (typeof window === 'undefined') return null
+
+  try {
+    const cached = localStorage.getItem(cacheKey)
+    if (!cached) return null
+
+    const { data, timestamp } = JSON.parse(cached)
+    const now = Date.now()
+    const ageHours = (now - timestamp) / (1000 * 60 * 60)
+
+    if (ageHours < CACHE_DURATION_HOURS) {
+      return data
+    }
+
+    localStorage.removeItem(cacheKey)
+    return null
+  } catch (error) {
+    console.error('Failed to read climate history cache:', error)
     return null
   }
+}
 
-  if (Date.now() - cached.timestamp > CACHE_TTL_MS) {
-    climateHistoryCache.delete(cacheKey)
-    return null
+function setCachedClimateHistory(cacheKey: string, data: ClimateHistoryResponse) {
+  if (typeof window === 'undefined') return
+
+  try {
+    const cacheEntry = { data, timestamp: Date.now() }
+    localStorage.setItem(cacheKey, JSON.stringify(cacheEntry))
+  } catch (error) {
+    console.error('Failed to cache climate history:', error)
+    try {
+      Object.keys(localStorage).forEach((key) => {
+        if (key.startsWith(CACHE_KEY_PREFIX) && key !== cacheKey) {
+          localStorage.removeItem(key)
+        }
+      })
+      localStorage.setItem(cacheKey, JSON.stringify({ data, timestamp: Date.now() }))
+    } catch {
+      console.warn('Unable to cache climate history - localStorage may be full')
+    }
+  }
+}
+
+export async function prefetchClimateHistory(options: { wkt?: string; year?: number }): Promise<void> {
+  if (!options.wkt) {
+    return
   }
 
-  return cached.data
+  const cacheKey = getClimateHistoryCacheKey(options.wkt, options.year)
+  const cached = getCachedClimateHistory(cacheKey)
+  if (cached) {
+    return
+  }
+
+  const inFlightRequest = climateHistoryInFlight.get(cacheKey)
+  if (inFlightRequest) {
+    await inFlightRequest
+    return
+  }
+
+  const request: ClimateHistoryRequest = {
+    wkt: options.wkt,
+    ...getClimateYearRange(options.year),
+  }
+
+  const requestPromise = geeApi.getClimateHistory(request)
+  climateHistoryInFlight.set(cacheKey, requestPromise)
+
+  try {
+    const result = await requestPromise
+    setCachedClimateHistory(cacheKey, result)
+  } finally {
+    climateHistoryInFlight.delete(cacheKey)
+  }
 }
 
 interface UseClimateHistoryOptions {
@@ -80,7 +154,7 @@ export function useClimateHistory(options: UseClimateHistoryOptions): UseClimate
     try {
       const request: ClimateHistoryRequest = {
         wkt: options.wkt,
-        year: options.year,
+        ...getClimateYearRange(options.year),
       }
 
       console.log('[useClimateHistory] Fetching climate history')
@@ -88,10 +162,7 @@ export function useClimateHistory(options: UseClimateHistoryOptions): UseClimate
       climateHistoryInFlight.set(cacheKey, requestPromise)
 
       const result = await requestPromise
-      climateHistoryCache.set(cacheKey, {
-        data: result,
-        timestamp: Date.now()
-      })
+      setCachedClimateHistory(cacheKey, result)
       setData(result)
     } catch (err) {
       console.error('Error fetching climate history:', err)

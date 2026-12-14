@@ -445,9 +445,30 @@ export default function VegetationMonitoring({ fieldId, geeData, wkt }: Vegetati
     )
   }
 
-  // Show loading state while waiting for GEE data or initial timeseries
-  // This prevents the "No Data" flash while data is silently loading
-  if (wkt && (!geeData?.geeAssessment || (!displayedData && timeseriesLoading))) {
+  const fallbackNdviValues = (allTimeseriesData || [])
+    .map((d: any) => Number(d.ndvi))
+    .filter((v: number) => Number.isFinite(v))
+
+  const fallbackNdviMean = fallbackNdviValues.length
+    ? fallbackNdviValues.reduce((sum: number, value: number) => sum + value, 0) / fallbackNdviValues.length
+    : 0
+
+  const fallbackNdviStd = fallbackNdviValues.length
+    ? Math.sqrt(
+        fallbackNdviValues.reduce((sum: number, value: number) => {
+          const diff = value - fallbackNdviMean
+          return sum + (diff * diff)
+        }, 0) / fallbackNdviValues.length
+      )
+    : 0
+
+  const fallbackYearsAnalyzed = new Set(
+    (allTimeseriesData || []).map((d: any) => new Date(d.date).getFullYear())
+  ).size
+
+  // Show full-tab loading only when we have neither multitemporal summary
+  // nor sentinel timeseries data available yet.
+  if (wkt && !geeData?.geeAssessment && !displayedData && timeseriesLoading) {
     return (
       <div className="flex flex-col items-center justify-center py-12">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600 mb-4"></div>
@@ -456,7 +477,7 @@ export default function VegetationMonitoring({ fieldId, geeData, wkt }: Vegetati
     )
   }
 
-  if (!geeData?.geeAssessment) {
+  if (!displayedData && !timeseriesLoading && !historyLoading && !geeData?.geeAssessment) {
     return (
       <div className="text-center py-8">
         <Activity className="w-12 h-12 mx-auto mb-3 text-gray-400" />
@@ -467,17 +488,17 @@ export default function VegetationMonitoring({ fieldId, geeData, wkt }: Vegetati
   }
 
   // Fallback to GEE Assessment data if local calculation isn't ready
-  const productivity = geeData.geeAssessment.productivity
-  const stability = geeData.geeAssessment.soil_quality.productivity_stability
+  const productivity = geeData?.geeAssessment?.productivity
+  const stability = geeData?.geeAssessment?.soil_quality?.productivity_stability
   
   // Use custom metrics if available, otherwise API defaults
-  const ndviMean = customMetrics?.ndviMean ?? productivity?.productivity_metrics?.ndvi_peak_mean ?? 0
-  const ndviStd = customMetrics?.ndviStd ?? productivity?.productivity_metrics?.ndvi_peak_std ?? 0
-  const ndviCV = customMetrics?.ndviCV ?? stability?.ndvi_peak_cv ?? 0
+  const ndviMean = customMetrics?.ndviMean ?? productivity?.productivity_metrics?.ndvi_peak_mean ?? fallbackNdviMean
+  const ndviStd = customMetrics?.ndviStd ?? productivity?.productivity_metrics?.ndvi_peak_std ?? fallbackNdviStd
+  const ndviCV = customMetrics?.ndviCV ?? stability?.ndvi_peak_cv ?? (ndviMean > 0 ? ndviStd / ndviMean : 0)
   const intraAnnualCV = customMetrics?.intraAnnualCV ?? 0
   const withinFieldCV = customMetrics?.withinFieldCV ?? apiWithinFieldVariability?.spatial_cv_median ?? null
   const hasWithinFieldMetric = withinFieldCV !== null && Number.isFinite(withinFieldCV)
-  const yearsAnalyzed = customMetrics?.yearsAnalyzed ?? stability?.years_analyzed ?? 0
+  const yearsAnalyzed = customMetrics?.yearsAnalyzed ?? stability?.years_analyzed ?? fallbackYearsAnalyzed
   
   // Calculate Fractional Vegetation Cover (FVC) from NDVI
   // FVC = ((NDVI - NDVI_soil) / (NDVI_veg - NDVI_soil))^2
