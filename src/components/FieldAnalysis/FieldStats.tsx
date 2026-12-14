@@ -49,7 +49,7 @@ export default function FieldStats({ fieldData, ssurgoData }: FieldStatsProps) {
             <TrendingUp className="w-4 h-4" style={{ color: '#16a34a' }} />
           </div>
           <div className="text-2xl font-bold" style={{ color: '#14532d' }}>
-            {Number(stats.totalArea || 0).toFixed(1)} <span className="text-base font-normal">acres</span>
+            {Math.round(Number(stats.totalArea || 0)).toLocaleString()} <span className="text-base font-normal">acres</span>
           </div>
         </div>
 

@@ -193,7 +193,7 @@ export default function HybridFieldAnalysis() {
               <div>
                 <h1 className="text-2xl font-bold">{fieldData.name}</h1>
                 <p className="text-sm opacity-90">
-                  {fieldData.area} acres • CSB: {fieldData.clu_id}
+                  {Math.round(Number(fieldData.area ?? fieldData.acres ?? 0)).toLocaleString()} acres • CSB: {fieldData.clu_id}
                 </p>
               </div>
             </div>

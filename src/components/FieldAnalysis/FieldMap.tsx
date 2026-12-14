@@ -1722,7 +1722,7 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
         .setLatLng(e.latlng)
         .setContent(
           `<strong>Field ID:</strong> ${props.CSBID ?? 'Unknown'}<br/>` +
-            `<strong>Acres:</strong> ${Number.isFinite(acres) ? acres.toFixed(2) : 'N/A'}<br/>` +
+            `<strong>Acres:</strong> ${Number.isFinite(acres) ? Math.round(acres).toLocaleString() : 'N/A'}<br/>` +
             `<strong>Rotation:</strong> ${rotation}`,
         )
       map.openTooltip(tooltip)
@@ -2889,7 +2889,7 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
               <div>
                 <span className="text-gray-600 text-xs">Area:</span>
                 <div className="text-xl font-bold" style={{ color: '#16a34a' }}>
-                  {selectedCSBField.acres != null ? selectedCSBField.acres.toFixed(2) : 'N/A'} <span className="text-sm font-normal">acres</span>
+                  {selectedCSBField.acres != null ? Math.round(selectedCSBField.acres).toLocaleString() : 'N/A'} <span className="text-sm font-normal">acres</span>
                 </div>
               </div>
               <div>
@@ -3083,7 +3083,7 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
               <div>
                 <span className="text-gray-600 text-xs">Total Area:</span>
                 <div className="text-2xl font-bold" style={{ color: '#16a34a' }}>
-                  {polygonArea.toFixed(2)} <span className="text-sm font-normal">acres</span>
+                  {Math.round(polygonArea).toLocaleString()} <span className="text-sm font-normal">acres</span>
                 </div>
               </div>
               <div className="text-right">
