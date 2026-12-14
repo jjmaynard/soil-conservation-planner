@@ -3294,7 +3294,12 @@ const MapUnitInterpretations = ({ latitude, longitude }: MapUnitInterpretationsP
                   {assessment.erosion_risk.risk_class} Risk
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-sm mt-2">
-                  <div><span className="text-gray-600">Score:</span> <span className="font-medium">{formatNumber(assessment.erosion_risk.erosion_risk_score, 2)}</span></div>
+                  <div>
+                    <span className="text-gray-600">Score:</span>{' '}
+                    <span className="font-medium">
+                      {formatNumber(assessment.erosion_risk.erosion_risk_score * 100, 0)}% ({formatNumber(assessment.erosion_risk.erosion_risk_score, 2)} / 1.00)
+                    </span>
+                  </div>
                   <div><span className="text-gray-600">Slope:</span> <span className="font-medium">{formatNumber(assessment.erosion_risk.slope_degrees, 1)}°</span></div>
                   <div><span className="text-gray-600">Stream Power:</span> <span className="font-medium">{formatNumber(assessment.erosion_risk.stream_power_index, 0)}</span></div>
                   <div><span className="text-gray-600">K-Factor:</span> <span className="font-medium">{formatNumber(assessment.erosion_risk.k_factor_erodibility, 3)}</span></div>

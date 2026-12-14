@@ -5,69 +5,119 @@
 import { useState, useEffect, useCallback } from 'react'
 import { Droplets, AlertTriangle, Info } from 'lucide-react'
 import type { EnhancedFieldData } from '#hooks/useComprehensiveFieldAssessment'
+import { geeApi } from '#lib/geeApiClient'
+
+const flowTabCache = new Map<string, any>()
+const flowInFlight = new Map<string, Promise<any | null>>()
 
 interface ConcentratedFlowProps {
   fieldId: string
   geeData?: EnhancedFieldData | null
+  wkt?: string
+  geeLoading?: boolean
 }
 
-export default function ConcentratedFlowAnalysis({ fieldId, geeData }: ConcentratedFlowProps) {
+export default function ConcentratedFlowAnalysis({ fieldId, geeData, wkt, geeLoading = false }: ConcentratedFlowProps) {
   const [flowData, setFlowData] = useState<any>(null)
   const [loading, setLoading] = useState(true)
+
+  const getCacheKey = () => `${fieldId || 'unknown'}::${wkt || 'no-wkt'}::${new Date().getFullYear()}`
+
+  const mapFlowToState = (flow: any) => ({
+    channelDensity: flow.flow_metrics?.channel_density_m_per_ha || 0,
+    gullyRiskPct: flow.flow_metrics?.high_gully_risk_pct || 0,
+    convergentAreaPct: flow.flow_metrics?.convergent_area_pct || 0,
+    spiMean: flow.spi_stats?.mean || 0,
+    spiMax: flow.spi_stats?.max || 0,
+    spiP90: flow.spi_stats?.p90 || 0,
+    twiMean: flow.twi_stats?.mean || 0,
+    twiP90: flow.twi_stats?.p90 || 0,
+    methodology: flow.methodology || '',
+    visualization: flow.visualization,
+    hasData: true,
+  })
 
   const loadFlowData = useCallback(async () => {
     setLoading(true)
     try {
+      const cacheKey = getCacheKey()
+      const cachedFlow = flowTabCache.get(cacheKey)
+      if (cachedFlow) {
+        setFlowData(cachedFlow)
+        return
+      }
+
       if (geeData?.geeAssessment?.concentrated_flow) {
         const flow = geeData.geeAssessment.concentrated_flow
-        
-        setFlowData({
-          channelDensity: flow.flow_metrics.channel_density_m_per_ha,
-          gullyRiskPct: flow.flow_metrics.high_gully_risk_pct,
-          convergentAreaPct: flow.flow_metrics.convergent_area_pct,
-          spiMean: flow.spi_stats.mean,
-          spiMax: flow.spi_stats.max,
-          spiP90: flow.spi_stats.p90,
-          twiMean: flow.twi_stats.mean,
-          twiP90: flow.twi_stats.p90,
-          methodology: flow.methodology || '',
-          visualization: flow.visualization,
-          hasData: true,
-        })
-      } else {
-        // Try session storage
-        const stored = sessionStorage.getItem('comprehensiveFieldAssessment')
-        if (stored) {
-          const parsed = JSON.parse(stored) as EnhancedFieldData
-          if (parsed.geeAssessment?.concentrated_flow) {
-            const flow = parsed.geeAssessment.concentrated_flow
-            
-            setFlowData({
-              channelDensity: flow.flow_metrics.channel_density_m_per_ha,
-              gullyRiskPct: flow.flow_metrics.high_gully_risk_pct,
-              convergentAreaPct: flow.flow_metrics.convergent_area_pct,
-              spiMean: flow.spi_stats.mean,
-              spiMax: flow.spi_stats.max,
-              spiP90: flow.spi_stats.p90,
-              twiMean: flow.twi_stats.mean,
-              twiP90: flow.twi_stats.p90,
-              methodology: flow.methodology || '',
-              visualization: flow.visualization,
-              hasData: true,
-            })
+        const hasMeaningfulMetrics =
+          !!flow?.methodology ||
+          Object.keys(flow?.flow_metrics || {}).length > 0
+
+        if (hasMeaningfulMetrics) {
+          const mapped = mapFlowToState(flow)
+          flowTabCache.set(cacheKey, mapped)
+          setFlowData(mapped)
+          return
+        }
+      }
+
+      // Try session storage
+      const stored = sessionStorage.getItem('comprehensiveFieldAssessment')
+      if (stored) {
+        const parsed = JSON.parse(stored) as EnhancedFieldData
+        if (parsed.geeAssessment?.concentrated_flow) {
+          const flow = parsed.geeAssessment.concentrated_flow
+          const hasMeaningfulMetrics =
+            !!flow?.methodology ||
+            Object.keys(flow?.flow_metrics || {}).length > 0
+
+          if (hasMeaningfulMetrics) {
+            const mapped = mapFlowToState(flow)
+            flowTabCache.set(cacheKey, mapped)
+            setFlowData(mapped)
             return
           }
         }
-        
-        setFlowData({ hasData: false })
       }
+
+      // If comprehensive is still loading, wait before trying direct endpoint fallback.
+      if (geeLoading) {
+        return
+      }
+
+      if (wkt) {
+        let request = flowInFlight.get(cacheKey)
+        if (!request) {
+          request = geeApi
+            .getConcentratedFlowAssessment({ wkt, year: new Date().getFullYear() })
+            .then((flow) => {
+              if (flow?.flow_metrics && Object.keys(flow.flow_metrics).length > 0) {
+                return mapFlowToState(flow)
+              }
+              return null
+            })
+            .finally(() => {
+              flowInFlight.delete(cacheKey)
+            })
+          flowInFlight.set(cacheKey, request)
+        }
+
+        const mapped = await request
+        if (mapped) {
+          flowTabCache.set(cacheKey, mapped)
+          setFlowData(mapped)
+          return
+        }
+      }
+      
+      setFlowData({ hasData: false })
     } catch (error) {
       console.error('Error loading concentrated flow data:', error)
       setFlowData({ hasData: false })
     } finally {
       setLoading(false)
     }
-  }, [geeData])
+  }, [fieldId, geeData, wkt, geeLoading])
 
   useEffect(() => {
     loadFlowData()

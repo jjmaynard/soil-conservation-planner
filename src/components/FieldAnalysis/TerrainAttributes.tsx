@@ -24,10 +24,21 @@ export default function TerrainAttributes({ fieldId, geeData }: TerrainAttribute
   const erosion = geeData.geeAssessment.erosion_risk
   const flow = geeData.geeAssessment.concentrated_flow
   const ponding = geeData.geeAssessment.ponding
+  const erosionStats = erosion?.statistics as any
 
-  // Erosion statistics with defensive null checks
-  const meanSlope = erosion?.statistics?.mean_risk ?? 0
-  const maxSlope = erosion?.statistics?.max_risk ?? 0
+  // Terrain slope metrics should use slope percent fields, not erosion risk scores.
+  const meanSlope =
+    erosionStats?.mean_slope_pct ??
+    erosionStats?.slope_pct_mean ??
+    null
+
+  const maxSlope =
+    erosionStats?.max_slope_pct ??
+    erosionStats?.slope_pct_max ??
+    erosionStats?.p95_slope_pct ??
+    erosionStats?.slope_p95 ??
+    null
+
   const highRiskPct = erosion?.statistics?.high_risk_area_pct ?? 0
 
   // Flow metrics with defensive null checks
@@ -90,11 +101,15 @@ export default function TerrainAttributes({ fieldId, geeData }: TerrainAttribute
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="p-4 rounded-lg border border-gray-200 bg-white">
             <div className="text-xs text-gray-600 mb-1">Average Slope</div>
-            <div className="text-2xl font-bold text-gray-900">{meanSlope.toFixed(1)}%</div>
+            <div className="text-2xl font-bold text-gray-900">
+              {meanSlope !== null ? `${meanSlope.toFixed(1)}%` : '--'}
+            </div>
           </div>
           <div className="p-4 rounded-lg border border-gray-200 bg-white">
             <div className="text-xs text-gray-600 mb-1">Maximum Slope</div>
-            <div className="text-2xl font-bold text-gray-900">{maxSlope.toFixed(1)}%</div>
+            <div className="text-2xl font-bold text-gray-900">
+              {maxSlope !== null ? `${maxSlope.toFixed(1)}%` : '--'}
+            </div>
           </div>
           <div className="p-4 rounded-lg border border-gray-200 bg-white">
             <div className="text-xs text-gray-600 mb-1">High Risk Area</div>

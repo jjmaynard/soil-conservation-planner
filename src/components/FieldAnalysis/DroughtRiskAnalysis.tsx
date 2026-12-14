@@ -59,41 +59,89 @@ export default function DroughtRiskAnalysis({ fieldId, wkt, geeData }: DroughtRi
 
   const { current_status, conditions_by_timeframe, technical_indices, conservation_impacts } = data
 
+  const getSeverityStyles = (severity: string) => {
+    const value = severity.toLowerCase()
+    if (value.includes('extreme') || value.includes('severe')) {
+      return {
+        badge: 'bg-red-100 text-red-800 border-red-200',
+        accent: 'from-red-500/15 via-orange-500/10 to-transparent',
+      }
+    }
+    if (value.includes('moderate') || value.includes('dry')) {
+      return {
+        badge: 'bg-amber-100 text-amber-800 border-amber-200',
+        accent: 'from-amber-500/15 via-yellow-500/10 to-transparent',
+      }
+    }
+    return {
+      badge: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+      accent: 'from-emerald-500/15 via-cyan-500/10 to-transparent',
+    }
+  }
+
+  const getTrendStyles = (trend: string) => {
+    if (trend === 'Improving') return 'bg-emerald-100 text-emerald-800 border-emerald-200'
+    if (trend === 'Worsening') return 'bg-amber-100 text-amber-800 border-amber-200'
+    return 'bg-gray-100 text-gray-700 border-gray-200'
+  }
+
+  const getAgreementStyles = (value: string) => {
+    const text = value.toLowerCase()
+    if (text.includes('extreme') || text.includes('severe')) {
+      return 'bg-red-50 text-red-700 border-red-200'
+    }
+    if (text.includes('moderate') || text.includes('dry')) {
+      return 'bg-amber-50 text-amber-700 border-amber-200'
+    }
+    return 'bg-emerald-50 text-emerald-700 border-emerald-200'
+  }
+
+  const severityStyles = getSeverityStyles(current_status.severity)
+
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
       {/* Current Status Header */}
-      <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm relative overflow-hidden">
+        <div className={`absolute inset-0 bg-gradient-to-br ${severityStyles.accent} pointer-events-none`} />
         <div className="absolute top-0 right-0 p-4 opacity-10">
-          <CloudRain className="w-24 h-24" />
+          <CloudRain className="w-28 h-28" />
         </div>
-        
-        <div className="grid md:grid-cols-3 gap-6 relative z-10">
+
+        <div className="grid md:grid-cols-3 gap-5 p-6 relative z-10">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-3 mb-2">
-              <h2 className="text-3xl font-bold text-gray-900">{current_status.severity}</h2>
-              <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                current_status.trend === 'Improving' ? 'bg-green-100 text-green-700' : 
-                current_status.trend === 'Worsening' ? 'bg-amber-100 text-amber-700' : 'bg-gray-100 text-gray-700'
-              }`}>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-gray-500 mb-2">Current Drought Assessment</div>
+
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <h2 className={`text-2xl md:text-3xl font-bold px-3 py-1.5 rounded-xl border ${severityStyles.badge}`}>
+                {current_status.severity}
+              </h2>
+              <span className={`px-2.5 py-1 rounded-full text-xs font-semibold border ${getTrendStyles(current_status.trend)}`}>
                 Trend: {current_status.trend}
               </span>
             </div>
-            <p className="text-gray-700 text-lg leading-relaxed">{current_status.summary}</p>
-            <div className="mt-4 text-sm text-gray-500 flex items-center gap-2">
+
+            <div className="rounded-xl border border-gray-200 bg-white/80 backdrop-blur-sm px-4 py-3 mb-3">
+              <p className="text-gray-700 text-base md:text-lg leading-relaxed">{current_status.summary}</p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-600">
               <Info className="w-4 h-4" />
-              <span>Confidence Level: <strong>{current_status.confidence}</strong></span>
-              <span className="mx-2">•</span>
+              <span>
+                Confidence:
+                <span className="ml-1 px-2 py-0.5 rounded-full bg-white border border-gray-200 text-gray-800 font-semibold">{current_status.confidence}</span>
+              </span>
+              <span>•</span>
               <span>Updated: {data.metadata.last_updated}</span>
             </div>
           </div>
-          
-          <div className="bg-gray-50 rounded-lg p-4 border border-gray-100">
-             <h3 className="text-sm font-semibold text-gray-900 mb-3 uppercase tracking-wide">Index Agreement</h3>
-             <div className="space-y-2">
+
+          <div className="bg-white/90 rounded-xl p-4 border border-gray-200">
+             <h3 className="text-xs font-semibold text-gray-500 mb-3 uppercase tracking-[0.12em]">Index Agreement</h3>
+             <div className="space-y-2.5">
                {Object.entries(current_status.index_agreement).map(([key, value]) => (
-                 <div key={key} className="flex justify-between items-center text-sm">
-                   <span className="text-gray-600">{key.replace('_', ' ')}</span>
-                   <span className="font-medium text-gray-900">{value}</span>
+                 <div key={key} className="flex justify-between items-center gap-2 text-sm">
+                   <span className="text-gray-600 font-medium">{key.replace('_', ' ')}</span>
+                   <span className={`font-semibold text-xs px-2 py-1 rounded-full border ${getAgreementStyles(value)}`}>{value}</span>
                  </div>
                ))}
              </div>

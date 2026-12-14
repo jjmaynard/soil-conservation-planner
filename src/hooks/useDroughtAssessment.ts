@@ -2,27 +2,95 @@ import { useState, useCallback, useEffect } from 'react'
 import { geeApi } from '@/lib/geeApiClient'
 import type { DroughtAssessmentResponse, DroughtAssessmentRequest } from '@/types/drought'
 
-const CACHE_TTL_MS = 30 * 60 * 1000
-const droughtAssessmentCache = new Map<string, { data: DroughtAssessmentResponse; timestamp: number }>()
+const CACHE_DURATION_HOURS = 24
+const CACHE_KEY_PREFIX = 'drought_assessment_'
 const droughtAssessmentInFlight = new Map<string, Promise<DroughtAssessmentResponse>>()
 
 function getDroughtCacheKey(wkt: string, date?: string): string {
   const effectiveDate = date || new Date().toISOString().split('T')[0]
-  return `${wkt}::${effectiveDate}`
+  return `${CACHE_KEY_PREFIX}${wkt}::${effectiveDate}`
 }
 
 function getCachedDroughtAssessment(cacheKey: string): DroughtAssessmentResponse | null {
-  const cached = droughtAssessmentCache.get(cacheKey)
-  if (!cached) {
+  if (typeof window === 'undefined') return null
+
+  try {
+    const cached = localStorage.getItem(cacheKey)
+    if (!cached) return null
+
+    const { data, timestamp } = JSON.parse(cached)
+    const now = Date.now()
+    const ageHours = (now - timestamp) / (1000 * 60 * 60)
+
+    if (ageHours < CACHE_DURATION_HOURS) {
+      return data
+    }
+
+    localStorage.removeItem(cacheKey)
+    return null
+  } catch (error) {
+    console.error('Failed to read drought assessment cache:', error)
     return null
   }
+}
 
-  if (Date.now() - cached.timestamp > CACHE_TTL_MS) {
-    droughtAssessmentCache.delete(cacheKey)
-    return null
+function setCachedDroughtAssessment(cacheKey: string, data: DroughtAssessmentResponse) {
+  if (typeof window === 'undefined') return
+
+  try {
+    const cacheEntry = { data, timestamp: Date.now() }
+    localStorage.setItem(cacheKey, JSON.stringify(cacheEntry))
+  } catch (error) {
+    console.error('Failed to cache drought assessment:', error)
+    try {
+      Object.keys(localStorage).forEach((key) => {
+        if (key.startsWith(CACHE_KEY_PREFIX) && key !== cacheKey) {
+          localStorage.removeItem(key)
+        }
+      })
+      localStorage.setItem(cacheKey, JSON.stringify({ data, timestamp: Date.now() }))
+    } catch {
+      console.warn('Unable to cache drought assessment - localStorage may be full')
+    }
+  }
+}
+
+export async function prefetchDroughtAssessment(options: {
+  wkt?: string
+  date?: string
+}): Promise<void> {
+  if (!options.wkt) {
+    return
   }
 
-  return cached.data
+  const cacheKey = getDroughtCacheKey(options.wkt, options.date)
+  const cached = getCachedDroughtAssessment(cacheKey)
+  if (cached) {
+    return
+  }
+
+  const inFlightRequest = droughtAssessmentInFlight.get(cacheKey)
+  if (inFlightRequest) {
+    await inFlightRequest
+    return
+  }
+
+  const request: DroughtAssessmentRequest = {
+    wkt: options.wkt,
+    date: options.date || new Date().toISOString().split('T')[0],
+    include_technical: true,
+    auto_adjust_date: true,
+  }
+
+  const requestPromise = geeApi.getDroughtAssessment(request)
+  droughtAssessmentInFlight.set(cacheKey, requestPromise)
+
+  try {
+    const result = await requestPromise
+    setCachedDroughtAssessment(cacheKey, result)
+  } finally {
+    droughtAssessmentInFlight.delete(cacheKey)
+  }
 }
 
 interface UseDroughtAssessmentOptions {
@@ -80,10 +148,7 @@ export function useDroughtAssessment(options: UseDroughtAssessmentOptions) {
       droughtAssessmentInFlight.set(cacheKey, requestPromise)
 
       const result = await requestPromise
-      droughtAssessmentCache.set(cacheKey, {
-        data: result,
-        timestamp: Date.now()
-      })
+      setCachedDroughtAssessment(cacheKey, result)
       setData(result)
     } catch (err) {
       console.error('Error fetching drought assessment:', err)
@@ -107,7 +172,11 @@ export function useDroughtAssessment(options: UseDroughtAssessmentOptions) {
   }, [cacheKey, options.wkt])
 
   useEffect(() => {
-    if (options.autoFetch && options.wkt && !data && !loading && !error) {
+    if (!options.autoFetch || !options.wkt || loading || error) {
+      return
+    }
+
+    if (!data) {
       fetchDroughtData()
     }
   }, [options.autoFetch, options.wkt, fetchDroughtData, data, loading, error])

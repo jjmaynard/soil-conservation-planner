@@ -106,10 +106,19 @@ export default function ProductivityAnalysis({ fieldId, geeData, onLoadCropSpeci
           }
         }
       } else {
-        // Show loading state - don't use cached session storage to avoid stale data
-        console.log('No current field data - showing loading state')
-        // Keep loading true while waiting for data
-        setProductivityData({ hasData: false, loading: true })
+        console.log('No comprehensive data yet - attempting direct crop-specific load')
+        if (onLoadCropSpecific && !loadingCropSpecific) {
+          setLoadingCropSpecific(true)
+          try {
+            await onLoadCropSpecific()
+          } catch (error) {
+            console.error('Failed to load crop-specific data before comprehensive data:', error)
+          }
+          setLoadingCropSpecific(false)
+        }
+
+        setProductivityData({ hasData: false, waitingForAssessment: true })
+        setLoading(false)
       }
     } catch (error) {
       console.error('Error loading productivity data:', error)
@@ -132,7 +141,11 @@ export default function ProductivityAnalysis({ fieldId, geeData, onLoadCropSpeci
       <div className="text-center py-8">
         <BarChart3 className="w-12 h-12 mx-auto mb-2 text-gray-400" />
         <p className="text-sm text-gray-600">Productivity data not available</p>
-        <p className="text-xs text-gray-500 mt-1">Select a field to analyze</p>
+        <p className="text-xs text-gray-500 mt-1">
+          {productivityData?.waitingForAssessment
+            ? 'Waiting for field assessment data to finish loading.'
+            : 'Select a field to analyze'}
+        </p>
       </div>
     )
   }
