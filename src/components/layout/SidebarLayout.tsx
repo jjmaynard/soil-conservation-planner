@@ -155,10 +155,10 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
       >
         {/* Sidebar Header */}
         <div className="flex-shrink-0" style={{ borderBottom: '1px solid var(--color-forest-500)' }}>
-          <div className="h-20 flex items-center justify-between px-4">
+          <div className="h-20 flex items-center justify-between gap-2 px-4">
             {sidebarOpen ? (
               <>
-                <Link href="/" className="flex items-center space-x-2">
+                <Link href="/" className="flex items-center space-x-2 min-h-11">
                   <div className="bg-white bg-opacity-20 rounded-lg p-1.5">
                     <Image src="/nrcs.png" alt="NRCS logo" width={20} height={20} className="w-5 h-5" priority />
                   </div>
@@ -169,6 +169,13 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
                     </span>
                   </div>
                 </Link>
+                <button
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-2 rounded-lg transition-colors lg:hidden flex items-center justify-center min-w-[44px] min-h-[44px]"
+                  aria-label="Close menu"
+                >
+                  <X className="w-5 h-5" />
+                </button>
                 <button
                   onClick={() => setSidebarOpen(false)}
                   className="p-2 rounded-lg transition-colors hidden lg:block min-w-[44px] min-h-[44px]"
@@ -224,7 +231,7 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
               {sidebarOpen ? (
                 <button
                   onClick={() => toggleSection(section.title)}
-                  className="w-full px-4 py-2.5 mb-1 flex items-center justify-between text-xs font-bold uppercase tracking-wider transition-all rounded-lg mx-2"
+                  className="w-[calc(100%-1rem)] min-h-11 lg:min-h-0 px-4 py-2.5 mb-2 lg:mb-1 flex items-center justify-between text-xs font-bold uppercase tracking-wider transition-all rounded-lg mx-2"
                   style={{ 
                     color: 'var(--color-forest-200)',
                     backgroundColor: 'rgba(255, 255, 255, 0.05)'
@@ -251,7 +258,7 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
 
               {/* Section Items */}
               {(sidebarOpen ? expandedSections.has(section.title) : true) && (
-                <ul className="space-y-1.5 px-2">
+                <ul className="space-y-2 lg:space-y-1.5 px-2">
                   {section.items.map((item) => {
                     const isActive =
                       router.pathname === item.path ||
@@ -261,7 +268,7 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
                       <li key={item.path}>
                         <Link
                           href={item.path}
-                          className="group relative flex items-center px-3 py-3 rounded-lg transition-all duration-200"
+                          className="group relative flex items-center min-h-11 px-3 py-3 rounded-lg transition-all duration-200"
                           style={{
                             backgroundColor: isActive ? 'rgba(255, 255, 255, 0.15)' : 'transparent',
                             color: isActive ? 'white' : 'var(--color-forest-100)',
@@ -324,11 +331,11 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
         </nav>
 
         {/* Sidebar Footer */}
-        <div className="flex-shrink-0 p-4" style={{ borderTop: '2px solid rgba(255, 255, 255, 0.1)' }}>
+        <div className="flex-shrink-0 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]" style={{ borderTop: '2px solid rgba(255, 255, 255, 0.1)' }}>
           {/* Back to Dashboard - Enhanced button style */}
           <Link
             href="/"
-            className={`flex items-center ${sidebarOpen ? 'space-x-3 px-4' : 'justify-center'} py-3 rounded-lg transition-all duration-200 font-medium`}
+            className={`flex items-center min-h-11 ${sidebarOpen ? 'space-x-3 px-4' : 'justify-center'} py-3 rounded-lg transition-all duration-200 font-medium`}
             style={{ 
               backgroundColor: 'rgba(255, 255, 255, 0.15)',
               color: 'white',
@@ -367,7 +374,7 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
             <Menu className="w-6 h-6 text-text" />
           </button>
 
-          <Link href="/" className="flex items-center space-x-2">
+          <Link href="/" className="flex items-center space-x-2 min-h-11">
             <div className="rounded-lg p-1.5 bg-forest-500">
               <Image src="/nrcs.png" alt="NRCS logo" width={20} height={20} className="w-5 h-5" priority />
             </div>

@@ -121,7 +121,7 @@ export default function Breadcrumbs() {
             ) : (
               <Link
                 href={crumb.path}
-                className="transition-colors flex items-center text-slate-600 hover:text-forest-500"
+                className="transition-colors flex items-center min-h-11 lg:min-h-0 text-slate-600 hover:text-forest-500"
                 style={{ color: 'var(--color-slate-600)' }}
                 onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-forest-500)'}
                 onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-slate-600)'}
