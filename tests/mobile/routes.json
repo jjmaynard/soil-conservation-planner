@@ -1,0 +1,19 @@
+[
+  {"path": "/", "name": "home", "auth": false},
+  {"path": "/soil-map", "name": "soil-map", "auth": false},
+  {"path": "/conservation", "name": "conservation", "auth": false},
+  {"path": "/conservation/planning-wizard", "name": "planning-wizard", "auth": false},
+  {"path": "/field-analysis", "name": "field-analysis", "auth": false},
+  {"path": "/land-use", "name": "land-use", "auth": false},
+  {"path": "/reports", "name": "reports", "auth": false},
+  {"path": "/soil-health", "name": "soil-health", "auth": false},
+  {"path": "/suitability", "name": "suitability", "auth": false},
+  {"path": "/suitability/crop-suitability", "name": "crop-suitability", "auth": false},
+  {"path": "/tools", "name": "tools", "auth": false},
+  {"path": "/tools/nutrient-calc", "name": "nutrient-calc", "auth": false},
+  {"path": "/tools/rusle2", "name": "rusle2-redirect", "auth": false},
+  {"path": "/tools/rusle-eos", "name": "rusle-eos", "auth": false},
+  {"path": "/field-analysis/[fieldId]", "name": "field-analysis-detail", "auth": true, "note": "needs a real fieldId; untested"},
+  {"path": "/field-analysis/hybrid/[fieldId]", "name": "field-analysis-hybrid", "auth": true, "note": "needs a real fieldId; untested"},
+  {"path": "/soil-health/assessment/[fieldId]", "name": "soil-health-assessment", "auth": true, "note": "needs a real fieldId; untested"}
+]
