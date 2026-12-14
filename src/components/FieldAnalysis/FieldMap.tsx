@@ -1133,7 +1133,7 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
   const [isEditingBoundary, setIsEditingBoundary] = useState(false)
   const csbLayerRef = useRef<L.Layer | null>(null)
   const csbQueryLayerRef = useRef<CsbTileLayer | null>(null) // Same layer, typed for feature queries
-  const showCSBTileLayerRef = useRef(true)
+  const csbVisibilityRef = useRef({ boundaries: showCSBLayer, rotation: true })
   const csbHoverLayerRef = useRef<L.GeoJSON | null>(null) // Highlight polygon for the hovered CSB field
   const csbHoverIdRef = useRef<string | null>(null)
   const selectedFieldLayerRef = useRef<L.Polygon | null>(null) // Selected field as editable polygon
@@ -1641,11 +1641,26 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
     }
   }, [mode, mapInitialized, onFieldSelected, selectedCSBField])
 
-  // CSB field boundary layer: 2018-2025 CSB vector tiles (PMTiles on Cloudflare R2),
-  // filled by crop-rotation complexity, with a hover tooltip read from the loaded tiles.
+  // "Field Boundaries" and "Rotation History" share one tile layer: redraw it when either changes.
+  // Declared before the effect that creates the layer so it sees current values.
+  useEffect(() => {
+    // The same object is held by the tile layer's paint rules, so update it in place
+    csbVisibilityRef.current.boundaries = showCSBLayer
+    csbVisibilityRef.current.rotation = showCSBTileLayer
+    csbQueryLayerRef.current?.rerenderTiles()
+    if (!showCSBLayer && csbHoverLayerRef.current) {
+      mapRef.current?.removeLayer(csbHoverLayerRef.current)
+      csbHoverLayerRef.current = null
+      csbHoverIdRef.current = null
+    }
+  }, [showCSBLayer, showCSBTileLayer])
+
+  // CSB layer: 2018-2025 CSB vector tiles (PMTiles on Cloudflare R2), present while either
+  // toggle is on, with a hover tooltip read from the loaded tiles.
+  const showCsbTiles = showCSBLayer || showCSBTileLayer
   useEffect(() => {
     if (!mapRef.current || !mapInitialized) return
-    if (mode !== 'browse' || !showCSBLayer) return // Only show CSB layer in browse/selection mode
+    if (mode !== 'browse' || !showCsbTiles) return // Only show CSB layer in browse/selection mode
 
     const map = mapRef.current
     let cancelled = false
@@ -1667,7 +1682,7 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
 
       const tileLayer = csbQueryLayerRef.current
       const props =
-        tileLayer && showCSBTileLayerRef.current && map.getZoom() >= CSB_MIN_DISPLAY_ZOOM
+        tileLayer && map.getZoom() >= CSB_MIN_DISPLAY_ZOOM
           ? queryCsbPropsAt(tileLayer, e.latlng.lat, e.latlng.lng)
           : null
       if (!props) {
@@ -1678,11 +1693,11 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
 
       // Highlight the hovered field's boundary (geometry comes from the cached z12 tiles)
       const hoverId = String(props.CSBID)
-      if (hoverId !== csbHoverIdRef.current) {
+      if (csbVisibilityRef.current.boundaries && hoverId !== csbHoverIdRef.current) {
         csbHoverIdRef.current = hoverId
         getFieldAtPoint(e.latlng.lat, e.latlng.lng)
           .then((field) => {
-            if (cancelled || csbHoverIdRef.current !== hoverId) return
+            if (cancelled || csbHoverIdRef.current !== hoverId || !csbVisibilityRef.current.boundaries) return
             if (!field) {
               csbHoverIdRef.current = null // allow a retry on the next mouse move
               return
@@ -1713,12 +1728,12 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
       map.openTooltip(tooltip)
     }
 
-    createCsbTileLayer({ opacity: 0.7 })
+    createCsbTileLayer({ opacity: 0.7, visibility: csbVisibilityRef.current })
       .then((created) => {
         if (cancelled) return
         csbQueryLayerRef.current = created
         csbLayerRef.current = created as unknown as L.Layer
-        if (showCSBTileLayerRef.current) created.addTo(map)
+        created.addTo(map)
         console.log('[CSB] CSB PMTiles layer loaded')
       })
       .catch((error) => console.error('[CSB] Error loading CSB tile layer:', error))
@@ -1736,7 +1751,7 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
       }
       csbQueryLayerRef.current = null
     }
-  }, [showCSBLayer, mapInitialized, mode])
+  }, [showCsbTiles, mapInitialized, mode])
 
   // Click-to-select a CSB field in browse mode (field attributes + stitched geometry from the CSB tiles)
   useEffect(() => {
@@ -2749,19 +2764,7 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
               <input
                 type="checkbox"
                 checked={showCSBTileLayer}
-                onChange={(e) => {
-                  const checked = e.target.checked
-                  setShowCSBTileLayer(checked)
-                  showCSBTileLayerRef.current = checked
-                  // Toggle tile layer visibility
-                  if (csbLayerRef.current && mapRef.current) {
-                    if (checked) {
-                      mapRef.current.addLayer(csbLayerRef.current)
-                    } else {
-                      mapRef.current.removeLayer(csbLayerRef.current)
-                    }
-                  }
-                }}
+                onChange={(e) => setShowCSBTileLayer(e.target.checked)}
                 className="w-5 h-5 rounded"
                 style={{ accentColor: '#3b82f6' }}
               />

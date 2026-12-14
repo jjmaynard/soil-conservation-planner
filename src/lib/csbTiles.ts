@@ -23,24 +23,43 @@ export interface CsbTileFeatureProps {
   [key: string]: unknown
 }
 
+/** Which parts of the CSB layer are drawn. Read on every tile render. */
+export interface CsbVisibility {
+  boundaries: boolean
+  rotation: boolean
+}
+
 /**
- * Create the Leaflet CSB layer, filled by crop-rotation complexity
- * (1 red monoculture ... 4+ blue diverse rotation).
+ * Create the Leaflet CSB layer: field outlines, plus a fill by crop-rotation
+ * complexity (1 red monoculture ... 4+ blue diverse rotation).
+ * The two are toggled independently: mutate `visibility`, then call `rerenderTiles()`.
  * Imports protomaps-leaflet lazily so nothing runs during SSR.
  */
-export async function createCsbTileLayer(options: { opacity?: number } = {}) {
-  const { leafletLayer, PolygonSymbolizer } = await import('protomaps-leaflet')
+export async function createCsbTileLayer(options: { opacity?: number; visibility: CsbVisibility }) {
+  const { leafletLayer, LineSymbolizer, PolygonSymbolizer } = await import('protomaps-leaflet')
   const fillOpacity = options.opacity ?? 0.6
+  const { visibility } = options
 
   const paintRules: PaintRule[] = [
     {
       dataLayer: 'csb',
       minzoom: CSB_MIN_DISPLAY_ZOOM,
+      filter: () => visibility.rotation,
       symbolizer: new PolygonSymbolizer({
         fill: (_z, f) => ROTATION_COLORS[getRotationComplexity((f?.props ?? {}) as Record<string, unknown>)],
         opacity: fillOpacity,
-        stroke: '#1f2937',
-        width: 0.6,
+        perFeature: true,
+      }),
+    },
+    {
+      dataLayer: 'csb',
+      minzoom: CSB_MIN_DISPLAY_ZOOM,
+      filter: () => visibility.boundaries,
+      symbolizer: new LineSymbolizer({
+        // Dark outlines vanish on imagery, so use orange when there is no fill
+        color: () => (visibility.rotation ? '#1f2937' : '#FF6B35'),
+        width: () => (visibility.rotation ? 0.6 : 1.2),
+        opacity: 0.8,
         perFeature: true,
       }),
     },
