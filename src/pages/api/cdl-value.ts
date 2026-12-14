@@ -100,7 +100,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     console.log(`[CDL Value Proxy] Fetching: ${apiUrl.toString()}`)
 
     const controller = new AbortController()
-    const timeoutId = setTimeout(() => controller.abort(), 30000) // 30 second timeout
+    const timeoutId = setTimeout(() => controller.abort(), 10000) // 10 second timeout - fail fast so callers can detect an outage quickly
 
     try {
       const response = await fetch(apiUrl.toString(), {
@@ -120,17 +120,23 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         console.error(`[CDL Value Proxy] HTTP ${response.status}: ${response.statusText}`)
         console.error(`[CDL Value Proxy] Error body:`, errorText.substring(0, 200))
 
-        // Check if it's a "no data" error (location outside CDL coverage/service area)
+        // Genuine "no data" (location outside CDL coverage) vs. a real service
+        // outage need to be distinguishable, so callers can stop retrying on outage
+        // instead of treating every subsequent year the same way.
         if (errorText.includes('Failed to get value') || errorText.includes('No data')) {
           console.log(
             `[CDL Value Proxy] No CDL data available for year ${year} at this location. Returning 0.`,
           )
-          // Return empty result instead of error, using XML structure expected by front end
           res.setHeader('Content-Type', 'text/xml')
           return res.status(200).send('<Result>0</Result>') // 0 = No Data
         }
 
-        throw new Error(`CropScape API error: ${response.status} ${response.statusText}`)
+        console.error(`[CDL Value Proxy] CropScape service error for year ${year}`)
+        res.setHeader('Content-Type', 'application/json')
+        return res.status(503).json({
+          error: 'CropScape service unavailable',
+          details: `HTTP ${response.status} ${response.statusText}`,
+        })
       }
 
       // Get the XML response
@@ -147,9 +153,17 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       clearTimeout(timeoutId)
       if (fetchError.name === 'AbortError') {
         console.error(`[CDL Value Proxy] Request timeout for year ${year}`)
-        throw new Error('Request timeout - CropScape API is taking too long to respond')
+      } else {
+        console.error(`[CDL Value Proxy] Network error for year ${year}:`, fetchError.message)
       }
-      throw fetchError
+
+      // CropScape is down/unreachable - signal a distinct status so callers can
+      // stop retrying instead of waiting out a timeout for every remaining year.
+      res.setHeader('Content-Type', 'application/json')
+      return res.status(503).json({
+        error: 'CropScape service unavailable',
+        details: fetchError.message,
+      })
     }
   } catch (error: any) {
     console.error('[CDL Value Proxy] Error:', error)

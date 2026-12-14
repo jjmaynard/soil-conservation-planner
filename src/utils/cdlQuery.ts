@@ -151,6 +151,16 @@ export const CDL_CROP_CODES: Record<number, { name: string; color: string }> = {
   254: { name: 'Dbl Crop Barley/Soybeans', color: '#267300' },
 }
 
+// Thrown when the CDL proxy reports the upstream service is down (HTTP 503),
+// as opposed to a genuine "no data at this point" result. Lets callers stop
+// querying further years instead of waiting out a timeout for each one.
+export class CDLServiceUnavailableError extends Error {
+  constructor(message = 'CDL service unavailable') {
+    super(message)
+    this.name = 'CDLServiceUnavailableError'
+  }
+}
+
 /**
  * Query CDL crop type for a specific point and year
  */
@@ -167,6 +177,10 @@ export async function queryCDLPoint(lat: number, lng: number, year: number): Pro
     console.log(`[CDL Query] Querying year ${year} at (${lat}, ${lng})`)
 
     const response = await fetch(url)
+
+    if (response.status === 503) {
+      throw new CDLServiceUnavailableError(`CDL service unavailable for year ${year}`)
+    }
 
     if (!response.ok) {
       console.error(`[CDL Query] Failed for year ${year}: ${response.status}`)
@@ -243,6 +257,9 @@ export async function queryCDLPoint(lat: number, lng: number, year: number): Pro
       confidence,
     }
   } catch (error) {
+    if (error instanceof CDLServiceUnavailableError) {
+      throw error
+    }
     console.error(`[CDL Query] Error querying year ${year}:`, error)
     return null
   }
@@ -260,9 +277,19 @@ export async function queryCDLHistory(lat: number, lng: number): Promise<CDLYear
   const results: CDLYearData[] = []
 
   for (const year of years) {
-    const result = await queryCDLPoint(lat, lng, year)
-    if (result !== null) {
-      results.push(result)
+    try {
+      const result = await queryCDLPoint(lat, lng, year)
+      if (result !== null) {
+        results.push(result)
+      }
+    } catch (error) {
+      if (error instanceof CDLServiceUnavailableError) {
+        console.warn(
+          `[CDL History] CropScape service unavailable, stopping after ${results.length}/${years.length} years`,
+        )
+        break
+      }
+      throw error
     }
   }
 
