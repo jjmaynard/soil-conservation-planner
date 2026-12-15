@@ -1132,6 +1132,8 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
   const [validationError, setValidationError] = useState<string>('')
   const [mapInitialized, setMapInitialized] = useState(false)
   const [selectedCSBField, setSelectedCSBField] = useState<CSBFieldDetails | null>(null)
+  // Phones only: the selected-field popup can be minimised to a button so the map is visible
+  const [fieldCardMinimized, setFieldCardMinimized] = useState(false)
   const [isSelectingField, setIsSelectingField] = useState(false)
   const [showCSBTileLayer, setShowCSBTileLayer] = useState(true) // Separate control for tile layer
   const [isEditingBoundary, setIsEditingBoundary] = useState(false)
@@ -1806,7 +1808,8 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
         if (field) {
           console.log('[CSB] Selected field data:', field)
           setSelectedCSBField(field)
-          
+          setFieldCardMinimized(false)
+
           // Remove previous selection layer and vertex markers
           if (selectedFieldLayerRef.current) {
             if (editableFieldGroupRef.current) {
@@ -2881,10 +2884,24 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
         </div>
       )}
 
+      {/* Phone: minimised field popup, restored by tapping this button (top-left of map) */}
+      {mode === 'browse' && selectedCSBField && fieldCardMinimized && (
+        <button
+          type="button"
+          onClick={() => setFieldCardMinimized(false)}
+          aria-label="Show selected field details"
+          className="md:hidden absolute top-2 left-2 z-[1000] flex items-center gap-2 min-h-11 px-3 rounded-full shadow-lg text-sm font-semibold text-gray-900"
+          style={{ backgroundColor: 'rgba(255, 255, 255, 0.98)', border: '1px solid #86efac' }}
+        >
+          <CheckCircle className="w-4 h-4" style={{ color: '#16a34a' }} />
+          Field details
+        </button>
+      )}
+
       {/* CSB Field Selection Confirmation */}
       {mode === 'browse' && selectedCSBField && (
-        <div 
-          className="absolute top-2 left-2 right-2 sm:top-4 sm:left-4 sm:right-auto rounded-lg shadow-2xl z-[1000]"
+        <div
+          className={`rounded-lg shadow-2xl z-[1100] fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 max-h-[80dvh] overflow-y-auto overscroll-contain md:absolute md:top-4 md:left-4 md:right-auto md:translate-x-0 md:translate-y-0 md:max-h-none md:overflow-visible ${fieldCardMinimized ? 'hidden md:block' : 'block'}`}
           style={{ backgroundColor: 'rgba(255, 255, 255, 0.98)', border: '1px solid #e5e7eb', minWidth: '0', width: 'min(450px, calc(100vw - 1rem))', maxWidth: '450px' }}
         >
           <div className="px-4 py-3" style={{ backgroundColor: '#f0fdf4', borderBottom: '1px solid #bbf7d0' }}>
@@ -2893,6 +2910,15 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
                 <CheckCircle className="w-5 h-5" style={{ color: '#16a34a' }} />
                 <h3 className="font-semibold text-gray-900 text-sm">Field Selected</h3>
               </div>
+              <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setFieldCardMinimized(true)}
+                aria-label="Minimise field details"
+                className="md:hidden text-gray-600 hover:text-gray-800 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md"
+              >
+                <ChevronDown className="w-5 h-5" />
+              </button>
               <button
                 onClick={() => {
                   setSelectedCSBField(null)
@@ -2913,6 +2939,7 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
               >
                 Clear
               </button>
+              </div>
             </div>
           </div>
           <div className="p-4">
