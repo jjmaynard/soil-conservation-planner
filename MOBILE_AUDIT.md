@@ -2,6 +2,24 @@
 
 Audited 2026-12-08 · read-only · no app code changed.
 
+## Re-baseline 2026-12-15 (Phase 1)
+
+Run against `master` at `998ddfa7` (PR #1, mobile/soil-mapper merged), production build with lint enabled (`next build` passes; warnings only).
+
+**Suite:** `tests/mobile`, 6 projects (Pixel 7, iPhone SE, iPad Mini, Landscape 844×390, Dark mode iPhone 13, Desktop Chrome). **356 passed, 15 failed, 121 skipped.** Installed Chromium 1243 was used because the pinned Playwright expects build 1255, which isn't installed.
+
+| Failure | Projects | Assessment |
+|---|---|---|
+| `console: soil-map` | 6 | **Sandbox only.** Requests to external hosts (GEE, map tiles) are blocked by this environment's proxy. The app works against live GEE data for the maintainer. |
+| `console: crop-suitability` | 6 | **Sandbox only.** `ERR_TUNNEL_CONNECTION_FAILED` for external hosts. Crop suitability works for the maintainer. |
+| `a11y: soil-map` | 3 (Pixel 7, iPhone SE, Dark mode) | **Real.** axe `link-in-text-block` on the Leaflet attribution link (`a[href$="leafletjs.com"]`), serious. Not network-related. New since the Dec 8 audit. Add to Phase 2. |
+
+No horizontal overflow, target-size, or form-input (≥16px) failures on any route. Only `soil-map` and `crop-suitability` failed; all other static routes pass in every project.
+
+**Not yet covered:** `/field-analysis/[fieldId]`, `/field-analysis/hybrid/[fieldId]`, `/soil-health/assessment/[fieldId]`. These need a real CLU field ID.
+
+**Desktop baseline:** 13 static routes at 1280×800 were captured outside the repo. Map areas render blank in this sandbox because external tiles are blocked.
+
 ## Fingerprint
 - Next.js 14.2.35, **pages router**, Tailwind 3 plus heavy inline `style={{}}`, React 18, `@tanstack/react-query`.
 - Map and chart libraries: Leaflet 1.9 (`react-leaflet`, `leaflet-draw`, `protomaps-leaflet`/PMTiles), Recharts, react-select.
