@@ -44,3 +44,6 @@ next-env.d.ts
 
 # Documentation and Guides
 Property_Panel_Guide/
+
+# Local agent skills
+.github/
