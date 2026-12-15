@@ -753,12 +753,15 @@ export default function PropertyPanel({
   }
 
   // Dragging handlers
-  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+  // Pointer Events so touch and pen can drag the panel as well as the mouse.
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    // Only the primary button starts a drag (ignore right-click on mouse)
+    if (e.pointerType === 'mouse' && e.button !== 0) return
     // Only start dragging if clicking on the header (not on buttons)
     if ((e.target as HTMLElement).closest('button')) return
     // Disable dragging when expanded
     if (isExpanded) return
-    
+
     e.preventDefault() // Prevent text selection
     
     setIsDragging(true)
@@ -769,7 +772,7 @@ export default function PropertyPanel({
   }
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
+    const handlePointerMove = (e: PointerEvent) => {
       if (!isDragging) return
       
       e.preventDefault() // Prevent text selection during drag
@@ -820,7 +823,7 @@ export default function PropertyPanel({
       }
     }
 
-    const handleMouseUp = () => {
+    const handlePointerUp = () => {
       setIsDragging(false)
     }
 
@@ -828,18 +831,20 @@ export default function PropertyPanel({
       // Disable text selection globally while dragging
       document.body.style.userSelect = 'none'
       document.body.style.webkitUserSelect = 'none'
-      
-      document.addEventListener('mousemove', handleMouseMove)
-      document.addEventListener('mouseup', handleMouseUp)
+
+      document.addEventListener('pointermove', handlePointerMove)
+      document.addEventListener('pointerup', handlePointerUp)
+      document.addEventListener('pointercancel', handlePointerUp)
     }
 
     return () => {
       // Re-enable text selection
       document.body.style.userSelect = ''
       document.body.style.webkitUserSelect = ''
-      
-      document.removeEventListener('mousemove', handleMouseMove)
-      document.removeEventListener('mouseup', handleMouseUp)
+
+      document.removeEventListener('pointermove', handlePointerMove)
+      document.removeEventListener('pointerup', handlePointerUp)
+      document.removeEventListener('pointercancel', handlePointerUp)
     }
   }, [isDragging, dragStart])
 
@@ -908,8 +913,10 @@ export default function PropertyPanel({
           background: 'linear-gradient(to right, #fffbeb, #ffedd5)',
           borderBottomColor: '#fed7aa',
           padding: '20px 24px 20px 24px',
+          // Stop the browser from scrolling the page while a finger drags the header
+          touchAction: isExpanded ? 'auto' : 'none',
         }}
-        onMouseDown={handleMouseDown}
+        onPointerDown={handlePointerDown}
       >
         <div className="flex items-start justify-between gap-4 mb-3">
           <div className="flex-1 min-w-0">
