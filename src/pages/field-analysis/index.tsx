@@ -451,12 +451,17 @@ export default function FieldAnalysisLanding() {
         </div>
 
         {/* Main Content: Map + Controls */}
-        <div className="flex-1 relative">
-          {/* Method Selector - Top Left */}
-          <div 
-            className="absolute top-4 left-4 z-[1000] rounded-lg shadow-2xl overflow-hidden"
-            style={{ backgroundColor: '#ffffff', border: '2px solid #d1d5db', maxWidth: '360px' }}
+        <div className="flex-1 relative field-selection-page">
+          {/* Method Selector: floating card at top-left on desktop; bottom drawer on phones.
+              The drawer is capped at about half the screen and scrolls, so every control stays reachable. */}
+          <div
+            className="fixed inset-x-0 bottom-0 z-[1000] max-h-[50dvh] overflow-y-auto overscroll-contain rounded-t-2xl border-t-2 border-gray-300 shadow-[0_-8px_24px_rgba(0,0,0,0.15)] pb-[env(safe-area-inset-bottom)] md:absolute md:inset-x-auto md:bottom-auto md:left-4 md:top-4 md:max-h-none md:w-full md:max-w-[360px] md:overflow-hidden md:rounded-lg md:border-2 md:shadow-2xl"
+            style={{ backgroundColor: '#ffffff' }}
           >
+            {/* Drag handle: shows on phones that this is a drawer */}
+            <div className="flex justify-center pt-2 pb-1 md:hidden" aria-hidden="true">
+              <div className="h-1.5 w-10 rounded-full bg-gray-300" />
+            </div>
             <div className="px-4 py-3" style={{ backgroundColor: '#f9fafb', borderBottom: '1px solid #e5e7eb' }}>
               <h3 className="font-semibold text-gray-900 text-sm mb-1">Field Selection</h3>
               <p className="text-xs text-gray-600">

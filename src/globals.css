@@ -164,3 +164,16 @@ html {
     line-height: 44px;
   }
 }
+
+/* Field analysis on phones: the Field Selection card is a bottom drawer capped at
+   50dvh (see pages/field-analysis/index.tsx). Lift the map's bottom controls and the
+   status banner above it so they stay visible and tappable. */
+@media (max-width: 767px) {
+  .field-selection-page .leaflet-bottom.leaflet-right,
+  .field-selection-page .leaflet-bottom.leaflet-left {
+    bottom: calc(50dvh + 0.5rem);
+  }
+  .field-selection-page .field-status-banner {
+    bottom: calc(50dvh + 0.5rem) !important;
+  }
+}

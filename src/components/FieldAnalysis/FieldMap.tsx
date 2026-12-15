@@ -2853,7 +2853,7 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
       {/* Browse Instructions */}
       {mode === 'browse' && !selectedCSBField && (
         <div 
-          className="absolute bottom-2 sm:bottom-4 left-2 right-2 sm:left-1/2 sm:right-auto sm:transform sm:-translate-x-1/2 rounded-lg shadow-2xl px-3 sm:px-4 py-2.5 sm:py-3 z-[1000]"
+          className="field-status-banner absolute bottom-2 sm:bottom-4 left-2 right-2 sm:left-1/2 sm:right-auto sm:transform sm:-translate-x-1/2 rounded-lg shadow-2xl px-3 sm:px-4 py-2.5 sm:py-3 z-[1000]"
           style={{ backgroundColor: 'rgba(255, 255, 255, 0.95)', border: '1px solid #e5e7eb' }}
         >
           <div className="flex items-center gap-2 text-xs sm:text-sm">
