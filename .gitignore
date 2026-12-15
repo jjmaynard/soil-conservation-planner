@@ -47,3 +47,6 @@ Property_Panel_Guide/
 
 # Local agent skills
 .github/
+
+# Playwright JSON report output
+/tests/mobile/results.json
