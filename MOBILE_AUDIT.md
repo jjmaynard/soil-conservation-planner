@@ -20,6 +20,28 @@ No horizontal overflow, target-size, or form-input (≥16px) failures on any rou
 
 **Desktop baseline:** 13 static routes at 1280×800 were captured outside the repo. Map areas render blank in this sandbox because external tiles are blocked.
 
+## Status after Phase 2 (2026-12-15)
+
+Commits are on `claude/nifty-fermi-gr38b3`. Verification: lint-enabled build passes; mobile suite (6 projects) after the changes: 299 passed, 72 failed. Of the 72, 60 were a false positive now fixed in the target audit (a visually hidden skip link counted as a 1×1 tap target), and 12 are the known sandbox console errors on `soil-map` and `crop-suitability`.
+
+| Item | Status | Commit | Notes |
+|---|---|---|---|
+| P1 #1–#6 | Fixed | on `master` via PR #1 | Per the mobile changelog. |
+| P1 #7 drag | **Partly fixed** | `0adfe378` | Pointer Events, so touch and pen drag the panel. Bottom sheet below `md` not done. Not exercised by tests (needs map data); check on a phone. |
+| P1 #8 contrast | Fixed | `a7599ea9` | Zero axe colour-contrast violations on 12 routes at 390px. |
+| New: attribution link | Fixed | `5a27e10d` | Leaflet attribution underlined (axe `link-in-text-block`). |
+| P2 #9 inline hover handlers | Not started | — | About 72 `onMouseEnter` handlers remain. |
+| P2 #10 `100vh`/`min-h-screen` | Fixed | `303efbef` | `min-h-dvh` and `100dvh` throughout. |
+| P2 #11 viewport-fit and safe area | **Deferred** | — | Needs a real iPhone (notch and home indicator); WebKit isn't available here. |
+| P2 #12 breadcrumbs | Fixed | `f1793da6` | Single line with truncation; `land-use` label added. |
+| P2 #13 tab and stepper scroll | Fixed | `f1793da6` | Right-edge fade on the conservation tabs; stepper scrolls sideways. Check on a phone. |
+| P2 #14 landscape layer panel | Fixed | `f1793da6` | Capped to the viewport and scrolls. |
+| P2 #15 scroll region focusable | Fixed | `f1793da6` | Labelled, focusable page region. |
+| P2 #16 drawer dialog | **Mostly fixed** | `f1793da6` | `role=dialog`, `aria-modal`, Escape, initial focus, scroll containment. No focus trap and no focus return on close. |
+| P2 #17 heavy first-load JS | Not started | — | Field-analysis is 325 kB and soil-map 279 kB. |
+| P2 #18 `<img>` vs `next/image` | Not started | — | |
+| P2 #19 conservation placeholder | Not started | — | |
+
 ## Fingerprint
 - Next.js 14.2.35, **pages router**, Tailwind 3 plus heavy inline `style={{}}`, React 18, `@tanstack/react-query`.
 - Map and chart libraries: Leaflet 1.9 (`react-leaflet`, `leaflet-draw`, `protomaps-leaflet`/PMTiles), Recharts, react-select.

@@ -133,6 +133,9 @@
     const w = Math.round(rect.width);
     const h = Math.round(rect.height);
     if (w >= TARGET_SIZE && h >= TARGET_SIZE) return;
+    // Visually-hidden controls (sr-only pattern, e.g. the skip link) are 1px until focused.
+    // They are not tap targets, so skip them unless they currently have focus.
+    if (w <= 1 && h <= 1 && document.activeElement !== target) return;
     const tier = inline ? 'exempt-inline' : w < FAIL_SIZE || h < FAIL_SIZE ? 'fail' : 'warn';
     smallTargets.push({ selector, html: snippet(target), width: w, height: h, tier, text: label(target) });
   });
