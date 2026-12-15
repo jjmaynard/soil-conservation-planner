@@ -371,7 +371,7 @@ export default function FieldAnalysisDetail() {
 
   if (loading || !fieldData) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-dvh bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-16 w-16 mx-auto mb-4" style={{ border: '4px solid #e5e7eb', borderTopColor: 'var(--color-forest-600)' }}></div>
           <p className="text-gray-600">Loading field analysis...</p>

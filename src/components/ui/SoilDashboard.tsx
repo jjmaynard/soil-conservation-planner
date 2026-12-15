@@ -385,7 +385,7 @@ export default function SoilDashboard({ ssurgoData, cdlHistory, onClose }: SoilD
       </div>
 
       {/* Main Dashboard Content */}
-      <div className="container mx-auto min-h-screen space-y-6 px-6 py-6" style={{ backgroundColor: 'var(--color-cream-100)' }}>
+      <div className="container mx-auto min-h-dvh space-y-6 px-6 py-6" style={{ backgroundColor: 'var(--color-cream-100)' }}>
         {/* Key Metrics Row */}
         <div className="grid grid-cols-5 gap-4">
           <div className="rounded-xl border-l-4 bg-white p-6 shadow-lg" style={{ borderLeftColor: 'var(--color-ocean-500)' }}>

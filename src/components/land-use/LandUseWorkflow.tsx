@@ -128,7 +128,7 @@ export function LandUseWorkflow({ onAnalysisStart }: LandUseWorkflowProps) {
   const tabs = selectedUseCase ? getTabsForUseCase(getUseCase(selectedUseCase)?.tab_ids || []) : [];
 
   return (
-    <div className="land-use-workflow min-h-screen bg-gray-50 py-8 px-4">
+    <div className="land-use-workflow min-h-dvh bg-gray-50 py-8 px-4">
       <div className="max-w-7xl mx-auto">
         {/* Quick Start Section - Only show at beginning */}
         {currentStep === 'land-type' && showQuickStart && (
@@ -256,7 +256,7 @@ export function LandUseWorkflow({ onAnalysisStart }: LandUseWorkflowProps) {
           )}
 
           {currentStep === 'analysis' && session && (
-            <div className="h-[calc(100vh-300px)]">
+            <div className="h-[calc(100dvh-300px)]">
               <TabContainer
                 session={session}
                 tabs={tabs}

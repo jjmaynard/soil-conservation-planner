@@ -269,7 +269,7 @@ export default function FieldAnalysisLanding() {
 
       {/* Show Two-Stage Selector if land type or use case not selected and not in special modes */}
       {(!selectedLandType || !selectedUseCase) && !isFromPlanningWizard && !isFromRUSLE ? (
-        <div className="min-h-screen flex flex-col" style={{ backgroundColor: '#f9fafb' }}>
+        <div className="min-h-dvh flex flex-col" style={{ backgroundColor: '#f9fafb' }}>
           {/* Header */}
           <div 
             className="px-6 py-2 text-white flex-shrink-0 rounded-lg mt-2"

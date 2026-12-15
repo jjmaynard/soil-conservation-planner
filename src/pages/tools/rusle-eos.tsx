@@ -304,7 +304,7 @@ See RUSLE_GEE_API_TROUBLESHOOTING.md for technical details.`
   // ============================================================================
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#F5F1E8' }}>
+    <div className="min-h-dvh" style={{ backgroundColor: '#F5F1E8' }}>
       {/* Header */}
       <div style={{ background: 'linear-gradient(135deg, #4A7C9E 0%, #345770 100%)' }} className="text-white shadow-lg rounded-lg mb-6">
         <div className="mb-6 rounded-lg shadow-lg text-white">
@@ -554,7 +554,7 @@ See RUSLE_GEE_API_TROUBLESHOOTING.md for technical details.`
           </div>
         ) : (
           /* ===== SPLIT-SCREEN RESULTS VIEW ===== */
-          <div className="flex flex-col h-[calc(100vh-180px)]">
+          <div className="flex flex-col h-[calc(100dvh-180px)]">
             {/* Tabs */}
             <div className="flex items-center justify-between mb-4 bg-white rounded-lg shadow-md p-2">
               <div className="flex gap-2">
@@ -1658,7 +1658,7 @@ function RUSLEFactorsCard({ result }: { result: RUSLEResponse }) {
                           <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
                           <style>
                             body { margin: 0; padding: 0; }
-                            #map { width: 100%; height: 100vh; }
+                            #map { width: 100%; height: 100dvh; }
                           </style>
                         </head>
                         <body>

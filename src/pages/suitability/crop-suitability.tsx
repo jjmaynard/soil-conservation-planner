@@ -82,7 +82,7 @@ export default function CropSuitabilityPage() {
         <meta name="description" content="Evaluate soil quality and suitability for crop production using GAEZ methodology" />
       </Head>
 
-      <div className="min-h-screen" style={{ background: 'linear-gradient(to bottom right, var(--color-surface), var(--color-forest-50), var(--color-forest-100))' }}>
+      <div className="min-h-dvh" style={{ background: 'linear-gradient(to bottom right, var(--color-surface), var(--color-forest-50), var(--color-forest-100))' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div 

@@ -233,7 +233,7 @@ export default function CroplandLegend({ onClose, topOffset = 0, className = '' 
   }
 
   // Calculate available height for legend content - matching PropertyPanel's bottom offset (0.5rem = 8px)
-  const maxContentHeight = `calc(100vh - ${topOffset + 156}px)`
+  const maxContentHeight = `calc(100dvh - ${topOffset + 156}px)`
 
   return (
     <div
@@ -241,7 +241,7 @@ export default function CroplandLegend({ onClose, topOffset = 0, className = '' 
       style={{
         top: `${topOffset + 24}px`,
         ...(isExpanded && { bottom: '0.5rem' }),
-        maxHeight: `calc(100vh - ${topOffset + 32}px)`,
+        maxHeight: `calc(100dvh - ${topOffset + 32}px)`,
         overflowY: 'hidden',
         display: 'flex',
         flexDirection: 'column',

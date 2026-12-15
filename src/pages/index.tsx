@@ -19,7 +19,7 @@ export default function Dashboard() {
         />
       </Head>
 
-      <div className="min-h-screen" style={{ backgroundColor: '#F8F4ED' }}>
+      <div className="min-h-dvh" style={{ backgroundColor: '#F8F4ED' }}>
         {/* National Hero Section */}
         <NationalHero />
 

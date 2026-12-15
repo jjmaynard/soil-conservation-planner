@@ -889,7 +889,7 @@ export default function PropertyPanel({
           width: '100%',
           maxWidth: '42rem',
           height: 'auto',
-          maxHeight: 'calc(100vh - 0.5rem)',
+          maxHeight: 'calc(100dvh - 0.5rem)',
           transform: 'none',
           zIndex: 9999,
         } : {
@@ -899,7 +899,7 @@ export default function PropertyPanel({
           width: '100%',
           maxWidth: '28rem',
           height: 'auto',
-          maxHeight: 'calc(100vh - 12rem)',
+          maxHeight: 'calc(100dvh - 12rem)',
           transform: `translate(${position.x}px, ${position.y}px)`,
           zIndex: 2000,
         }),

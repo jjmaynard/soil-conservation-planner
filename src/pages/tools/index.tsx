@@ -106,7 +106,7 @@ export default function TechnicalToolsHub() {
         />
       </Head>
 
-      <div className="min-h-screen" style={{ backgroundColor: '#F8F4ED' }}>
+      <div className="min-h-dvh" style={{ backgroundColor: '#F8F4ED' }}>
         {/* Hero Section */}
         <section 
           className="relative text-white overflow-hidden py-16"

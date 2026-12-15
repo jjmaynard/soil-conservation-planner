@@ -111,7 +111,7 @@ export default function LandSuitabilityDashboard() {
         <meta name="description" content="Comprehensive soil suitability assessments for agricultural, residential, and engineering applications" />
       </Head>
 
-      <div className="min-h-screen" style={{ background: 'linear-gradient(to bottom right, #f9fafb, #f0fdf4, #dcfce7)' }}>
+      <div className="min-h-dvh" style={{ background: 'linear-gradient(to bottom right, #f9fafb, #f0fdf4, #dcfce7)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div 

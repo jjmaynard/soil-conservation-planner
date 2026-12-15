@@ -45,7 +45,7 @@ export default function IndicatorDetailModal({ indicator, isOpen, onClose }: Ind
       />
       
       {/* Modal */}
-      <div className="flex min-h-screen items-center justify-center p-4">
+      <div className="flex min-h-dvh items-center justify-center p-4">
         <div className="relative bg-white rounded-lg shadow-xl max-w-3xl w-full max-h-[90vh] overflow-hidden">
           {/* Header */}
           <div 

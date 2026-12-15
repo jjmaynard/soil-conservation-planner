@@ -103,7 +103,7 @@ export default function TabNarrativeModal({
         onClick={onClose}
       />
 
-      <div className="flex min-h-screen items-center justify-center p-2 sm:p-4">
+      <div className="flex min-h-dvh items-center justify-center p-2 sm:p-4">
         <div className="relative w-full max-w-4xl max-h-[95vh] sm:max-h-[90vh] overflow-hidden rounded-lg bg-white shadow-xl">
           <div className="sticky top-0 z-10 p-4 sm:p-6 text-white" style={{ background: `linear-gradient(to right, ${tabColor}, ${tabColor}dd)` }}>
             <div className="flex items-start justify-between gap-4">
