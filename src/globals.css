@@ -188,3 +188,19 @@ html {
     bottom: calc(44px + 0.75rem + env(safe-area-inset-bottom)) !important;
   }
 }
+
+/* Leaflet-draw toolbar (edit / delete) on touch screens. Its icons are sprite
+   positions for 26px buttons, so stretching the button to 44px pushed the icons
+   off-centre and clipped the trash icon. Keep the 26px icon box and add 9px of
+   padding: the 44px touch area stays, and the sprite origin moves to the content
+   box so the icon is centred. */
+@media (max-width: 1023px) {
+  .leaflet-touch .leaflet-draw-toolbar a {
+    box-sizing: content-box;
+    width: 26px;
+    height: 26px;
+    padding: 9px;
+    line-height: normal;
+    background-origin: content-box;
+  }
+}
