@@ -28,6 +28,8 @@ export default defineConfig({
     { name: 'iPhone SE (chromium)', use: chromiumFrom(devices['iPhone SE']) },
     { name: 'iPad Mini (chromium)', use: chromiumFrom(devices['iPad Mini']) },
     { name: 'Landscape 844x390', use: { ...chromiumFrom(devices['Pixel 7']), viewport: { width: 844, height: 390 } } },
+    // Phone with OS dark mode on: the app is light-only and must not turn dark/low-contrast.
+    { name: 'Dark mode (iPhone 13)', use: { ...chromiumFrom(devices['iPhone 13']), colorScheme: 'dark' } },
     { name: 'Desktop Chrome', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } },
   ],
 })
