@@ -2754,14 +2754,14 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
             </button>
           ) : (
             <>
-              <div className="px-4 py-3 flex items-center justify-between" style={{ backgroundColor: '#f9fafb', borderBottom: '1px solid #e5e7eb' }}>
-                <h3 className="font-semibold text-gray-900 flex items-center gap-2 text-sm">
-                  <Layers className="w-4 h-4" style={{ color: '#16a34a' }} />
+              <div className="px-3 py-1.5 flex items-center justify-between" style={{ backgroundColor: '#f9fafb', borderBottom: '1px solid #e5e7eb' }}>
+                <h3 className="font-semibold text-gray-900 flex items-center gap-1.5 text-xs">
+                  <Layers className="w-3.5 h-3.5" style={{ color: '#16a34a' }} />
                   Map Layers
                 </h3>
                 <button
                   onClick={() => setLayerPanelCollapsed(true)}
-                  className="p-2 hover:bg-gray-200 rounded transition-colors min-w-[44px] min-h-[44px]"
+                  className="-my-2 -mr-2 p-2 hover:bg-gray-200 rounded transition-colors min-w-[44px] min-h-[44px]"
                   title="Collapse"
                 >
                   <svg className="w-3 h-3 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -2769,8 +2769,9 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
                   </svg>
                 </button>
               </div>
-              <div className="p-3 sm:p-4 space-y-3">
-              <label className="flex items-center gap-3 text-sm cursor-pointer hover:bg-gray-50 -mx-2 px-2 py-1.5 rounded transition-colors">
+              {/* Both layer toggles share one row; 44px-tall labels keep touch targets */}
+              <div className="flex flex-wrap items-center gap-x-4 px-3">
+              <label className="flex min-h-11 items-center gap-2 text-xs cursor-pointer hover:bg-gray-50 rounded transition-colors">
               <input
                 type="checkbox"
                 checked={showCSBLayer}
@@ -2780,7 +2781,7 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
               />
               <span className="text-gray-700">Field Boundaries (CSB)</span>
             </label>
-              <label className="flex items-center gap-3 text-sm cursor-pointer hover:bg-gray-50 -mx-2 px-2 py-1.5 rounded transition-colors">
+              <label className="flex min-h-11 items-center gap-2 text-xs cursor-pointer hover:bg-gray-50 rounded transition-colors">
               <input
                 type="checkbox"
                 checked={showCSBTileLayer}
@@ -2794,29 +2795,30 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
 
           {/* Crop Rotation Complexity Legend */}
           <div style={{ borderTop: '1px solid #e5e7eb' }}>
-            <div className="px-4 py-3" style={{ backgroundColor: '#f9fafb', borderBottom: '1px solid #e5e7eb' }}>
-              <h3 className="font-semibold text-gray-900 text-xs">
+            <div className="px-3 py-1" style={{ backgroundColor: '#f9fafb', borderBottom: '1px solid #e5e7eb' }}>
+              <h3 className="font-semibold text-gray-900 text-[11px] uppercase tracking-wide">
                 Crop Rotation Complexity
               </h3>
             </div>
-            <div className="p-3 space-y-2">
-              <div className="flex items-center gap-2 text-xs">
-                <div className="w-4 h-4 rounded" style={{ backgroundColor: '#ef4444' }}></div>
+            {/* Two columns keeps the four classes to two short rows */}
+            <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 px-3 py-2">
+              <div className="flex items-center gap-1.5 text-[11px] leading-tight">
+                <div className="w-3 h-3 rounded-sm flex-shrink-0" style={{ backgroundColor: '#ef4444' }}></div>
                 <span className="text-gray-700">Monoculture (1 crop)</span>
               </div>
-              <div className="flex items-center gap-2 text-xs">
-                <div className="w-4 h-4 rounded" style={{ backgroundColor: '#f97316' }}></div>
+              <div className="flex items-center gap-1.5 text-[11px] leading-tight">
+                <div className="w-3 h-3 rounded-sm flex-shrink-0" style={{ backgroundColor: '#f97316' }}></div>
                 <span className="text-gray-700">2-crop rotation</span>
               </div>
-              <div className="flex items-center gap-2 text-xs">
-                <div className="w-4 h-4 rounded" style={{ backgroundColor: '#22c55e' }}></div>
+              <div className="flex items-center gap-1.5 text-[11px] leading-tight">
+                <div className="w-3 h-3 rounded-sm flex-shrink-0" style={{ backgroundColor: '#22c55e' }}></div>
                 <span className="text-gray-700">3-crop rotation</span>
               </div>
-              <div className="flex items-center gap-2 text-xs">
-                <div className="w-4 h-4 rounded" style={{ backgroundColor: '#3b82f6' }}></div>
+              <div className="flex items-center gap-1.5 text-[11px] leading-tight">
+                <div className="w-3 h-3 rounded-sm flex-shrink-0" style={{ backgroundColor: '#3b82f6' }}></div>
                 <span className="text-gray-700">Diverse (4+ crops)</span>
               </div>
-              <div className="pt-2 mt-2 text-xs text-gray-500 border-t border-gray-200">
+              <div className="col-span-2 pt-1 mt-0.5 text-[11px] text-gray-500 border-t border-gray-200">
                 Zoom in (13+) for field details
               </div>
             </div>
