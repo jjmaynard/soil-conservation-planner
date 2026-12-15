@@ -81,7 +81,7 @@ export default function TechnicalToolsHub() {
 
   const getStatusBadge = (status: string) => {
     const styles = {
-      active: { bg: '#E8F5E9', text: '#4CAF50', label: 'Active' },
+      active: { bg: '#E8F5E9', text: '#2E7D32', label: 'Active' },
       beta: { bg: '#E3F2FD', text: '#2196F3', label: 'Beta' },
       planned: { bg: '#FFF3E0', text: '#FF9800', label: 'Planned' },
     }

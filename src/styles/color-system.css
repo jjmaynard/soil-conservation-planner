@@ -273,8 +273,10 @@
   --color-premium-dark: var(--color-copper-800);
 
   /* Fresh Organic Enhancements for Soil Conservation */
-  --color-conservation: var(--color-forest-500);
-  --color-conservation-hover: var(--color-forest-600);
+  /* forest-600 (not 500) so white text and green text on light backgrounds
+     meet WCAG AA 4.5:1. Hover moves one step darker to stay distinguishable. */
+  --color-conservation: var(--color-forest-600);
+  --color-conservation-hover: var(--color-forest-700);
   --color-conservation-light: var(--color-forest-100);
   --color-conservation-dark: var(--color-forest-800);
 

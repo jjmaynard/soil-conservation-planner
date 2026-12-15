@@ -189,7 +189,7 @@ function ModuleCard({ module }: { module: Module }) {
         {/* Stats */}
         <div className="pt-3" style={{ borderTop: '1px solid #D8DBDB' }}>
           <div className="flex justify-between items-center text-xs">
-            <span style={{ color: '#6B7D7D' }}>{module.stats.label}</span>
+            <span style={{ color: '#5E6F6F' }}>{module.stats.label}</span>
             <span className="font-semibold text-sm" style={{ color: '#3E4A4A' }}>{module.stats.value}</span>
           </div>
         </div>

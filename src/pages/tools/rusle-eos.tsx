@@ -439,7 +439,7 @@ See RUSLE_GEE_API_TROUBLESHOOTING.md for technical details.`
                   <p className="text-xs mt-2" style={{ color: '#5C6C6C' }}>
                     {selectedPractice.description}
                   </p>
-                  <p className="text-xs font-medium mt-1" style={{ color: '#5C8D5A' }}>
+                  <p className="text-xs font-medium mt-1" style={{ color: '#4F7A4D' }}>
                     {selectedPractice.effectivenessPercent}% reduction
                     {selectedPractice.costPerAcre.typical > 0 && 
                       ` • $${selectedPractice.costPerAcre.typical}/ac`
