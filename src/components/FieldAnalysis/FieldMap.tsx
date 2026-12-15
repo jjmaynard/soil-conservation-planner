@@ -1146,6 +1146,12 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
   const editControlRef = useRef<L.Control.Draw | null>(null)
   const [layerPanelCollapsed, setLayerPanelCollapsed] = useState(false)
   const [isInEditMode, setIsInEditMode] = useState(false)
+  // Mirror of edit mode for map listeners that must not re-register on every change
+  // (the CSB hover effect rebuilds its tile layer when its dependencies change).
+  const isInEditModeRef = useRef(false)
+  useEffect(() => {
+    isInEditModeRef.current = isInEditMode
+  }, [isInEditMode])
   const mapClickHandlerRef = useRef<((e: L.LeafletMouseEvent) => void) | null>(null)
   const vertexMarkersRef = useRef<L.CircleMarker[]>([]) // Store vertex markers
 
@@ -1689,6 +1695,12 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
     }
 
     const handleMouseMove = (e: L.LeafletMouseEvent) => {
+      // While a selected field is being edited, neighbouring fields must not highlight or show tooltips
+      if (isInEditModeRef.current) {
+        map.closeTooltip(tooltip)
+        clearHover()
+        return
+      }
       const now = Date.now()
       if (now - lastMove < 80) return
       lastMove = now
