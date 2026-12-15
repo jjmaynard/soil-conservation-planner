@@ -3,6 +3,7 @@
 'use client'
 
 import { useEffect, useRef, useState, forwardRef, useImperativeHandle } from 'react'
+import { createPortal } from 'react-dom'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import 'leaflet-draw/dist/leaflet.draw.css'
@@ -1092,6 +1093,8 @@ interface FieldMapProps {
   onFieldSelected?: (field: any) => void
   onLayerToggle?: (layerId: string) => void
   onCSBLayerToggle?: () => void
+  /** Element inside the Field Selection card where the Browse map-layers panel is rendered. */
+  layerPanelSlot?: HTMLElement | null
   onMapReady?: (controls: { panToLocation: (lat: number, lng: number, zoom?: number) => void }) => void
 }
 
@@ -1116,6 +1119,7 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
   onFieldSelected,
   onLayerToggle,
   onCSBLayerToggle,
+  layerPanelSlot,
   onMapReady,
 }, ref) => {
   const mapRef = useRef<L.Map | null>(null)
@@ -1211,6 +1215,15 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
   const [customFieldName, setCustomFieldName] = useState<string>('') // Custom field name input
   const [opacity, setOpacity] = useState(0.7)
   const [isLegendOpen, setIsLegendOpen] = useState(true)
+
+  // On phones, start with the map layers panel and legends closed so the field
+  // selector is visible first. Checked after mount to keep server and client markup identical.
+  useEffect(() => {
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      setLayerPanelCollapsed(true)
+      setIsLegendOpen(false)
+    }
+  }, [])
   const overlayLayersRef = useRef<any[]>([])
   // NCCPI layers now come from comprehensive assessment, not global tile service
 
@@ -2715,22 +2728,29 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
       )}
 
       {/* Layer Controls for Browse Mode */}
-      {mode === 'browse' && onCSBLayerToggle && (
-        <div 
-          className="absolute top-2 sm:top-4 right-2 sm:right-[74px] rounded-lg shadow-2xl z-[1000] overflow-hidden transition-all duration-300"
-          style={{ 
-            backgroundColor: 'rgba(255, 255, 255, 0.95)', 
-            border: '1px solid #e5e7eb',
-            width: layerPanelCollapsed ? '44px' : 'min(240px, calc(100vw - 1rem))'
+      {/* Rendered into the Field Selection card (not floating over the map), so it
+          disappears with Browse and sits with the other selection controls. */}
+      {mode === 'browse' && onCSBLayerToggle && layerPanelSlot && createPortal(
+        <div
+          className="w-full overflow-hidden transition-all duration-300"
+          style={{
+            backgroundColor: '#ffffff',
+            borderTop: '1px solid #e5e7eb',
+            width: '100%'
           }}
         >
           {layerPanelCollapsed ? (
             <button
               onClick={() => setLayerPanelCollapsed(false)}
-              className="min-h-[44px] p-3 hover:bg-gray-50 transition-colors w-full"
+              className="min-h-[44px] px-4 py-3 hover:bg-gray-50 transition-colors w-full flex items-center justify-between gap-2 text-sm font-semibold text-gray-900"
               title="Expand Layers"
+              aria-expanded={false}
             >
-              <Layers className="w-4 h-4 mx-auto" style={{ color: '#16a34a' }} />
+              <span className="flex items-center gap-2">
+                <Layers className="w-4 h-4" style={{ color: '#16a34a' }} />
+                Map Layers
+              </span>
+              <ChevronDown className="w-4 h-4 text-gray-500" />
             </button>
           ) : (
             <>
@@ -2803,7 +2823,8 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
           </div>
             </>
           )}
-        </div>
+        </div>,
+        layerPanelSlot
       )}
 
       {/* Drawing Instructions - Hidden because instructions are in the left panel */}

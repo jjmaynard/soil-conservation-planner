@@ -33,6 +33,9 @@ export default function FieldAnalysisLanding() {
   const [selectedLandType, setSelectedLandType] = useState<string | null>(null)
   const [selectedUseCase, setSelectedUseCase] = useState<string | null>(null)
   const [selectionMethod, setSelectionMethod] = useState<SelectionMethod>('browse')
+  // Where the Browse map-layers panel is drawn inside the Field Selection card.
+  // Null unless Browse is selected, so the panel goes away with Draw or Upload.
+  const [layerPanelSlot, setLayerPanelSlot] = useState<HTMLDivElement | null>(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [showCLULayer, setShowCLULayer] = useState(false)
   const [showCSBLayer, setShowCSBLayer] = useState(true)
@@ -588,6 +591,7 @@ export default function FieldAnalysisLanding() {
                       💡 Zoom in to level 13+ to see interactive field boundaries. Click any field to analyze it.
                     </p>
                   </div>
+                  <div ref={setLayerPanelSlot} />
                 </div>
               )}
 
@@ -662,6 +666,7 @@ export default function FieldAnalysisLanding() {
             showCLULayer={showCLULayer}
             showCSBLayer={showCSBLayer}
             onCSBLayerToggle={() => setShowCSBLayer(!showCSBLayer)}
+            layerPanelSlot={layerPanelSlot}
             onFieldSelected={handleFieldSelected}
             onMapReady={(controls: { panToLocation?: (lat: number, lng: number, zoom?: number) => void }) => setMapControls(controls)}
           />
