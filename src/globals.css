@@ -177,3 +177,14 @@ html {
     bottom: calc(50dvh + 0.5rem) !important;
   }
 }
+
+/* Phone drawer minimised to its handle: bring the map controls back down. */
+@media (max-width: 767px) {
+  .field-selection-page[data-drawer='collapsed'] .leaflet-bottom.leaflet-right,
+  .field-selection-page[data-drawer='collapsed'] .leaflet-bottom.leaflet-left {
+    bottom: calc(44px + 0.75rem + env(safe-area-inset-bottom));
+  }
+  .field-selection-page[data-drawer='collapsed'] .field-status-banner {
+    bottom: calc(44px + 0.75rem + env(safe-area-inset-bottom)) !important;
+  }
+}

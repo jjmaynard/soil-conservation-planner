@@ -7,7 +7,7 @@ import Head from 'next/head'
 import { useRouter } from 'next/router'
 import dynamic from 'next/dynamic'
 import * as LucideIcons from 'lucide-react'
-import { Search, Map as MapIcon, Edit3, Upload, ChevronRight, Zap, Eye, Pencil, FileUp, ArrowLeft, TrendingDown, Sprout, Droplets, FileCheck, List } from 'lucide-react'
+import { Search, Map as MapIcon, Edit3, Upload, ChevronRight, ChevronUp, ChevronDown, Zap, Eye, Pencil, FileUp, ArrowLeft, TrendingDown, Sprout, Droplets, FileCheck, List } from 'lucide-react'
 import type { FieldMapRef } from '#components/FieldAnalysis/FieldMap'
 import { LandTypeSelector } from '#components/FieldAnalysis/LandTypeSelector'
 import { FieldUseCaseSelector } from '#components/FieldAnalysis/FieldUseCaseSelector'
@@ -36,6 +36,8 @@ export default function FieldAnalysisLanding() {
   // Where the Browse map-layers panel is drawn inside the Field Selection card.
   // Null unless Browse is selected, so the panel goes away with Draw or Upload.
   const [layerPanelSlot, setLayerPanelSlot] = useState<HTMLDivElement | null>(null)
+  // Phone drawer: minimised to its handle so the map is visible.
+  const [drawerCollapsed, setDrawerCollapsed] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [showCLULayer, setShowCLULayer] = useState(false)
   const [showCSBLayer, setShowCSBLayer] = useState(true)
@@ -438,7 +440,7 @@ export default function FieldAnalysisLanding() {
                   )
                 })()}
               </div>
-              <p className="text-xs mt-1" style={{ color: 'var(--color-forest-100)' }}>
+              <p className="hidden md:block text-xs mt-1" style={{ color: 'var(--color-forest-100)' }}>
                 {isFromPlanningWizard 
                   ? 'Click on a field to add it to your conservation plan'
                   : isFromRUSLE
@@ -451,17 +453,26 @@ export default function FieldAnalysisLanding() {
         </div>
 
         {/* Main Content: Map + Controls */}
-        <div className="flex-1 relative field-selection-page">
+        <div className="flex-1 relative field-selection-page" data-drawer={drawerCollapsed ? 'collapsed' : 'open'}>
           {/* Method Selector: floating card at top-left on desktop; bottom drawer on phones.
               The drawer is capped at about half the screen and scrolls, so every control stays reachable. */}
           <div
             className="fixed inset-x-0 bottom-0 z-[1000] max-h-[50dvh] overflow-y-auto overscroll-contain rounded-t-2xl border-t-2 border-gray-300 shadow-[0_-8px_24px_rgba(0,0,0,0.15)] pb-[env(safe-area-inset-bottom)] md:absolute md:inset-x-auto md:bottom-auto md:left-4 md:top-4 md:max-h-[calc(100dvh-10rem)] md:w-full md:max-w-[360px] md:overflow-y-auto md:overscroll-contain md:rounded-lg md:border-2 md:shadow-2xl"
             style={{ backgroundColor: '#ffffff' }}
           >
-            {/* Drag handle: shows on phones that this is a drawer */}
-            <div className="flex justify-center pt-2 pb-1 md:hidden" aria-hidden="true">
-              <div className="h-1.5 w-10 rounded-full bg-gray-300" />
-            </div>
+            {/* Phone drawer handle: tap to minimise the panel and see the map */}
+            <button
+              type="button"
+              onClick={() => setDrawerCollapsed((c) => !c)}
+              aria-expanded={!drawerCollapsed}
+              aria-controls="field-selection-body"
+              aria-label={drawerCollapsed ? 'Show field selection' : 'Minimise field selection to see the map'}
+              className="flex min-h-11 w-full items-center justify-center gap-2 pt-1 md:hidden"
+            >
+              <span className="h-1.5 w-10 rounded-full bg-gray-300" aria-hidden="true" />
+              {drawerCollapsed ? <ChevronUp className="w-4 h-4 text-gray-500" aria-hidden="true" /> : <ChevronDown className="w-4 h-4 text-gray-500" aria-hidden="true" />}
+            </button>
+            <div id="field-selection-body" className={drawerCollapsed ? 'md:block hidden' : 'block'}>
             <div className="px-4 py-3" style={{ backgroundColor: '#f9fafb', borderBottom: '1px solid #e5e7eb' }}>
               <h3 className="font-semibold text-gray-900 text-sm mb-1">Field Selection</h3>
               <p className="text-xs text-gray-600">
@@ -661,6 +672,7 @@ export default function FieldAnalysisLanding() {
                   </div>
                 </div>
               )}
+            </div>
             </div>
           </div>
 
