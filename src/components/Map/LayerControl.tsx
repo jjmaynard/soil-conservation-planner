@@ -101,7 +101,7 @@ export default function LayerControl({
   return (
     <div
       ref={containerRef}
-      className="absolute top-4 left-4 max-w-sm"
+      className="absolute top-4 left-4 max-w-sm max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain"
       style={{ 
         backgroundColor: 'rgba(255, 255, 255, 0.97)',
         background: 'linear-gradient(to bottom right, rgba(255, 255, 255, 0.97), rgba(249, 250, 251, 0.97))',

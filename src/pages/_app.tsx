@@ -50,7 +50,15 @@ const App = ({ Component, pageProps }: AppProps) => {
           />
           <title>Soil Interpretation Engine - Soil Survey Interactive Mapping</title>
         </Head>
-        <main className={`${catamaran.variable} font-sans text-base ${isFullWidth ? 'min-h-screen overflow-y-auto' : 'h-screen h-[100dvh] overflow-hidden'}`}>
+        <main className={`${catamaran.variable} font-sans text-base ${isFullWidth ? 'min-h-dvh overflow-y-auto' : 'h-screen h-[100dvh] overflow-hidden'}`}>
+          {!isFullWidth && (
+            <a
+              href="#page-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-forest-800 focus:shadow-lg"
+            >
+              Skip to content
+            </a>
+          )}
           {isFullWidth ? (
             // Dashboard gets no sidebar
             <Component {...pageProps} />
@@ -59,7 +67,13 @@ const App = ({ Component, pageProps }: AppProps) => {
             <SidebarLayout>
               <div className="flex-1 flex flex-col h-full overflow-hidden">
                 <Breadcrumbs />
-                <div className={`flex-1 flex flex-col ${isFieldAnalysisDetailRoute ? 'overflow-hidden' : 'overflow-auto'} ${(router.pathname === '/soil-map' || router.pathname.startsWith('/soil-health/assessment') || isFieldAnalysisDetailRoute) ? '' : 'p-4 md:p-6 bg-surface'}`}>
+                <div
+                  id="page-content"
+                  role="region"
+                  aria-label="Page content"
+                  tabIndex={isFieldAnalysisDetailRoute ? -1 : 0}
+                  className={`flex-1 flex flex-col ${isFieldAnalysisDetailRoute ? 'overflow-hidden' : 'overflow-auto'} ${(router.pathname === '/soil-map' || router.pathname.startsWith('/soil-health/assessment') || isFieldAnalysisDetailRoute) ? '' : 'p-4 md:p-6 bg-surface'}`}
+                >
                   <Component {...pageProps} />
                 </div>
               </div>

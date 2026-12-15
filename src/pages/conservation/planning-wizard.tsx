@@ -97,7 +97,7 @@ export default function PlanningWizard() {
 
   return (
     <div 
-      className="min-h-screen" 
+      className="min-h-dvh" 
       style={{
         background: 'linear-gradient(to bottom right, #f9fafb, #f0fdf4, #dcfce7)',
       }}
@@ -127,7 +127,9 @@ export default function PlanningWizard() {
 
         {/* Progress Steps */}
         <div className="bg-white rounded-lg shadow-md p-6 mb-8">
-          <div className="flex items-center justify-between mb-8">
+          {/* Scrolls sideways on phones so every step stays reachable */}
+          <div className="overflow-x-auto -mx-2 px-2 pb-1 mb-8">
+          <div className="flex items-center justify-between min-w-[36rem] md:min-w-0">
             {steps.map((step, index) => {
               const IconComponent = step.icon
               const isActive = currentStep === step.id
@@ -185,6 +187,7 @@ export default function PlanningWizard() {
                 </div>
               )
             })}
+          </div>
           </div>
         </div>
 

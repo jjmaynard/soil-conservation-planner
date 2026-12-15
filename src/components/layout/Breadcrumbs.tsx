@@ -16,6 +16,7 @@ const breadcrumbLabels: Record<string, string> = {
   // Conservation
   'planning-wizard': 'Planning Tool',
   'practice-selector': 'Practice Selector',
+  'land-use': 'Land Use',
 
   // Land Suitability
   'crop-suitability': 'Crop Suitability',
@@ -108,26 +109,27 @@ export default function Breadcrumbs() {
         borderBottom: '1px solid var(--color-border)',
       }}
     >
-      <ol className="flex items-center space-x-2 text-sm">
+      {/* One line only: crumbs truncate instead of wrapping and clipping on phones */}
+      <ol className="flex items-center space-x-2 text-sm whitespace-nowrap overflow-hidden min-w-0">
         {breadcrumbs.map((crumb, index) => (
-          <li key={crumb.path} className="flex items-center">
-            {index > 0 && <ChevronRight className="w-4 h-4 mx-2 text-slate-500" />}
+          <li key={crumb.path} className="flex items-center min-w-0">
+            {index > 0 && <ChevronRight className="w-4 h-4 mx-2 flex-shrink-0 text-slate-500" />}
 
             {crumb.isLast ? (
-              <span className="font-semibold flex items-center text-slate-800">
-                {index === 0 && <Home className="w-4 h-4 mr-1" />}
-                {crumb.label}
+              <span className="font-semibold flex items-center min-w-0 text-slate-800" aria-current="page">
+                {index === 0 && <Home className="w-4 h-4 mr-1 flex-shrink-0" />}
+                <span className="truncate max-w-[12rem] sm:max-w-none">{crumb.label}</span>
               </span>
             ) : (
               <Link
                 href={crumb.path}
-                className="transition-colors flex items-center min-h-11 lg:min-h-0 text-slate-600 hover:text-forest-500"
+                className="transition-colors flex items-center min-h-11 lg:min-h-0 min-w-0 text-slate-600 hover:text-forest-500"
                 style={{ color: 'var(--color-slate-600)' }}
                 onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-forest-500)'}
                 onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-slate-600)'}
               >
-                {index === 0 && <Home className="w-4 h-4 mr-1" />}
-                {crumb.label}
+                {index === 0 && <Home className="w-4 h-4 mr-1 flex-shrink-0" />}
+                <span className="truncate max-w-[8rem] sm:max-w-none">{crumb.label}</span>
               </Link>
             )}
           </li>

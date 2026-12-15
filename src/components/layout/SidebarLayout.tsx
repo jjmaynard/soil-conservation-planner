@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/router'
@@ -41,6 +41,19 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
   const router = useRouter()
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const drawerRef = useRef<HTMLElement>(null)
+
+  // Mobile drawer behaves as a modal dialog: Escape closes it, and focus moves
+  // into it when it opens so keyboard and screen-reader users land inside it.
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    drawerRef.current?.querySelector<HTMLElement>('a[href], button')?.focus()
+    return () => document.removeEventListener('keydown', onKey)
+  }, [mobileMenuOpen])
   const [expandedSections, setExpandedSections] = useState<Set<string>>(
     new Set(['Soil Interpretation Toolkit', 'Soil Assessment'])
   )
@@ -137,7 +150,12 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
 
       {/* Sidebar */}
       <aside
+        ref={drawerRef}
+        role={mobileMenuOpen ? 'dialog' : undefined}
+        aria-modal={mobileMenuOpen ? true : undefined}
+        aria-label={mobileMenuOpen ? 'Navigation menu' : undefined}
         className={`
+        overscroll-contain
         fixed lg:static inset-y-0 left-0 z-50
         text-white
         transition-all duration-300 ease-in-out

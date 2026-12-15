@@ -200,7 +200,7 @@ export default function ConservationPracticesModule() {
         <meta name="description" content="Comprehensive NRCS conservation practice standards, recommendations, and implementation guidance" />
       </Head>
 
-      <div className="min-h-screen bg-background">
+      <div className="min-h-dvh bg-background">
         {/* Header */}
         <div 
           className="mb-6 rounded-lg shadow-lg text-white"
@@ -224,7 +224,8 @@ export default function ConservationPracticesModule() {
         {/* View Mode Tabs */}
         <div className="bg-surface border-b shadow-sm border-border">
           <div className="max-w-7xl mx-auto px-4">
-            <div className="flex gap-2 overflow-x-auto">
+            {/* Right-edge fade on phones signals that more tabs scroll in from the side */}
+            <div className="flex gap-2 overflow-x-auto [mask-image:linear-gradient(to_right,#000_88%,transparent)] md:[mask-image:none]">
               <button
                 onClick={() => setViewMode('database')}
                 className="px-6 py-4 font-medium text-sm whitespace-nowrap border-b-2 transition-colors"
