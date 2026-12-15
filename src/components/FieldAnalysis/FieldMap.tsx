@@ -1275,26 +1275,39 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return
 
+    // Phones get a short attribution line instead of the long per-layer list
+    const isPhone = window.matchMedia('(max-width: 767px)').matches
+
     // Initialize map
     const map = L.map(containerRef.current, {
       center: [41.5868, -93.6250], // Iowa center
       zoom: 7,
       zoomControl: false,
+      attributionControl: !isPhone,
       minZoom: 3,
       maxZoom: 18,
     })
 
-    // Add zoom control to bottom right
-    L.control.zoom({
-      position: 'bottomright',
-    }).addTo(map)
+    // Add zoom control to bottom right (desktop only; phones pinch-zoom)
+    if (!isPhone) {
+      L.control.zoom({
+        position: 'bottomright',
+      }).addTo(map)
+    }
 
-    // Add scale control
-    L.control.scale({
-      position: 'bottomleft',
-      imperial: true,
-      metric: true,
-    }).addTo(map)
+    if (isPhone) {
+      // Phones: short required credits only, no Leaflet prefix, no scale bar
+      L.control.attribution({ position: 'bottomleft', prefix: false })
+        .addAttribution('Esri · USDA NASS CSB')
+        .addTo(map)
+    } else {
+      // Add scale control
+      L.control.scale({
+        position: 'bottomleft',
+        imperial: true,
+        metric: true,
+      }).addTo(map)
+    }
 
     // Define base layers with satellite imagery
     const baseLayers = {

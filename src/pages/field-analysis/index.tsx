@@ -419,8 +419,8 @@ export default function FieldAnalysisLanding() {
         )}
 
         {/* Compact Header */}
-        <div 
-          className="px-6 py-2 text-white flex-shrink-0 rounded-lg"
+        <div
+          className="hidden md:block px-6 py-2 text-white flex-shrink-0 rounded-lg"
           style={{ background: 'linear-gradient(to right, var(--color-conservation), var(--color-forest-700))' }}
         >
           <div className="flex items-center justify-between">
@@ -453,7 +453,8 @@ export default function FieldAnalysisLanding() {
         </div>
 
         {/* Main Content: Map + Controls */}
-        <div className="flex-1 relative field-selection-page" data-drawer={drawerCollapsed ? 'collapsed' : 'open'}>
+        {/* Phones: negative margins cancel the page's p-4 so the map runs edge to edge */}
+        <div className="flex-1 relative field-selection-page -m-4 md:m-0" data-drawer={drawerCollapsed ? 'collapsed' : 'open'}>
           {/* Method Selector: floating card at top-left on desktop; bottom drawer on phones.
               The drawer is capped at about half the screen and scrolls, so every control stays reachable. */}
           <div
