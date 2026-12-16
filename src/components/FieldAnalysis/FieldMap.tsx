@@ -1297,9 +1297,12 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
 
     if (isPhone) {
       // Phones: short required credits only, no Leaflet prefix, no scale bar
-      L.control.attribution({ position: 'bottomleft', prefix: false })
-        .addAttribution('Esri · USDA NASS CSB')
-        .addTo(map)
+      // Leaflet makes this the map's attribution control, so every layer adds its own
+      // credit to it. Ignore those so only the short line shows.
+      const credit = L.control.attribution({ position: 'bottomleft', prefix: false })
+      credit.addAttribution('Esri · USDA NASS CSB')
+      credit.addAttribution = () => credit
+      credit.addTo(map)
     } else {
       // Add scale control
       L.control.scale({

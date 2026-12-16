@@ -369,7 +369,8 @@ export default function FieldAnalysisLanding() {
         </div>
       ) : (
         // Show Field Selection Interface after use case is selected
-        <div className="h-full min-h-0 flex flex-col overflow-hidden">
+        // Phones: negative margins cancel the page's p-4 so the map runs edge to edge
+        <div className="h-full min-h-0 flex flex-col overflow-hidden -m-4 md:m-0">
         {/* Planning Wizard Banner */}
         {isFromPlanningWizard && (
           <div 
@@ -453,8 +454,7 @@ export default function FieldAnalysisLanding() {
         </div>
 
         {/* Main Content: Map + Controls */}
-        {/* Phones: negative margins cancel the page's p-4 so the map runs edge to edge */}
-        <div className="flex-1 relative field-selection-page -m-4 md:m-0" data-drawer={drawerCollapsed ? 'collapsed' : 'open'}>
+        <div className="flex-1 relative field-selection-page" data-drawer={drawerCollapsed ? 'collapsed' : 'open'}>
           {/* Method Selector: floating card at top-left on desktop; bottom drawer on phones.
               The drawer is capped at about half the screen and scrolls, so every control stays reachable. */}
           <div

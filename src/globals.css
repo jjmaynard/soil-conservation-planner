@@ -173,6 +173,13 @@ html {
   .field-selection-page .leaflet-bottom.leaflet-left {
     bottom: calc(50dvh + 0.5rem);
   }
+  /* Pin the attribution to the viewport, not the map, so it always sits above the
+     drawer (the drawer is capped at 50dvh, measured from the same bottom edge). */
+  .field-selection-page .leaflet-bottom.leaflet-left {
+    position: fixed;
+    left: 0;
+    z-index: 1001;
+  }
   .field-selection-page .field-status-banner {
     bottom: calc(50dvh + 0.5rem) !important;
   }

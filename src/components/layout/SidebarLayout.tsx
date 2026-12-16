@@ -380,7 +380,9 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
         {/* Mobile Header */}
-        <header className="lg:hidden h-16 flex items-center justify-between px-4 flex-shrink-0 bg-surface border-b border-border">
+        {/* Field selection (/field-analysis) hides this bar on phones to leave room for the map.
+            The tabbed analysis pages keep it. */}
+        <header className={`${router.pathname === '/field-analysis' ? 'max-md:hidden' : ''} lg:hidden h-16 flex items-center justify-between px-4 flex-shrink-0 bg-surface border-b border-border`}>
           <button
             onClick={() => setMobileMenuOpen(true)}
             className="p-2 rounded-lg transition-colors min-w-[44px] min-h-[44px]"
