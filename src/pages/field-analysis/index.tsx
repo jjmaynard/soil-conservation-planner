@@ -479,7 +479,7 @@ export default function FieldAnalysisLanding() {
               else if (dy > 50 && start.scrollTop <= 0) drawerStepDown()
             }}
           >
-            {drawerMode === 'full' && (
+            {drawerMode !== 'collapsed' && (
               <button
                 type="button"
                 onClick={() => setDrawerMode('collapsed')}

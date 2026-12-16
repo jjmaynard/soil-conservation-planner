@@ -194,6 +194,29 @@ html {
   .field-selection-page[data-drawer='collapsed'] .field-status-banner {
     bottom: calc(44px + 0.75rem + env(safe-area-inset-bottom)) !important;
   }
+  /* Attribution: a single small line, as in the SoilStrata app */
+  .field-selection-page .leaflet-control-attribution {
+    font-size: 9px;
+    line-height: 12px;
+    padding: 1px 4px;
+    background: rgba(255, 255, 255, 0.75);
+  }
+  /* Map tool buttons (layers, draw / edit) at about 32px, as in the SoilStrata app.
+     Note: below the 44px touch-target guideline. */
+  .field-selection-page .leaflet-control-layers-toggle {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 8px !important;
+  }
+  .field-selection-page .leaflet-control-layers-toggle::before {
+    width: 18px;
+    height: 18px;
+  }
+  .field-selection-page .leaflet-touch .leaflet-draw-toolbar a {
+    width: 26px;
+    height: 26px;
+    padding: 3px;
+  }
   /* Drawer open full screen: it covers the map, so the map's bottom controls are hidden */
   .field-selection-page[data-drawer='full'] .field-drawer {
     height: 100dvh;
