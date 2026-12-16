@@ -380,10 +380,10 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
         {/* Mobile Header */}
-        {/* Field selection (/field-analysis) uses a slim dark bar so the map keeps most of the screen.
-            Other pages keep the standard light bar. */}
-        <header className={`lg:hidden flex items-center justify-between px-3 flex-shrink-0 border-b ${
-          router.pathname === '/field-analysis' ? 'h-12 bg-[#1c2b39] border-[#1c2b39]' : 'h-16 px-4 bg-surface border-border'
+        {/* Field selection (/field-analysis) uses a slimmer bar so the map keeps more of the screen.
+            Colours stay the same as the rest of the app. */}
+        <header className={`lg:hidden flex items-center justify-between px-3 flex-shrink-0 bg-surface border-b border-border ${
+          router.pathname === '/field-analysis' ? 'h-12' : 'h-16 px-4'
         }`}>
           <button
             onClick={() => setMobileMenuOpen(true)}
@@ -393,14 +393,14 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
             onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
             aria-label="Open menu"
           >
-            <Menu className={`w-6 h-6 ${router.pathname === '/field-analysis' ? 'text-white' : 'text-text'}`} />
+            <Menu className="w-6 h-6 text-text" />
           </button>
 
           <Link href="/" className="flex items-center space-x-2 min-h-11">
             <div className="rounded-lg p-1.5 bg-forest-500">
               <Image src="/nrcs.png" alt="NRCS logo" width={20} height={20} className="w-5 h-5" priority />
             </div>
-            <span className={`font-bold text-sm ${router.pathname === '/field-analysis' ? 'text-white' : 'text-text'}`}>Soil Interpretation Explorer</span>
+            <span className="font-bold text-sm text-text">Soil Interpretation Explorer</span>
           </Link>
 
           <div className="w-10" /> {/* Spacer for centering */}

@@ -194,6 +194,15 @@ html {
   .field-selection-page[data-drawer='collapsed'] .field-status-banner {
     bottom: calc(44px + 0.75rem + env(safe-area-inset-bottom)) !important;
   }
+  /* Drawer open full screen: it covers the map, so the map's bottom controls are hidden */
+  .field-selection-page[data-drawer='full'] .field-drawer {
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+  .field-selection-page[data-drawer='full'] .leaflet-bottom,
+  .field-selection-page[data-drawer='full'] .field-status-banner {
+    display: none !important;
+  }
 }
 
 /* Leaflet-draw toolbar (edit / delete) on touch screens. Its icons are sprite
