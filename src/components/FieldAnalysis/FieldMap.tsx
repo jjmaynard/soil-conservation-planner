@@ -2556,7 +2556,7 @@ const FieldMap = forwardRef<FieldMapRef, FieldMapProps>(({
 
       {/* Dynamic Legend (Bottom Right) */}
       {mode === 'analysis' && activeLayers.some(id => LEGEND_DATA[id]) && (
-        <div className="absolute bottom-20 sm:bottom-24 right-2 sm:right-3 bg-white/95 backdrop-blur-sm shadow-xl z-[1000] max-w-[min(92vw,260px)] sm:max-w-[220px] border border-gray-100 rounded-lg overflow-hidden transition-all duration-300">
+        <div className="absolute bottom-2 md:bottom-24 right-2 md:right-3 bg-white/95 backdrop-blur-sm shadow-xl z-[1000] max-w-[min(92vw,260px)] sm:max-w-[220px] border border-gray-100 rounded-lg overflow-hidden transition-all duration-300">
           <div 
             className="flex items-center justify-between px-3 py-2 bg-gray-50 border-b border-gray-100 cursor-pointer hover:bg-gray-100 transition-colors"
             onClick={() => setIsLegendOpen(!isLegendOpen)}
