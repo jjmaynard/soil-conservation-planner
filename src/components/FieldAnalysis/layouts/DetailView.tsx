@@ -309,7 +309,7 @@ export default function DetailView({
   }
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col md:h-full">
       {/* Tab Navigation - Horizontal Scroll */}
       <div className="border-b border-gray-200 bg-white">
         <div className="flex overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 scroll-smooth">
@@ -340,7 +340,7 @@ export default function DetailView({
       </div>
 
       {/* Tab Content and Map */}
-      <div className="flex-1 min-h-0 bg-gray-50 flex flex-col xl:flex-row gap-3 sm:gap-4 p-3 sm:p-4 xl:p-6 overflow-hidden">
+      <div className="flex-1 min-h-0 bg-gray-50 flex flex-col xl:flex-row gap-3 sm:gap-4 p-3 sm:p-4 xl:p-6 md:overflow-hidden">
         {/* Left: Tab Content */}
         <div className="order-2 xl:order-1 flex-1 min-h-0 overflow-y-auto">
           {/* Tab Header */}

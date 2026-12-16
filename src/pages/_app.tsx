@@ -72,7 +72,7 @@ const App = ({ Component, pageProps }: AppProps) => {
                   role="region"
                   aria-label="Page content"
                   tabIndex={isFieldAnalysisDetailRoute ? -1 : 0}
-                  className={`flex-1 flex flex-col ${isFieldAnalysisDetailRoute ? 'overflow-hidden' : 'overflow-auto'} ${(router.pathname === '/soil-map' || router.pathname.startsWith('/soil-health/assessment') || isFieldAnalysisDetailRoute) ? '' : 'p-4 md:p-6 bg-surface'}`}
+                  className={`flex-1 flex flex-col ${isFieldAnalysisDetailRoute ? 'overflow-auto md:overflow-hidden' : 'overflow-auto'} ${(router.pathname === '/soil-map' || router.pathname.startsWith('/soil-health/assessment') || isFieldAnalysisDetailRoute) ? '' : 'p-4 md:p-6 bg-surface'}`}
                 >
                   <Component {...pageProps} />
                 </div>
