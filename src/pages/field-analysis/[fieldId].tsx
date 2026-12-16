@@ -408,9 +408,9 @@ export default function FieldAnalysisDetail() {
           className="p-2 text-white flex-shrink-0 rounded-lg"
           style={{ background: 'linear-gradient(to right, var(--color-conservation), var(--color-forest-700))' }}
         >
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <Link 
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-4 min-w-0">
+              <Link
                 href="/field-analysis"
                 className="transition-opacity hover:opacity-80"
               >
@@ -438,7 +438,7 @@ export default function FieldAnalysisDetail() {
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2 md:gap-3">
               {/* View Mode Toggle */}
               <div className="flex items-center gap-1 p-1 rounded-lg" style={{ backgroundColor: 'rgba(255,255,255,0.2)' }}>
                 <button
