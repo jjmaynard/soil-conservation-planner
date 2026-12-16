@@ -405,11 +405,11 @@ export default function FieldAnalysisDetail() {
       <div className="md:h-full min-h-0 md:overflow-hidden bg-gray-50 flex flex-col">
         {/* Header */}
         <div 
-          className="p-2 text-white flex-shrink-0 rounded-lg"
+          className="px-3 py-2 md:p-2 text-white flex-shrink-0 rounded-lg"
           style={{ background: 'linear-gradient(to right, var(--color-conservation), var(--color-forest-700))' }}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-4 min-w-0">
+            <div className="flex items-center gap-3 md:gap-4 min-w-0 w-full md:w-auto">
               <Link
                 href="/field-analysis"
                 className="transition-opacity hover:opacity-80"
@@ -418,14 +418,14 @@ export default function FieldAnalysisDetail() {
               </Link>
               <div>
                 <div className="flex items-center gap-3">
-                  <h1 className="text-xl font-bold tracking-tight">{fieldData.name}</h1>
+                  <h1 className="text-base md:text-xl font-bold tracking-tight truncate min-w-0">{fieldData.name}</h1>
                   
                   {/* Combined Land Type and Use Case Badge */}
                   {landTypeInfo && selectedUseCase && (() => {
                     const useCaseInfo = getUseCase(selectedUseCase);
                     return useCaseInfo ? (
-                      <span 
-                        className="text-xs px-3 py-1 rounded-full font-medium"
+                      <span
+                        className="hidden md:inline-block text-xs px-3 py-1 rounded-full font-medium"
                         style={{ backgroundColor: 'rgba(255, 255, 255, 0.25)' }}
                       >
                         {landTypeInfo.name} - {useCaseInfo.short_name}
@@ -438,7 +438,7 @@ export default function FieldAnalysisDetail() {
                 </p>
               </div>
             </div>
-            <div className="flex flex-wrap items-center gap-2 md:gap-3">
+            <div className="flex items-center gap-2 md:gap-3 w-full md:w-auto">
               {/* View Mode Toggle */}
               <div className="flex items-center gap-1 p-1 rounded-lg" style={{ backgroundColor: 'rgba(255,255,255,0.2)' }}>
                 <button
@@ -468,11 +468,12 @@ export default function FieldAnalysisDetail() {
               {/* Export Button */}
               <button
                 onClick={handleExportReport}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-white"
+                className="flex items-center gap-2 px-2.5 md:px-4 py-2 rounded-lg transition-colors bg-white"
                 style={{ color: '#16a34a' }}
+                aria-label="Export report"
               >
                 <Download className="w-4 h-4" />
-                Export
+                <span className="hidden md:inline">Export</span>
               </button>
 
               {/* Settings */}

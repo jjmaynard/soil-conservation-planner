@@ -102,7 +102,7 @@ export default function Breadcrumbs() {
 
   return (
     <nav 
-      className={`${router.pathname === '/field-analysis' ? 'hidden md:block ' : ''}px-4 md:px-6 py-2`}
+      className={`${router.pathname === '/field-analysis' || router.pathname === '/field-analysis/[fieldId]' ? 'hidden md:block ' : ''}px-4 md:px-6 py-2`}
       aria-label="Breadcrumb"
       style={{
         background: 'linear-gradient(to right, var(--color-forest-50), var(--color-forest-100), var(--color-forest-200))',
