@@ -5,6 +5,7 @@
 import { useState, useEffect } from 'react'
 import { AlertTriangle, CheckCircle } from 'lucide-react'
 import type { EnhancedFieldData } from '#hooks/useComprehensiveFieldAssessment'
+import { rateSurfaceLoss } from '#utils/svi'
 
 interface ResourceConcernsProps {
   fieldId: string
@@ -169,14 +170,10 @@ export default function ResourceConcerns({ fieldId, geeData, fieldAcres = 0 }: R
 
       // 6. SOIL QUALITY (SVI) CONCERN
       // Supports both legacy normalized means (0-1) and class-based means (1-4)
-      const sviMean = combined.svi.surface_loss_mean
-      const isClassScale = sviMean > 1.2
-      const isSviConcern = isClassScale ? sviMean > 2.0 : sviMean > 0.5
+      const sviRating = rateSurfaceLoss(combined.svi.surface_loss_mean)
 
-      if (isSviConcern) {
-        const severity = isClassScale
-          ? (sviMean > 3.2 ? 'High' : sviMean > 2.5 ? 'Moderate' : 'Low')
-          : (sviMean > 0.7 ? 'High' : sviMean > 0.6 ? 'Moderate' : 'Low')
+      if (sviRating.isConcern) {
+        const severity = sviRating.severity
         
         detectedConcerns.push({
           id: 'svi',

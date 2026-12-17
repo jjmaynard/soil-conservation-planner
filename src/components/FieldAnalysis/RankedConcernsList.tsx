@@ -4,6 +4,7 @@
 
 import { AlertTriangle, TrendingDown, Droplets, Target, Sprout, Shield } from 'lucide-react'
 import type { EnhancedFieldData } from '#hooks/useComprehensiveFieldAssessment'
+import { rateSurfaceLoss } from '#utils/svi'
 
 interface RankedConcernsListProps {
   geeData?: EnhancedFieldData | null
@@ -106,16 +107,17 @@ export default function RankedConcernsList({ geeData, compact = false }: RankedC
 
     // Soil Vulnerability (SVI)
     const surfaceLoss = combined.svi.surface_loss_mean || 0
-    if (surfaceLoss > 0.4) {
-      const sviScore = surfaceLoss * 100
+    const sviRating = rateSurfaceLoss(surfaceLoss)
+    if (sviRating.isConcern) {
+      const sviScore = sviRating.score
       concerns.push({
         id: 'svi',
         name: 'Soil Vulnerability',
         category: 'soil_quality',
         priority: Math.min(10, Math.round(sviScore / 10)),
-        severity: surfaceLoss > 0.7 ? 'High' : surfaceLoss > 0.55 ? 'Moderate' : 'Low',
+        severity: sviRating.severity,
         impactScore: sviScore,
-        primaryMetric: `SVI: ${surfaceLoss.toFixed(2)}`,
+        primaryMetric: `SVI class: ${surfaceLoss.toFixed(2)} of 4`,
         icon: Shield
       })
     }

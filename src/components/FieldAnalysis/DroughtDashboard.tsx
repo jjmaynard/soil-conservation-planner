@@ -5,6 +5,7 @@
 import { useState, useEffect } from 'react'
 import { CloudRain, AlertTriangle, TrendingUp, TrendingDown, Minus, Droplets, Thermometer } from 'lucide-react'
 import type { EnhancedFieldData } from '#hooks/useComprehensiveFieldAssessment'
+import { getPDSIDroughtClass, type PDSIDroughtClass } from '#utils/pdsi'
 
 interface DroughtDashboardProps {
   geeData?: EnhancedFieldData | null
@@ -14,7 +15,7 @@ interface DroughtDashboardProps {
 interface DroughtCondition {
   timeframe: string
   period: string
-  status: 'Normal' | 'Dry' | 'Moderate Drought' | 'Severe Drought' | 'Extreme Drought'
+  status: 'Normal' | 'Dry' | PDSIDroughtClass
   icon: any
   description: string
   relevantFor: string[]
@@ -59,20 +60,17 @@ export default function DroughtDashboard({ geeData, fieldId }: DroughtDashboardP
     if (pdsi >= 3) return 'Very Wet'
     if (pdsi >= 2) return 'Moderately Wet'
     if (pdsi >= 1) return 'Slightly Wet'
-    if (pdsi >= -1) return 'Normal'
-    if (pdsi >= -2) return 'Moderate Drought'
-    if (pdsi >= -3) return 'Severe Drought'
-    if (pdsi >= -4) return 'Extreme Drought'
-    return 'Exceptional Drought'
+    return getPDSIDroughtClass(pdsi) ?? 'Normal'
   }
 
   const getPDSIColor = (pdsi: number) => {
     if (pdsi >= 2) return { bg: '#065f46', text: '#ffffff' } // Very wet
     if (pdsi >= 1) return { bg: '#16a34a', text: '#ffffff' } // Wet
-    if (pdsi >= -1) return { bg: '#84cc16', text: '#1f2937' } // Normal
-    if (pdsi >= -2) return { bg: '#fbbf24', text: '#1f2937' } // Moderate drought
-    if (pdsi >= -3) return { bg: '#f97316', text: '#ffffff' } // Severe drought
-    return { bg: '#dc2626', text: '#ffffff' } // Extreme drought
+    if (pdsi > -1) return { bg: '#84cc16', text: '#1f2937' } // Normal
+    if (pdsi > -2) return { bg: '#fbbf24', text: '#1f2937' } // Mild drought
+    if (pdsi > -3) return { bg: '#f97316', text: '#ffffff' } // Moderate drought
+    if (pdsi > -4) return { bg: '#dc2626', text: '#ffffff' } // Severe drought
+    return { bg: '#7f1d1d', text: '#ffffff' } // Extreme drought
   }
 
   const getWaterBalanceStatus = (balance: number) => {
@@ -103,17 +101,17 @@ export default function DroughtDashboard({ geeData, fieldId }: DroughtDashboardP
       {
         timeframe: 'Seasonal',
         period: '90-day',
-        status: pdsiMean >= -1 ? 'Normal' : pdsiMean >= -2 ? 'Moderate Drought' : 'Severe Drought',
+        status: getPDSIDroughtClass(pdsiMean) ?? 'Normal',
         icon: Sprout,
-        description: pdsiMean >= -1 ? 'Normal growing conditions' : 'Crop stress likely',
+        description: getPDSIDroughtClass(pdsiMean) ? 'Crop stress likely' : 'Normal growing conditions',
         relevantFor: ['Crop selection', 'Cover crop establishment', 'Pest management']
       },
       {
         timeframe: 'Annual',
         period: '365-day',
-        status: pdsiMean >= 0 ? 'Normal' : pdsiMean >= -2 ? 'Moderate Drought' : 'Severe Drought',
+        status: getPDSIDroughtClass(pdsiMean) ?? 'Normal',
         icon: CloudRain,
-        description: pdsiMean >= 0 ? 'Normal annual precipitation' : 'Below-normal precipitation',
+        description: getPDSIDroughtClass(pdsiMean) ? 'Below-normal precipitation' : 'Normal annual precipitation',
         relevantFor: ['Conservation planning', 'Water resource management', 'Long-term strategies']
       }
     ]
