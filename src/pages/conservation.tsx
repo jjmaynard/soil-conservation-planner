@@ -69,6 +69,10 @@ export default function ConservationPracticesModule() {
   const allCategories = nrcsPracticesData.categories
   const allResourceConcerns = resourceConcernsData.resourceConcerns
 
+  // Practices list concern IDs or, where unmapped, plain labels
+  const getConcernName = (concern: string) =>
+    allResourceConcerns.find((c: any) => c.id === concern)?.name ?? concern
+
   // Filter practices based on search and category
   const filteredPractices = useMemo(() => {
     let practices = allNRCSPractices
@@ -476,7 +480,7 @@ export default function ConservationPracticesModule() {
                                       className="text-xs px-2 py-1 rounded"
                                       style={{ backgroundColor: '#fef3c7', color: '#92400e' }}
                                     >
-                                      {concern}
+                                      {getConcernName(concern)}
                                     </span>
                                   ))}
                                 </div>
