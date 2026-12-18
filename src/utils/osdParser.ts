@@ -416,23 +416,6 @@ function parseRemarks(text: string): any {
 }
 
 /**
- * Load OSD file from the file system (for use in API routes)
- */
-export async function loadOSDFile(componentName: string): Promise<string | null> {
-  try {
-    const fs = await import('fs/promises')
-    const path = await import('path')
-    
-    const osdPath = path.join(process.cwd(), 'Property_Panel_Guide', 'OSD', `${componentName.toUpperCase()}.txt`)
-    const content = await fs.readFile(osdPath, 'utf-8')
-    return content
-  } catch (error) {
-    console.error(`Error loading OSD file for ${componentName}:`, error)
-    return null
-  }
-}
-
-/**
  * Format OSD data for display
  */
 export function formatOSDForDisplay(osd: OSDData): Record<string, any> {

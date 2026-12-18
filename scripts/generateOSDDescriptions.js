@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const OSD_SOURCE_DIR = path.join(__dirname, '..', 'Property_Panel_Guide', 'OSD');
+const OSD_SOURCE_DIR = path.join(__dirname, '..', 'data', 'osd-source');
 const OUTPUT_FILE = path.join(__dirname, '..', 'public', 'data', 'osd-descriptions.json');
 
 // Parse OSD text file
