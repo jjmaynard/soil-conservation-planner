@@ -28,6 +28,6 @@
       "#root/*": ["./*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "Property_Panel_Guide/**/*.json"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
   "exclude": ["node_modules", "Property_Panel_Guide/**/*"]
 }

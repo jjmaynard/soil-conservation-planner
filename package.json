@@ -15,7 +15,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "generate:osd": "node scripts/generateOSDDescriptions.js"
   },
   "dependencies": {
     "@mapbox/vector-tile": "^2.0.5",

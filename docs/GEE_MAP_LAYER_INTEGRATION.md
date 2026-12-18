@@ -207,11 +207,11 @@ const { layerGroups, activeLayers, toggleLayer } = useLayerGroups()
 - [ ] Mobile responsive layout
 
 ## Documentation References
-- [GEE API Architecture](../Property_Panel_Guide/gee-api-docs/architecture.md)
-- [Next.js Integration Guide](../Property_Panel_Guide/gee-api-docs/nextjs-integration.md)
-- [React Hooks Guide](../Property_Panel_Guide/gee-api-docs/nextjs-react-hooks.md)
-- [Soil Properties Integration](../Property_Panel_Guide/gee-api-docs/SOLUS_INTEGRATION.md)
-- [Terrain Properties Integration](../Property_Panel_Guide/gee-api-docs/TERRAIN_INTEGRATION.md)
+- GEE API Architecture (archived, not in repo: `Property_Panel_Guide/gee-api-docs/architecture.md`)
+- Next.js Integration Guide (archived, not in repo: `Property_Panel_Guide/gee-api-docs/nextjs-integration.md`)
+- React Hooks Guide (archived, not in repo: `Property_Panel_Guide/gee-api-docs/nextjs-react-hooks.md`)
+- Soil Properties Integration (archived, not in repo: `Property_Panel_Guide/gee-api-docs/SOLUS_INTEGRATION.md`)
+- Terrain Properties Integration (archived, not in repo: `Property_Panel_Guide/gee-api-docs/TERRAIN_INTEGRATION.md`)
 
 ## API Endpoints Used
 - `GET /api/soil-properties/list` - List all soil properties

@@ -43,7 +43,7 @@ A task is **done** when none of its rows is Unverified, every implemented row ci
 
 ## Evaluation log
 
-T02, T03, T04, T06, T07, T11 and T13 were evaluated against commit `69e3cacf`. Code was compared by diff, exports, imports and searches; documentation was classified from headings and opening sections rather than read line by line. For T04, T07 and T11 the Guide's large components and documents were compared by structure, key rules and headings, not line by line. The browser was used only for the soil health results step, the `/land-use` page and the concern name fix; nothing else was confirmed by running the app. T00 is still open.
+every task was evaluated against commit `69e3cacf`. Code was compared by diff, exports, imports and searches; documentation was classified from headings and opening sections rather than read line by line. For T04, T07 and T11 the Guide's large components and documents were compared by structure, key rules and headings, not line by line. The browser was used only for the soil health results step, the `/land-use` page, the soil map layer list and the concern name fix; nothing else was confirmed by running the app. T00 is still open.
 
 ## Task tracker
 
@@ -51,23 +51,23 @@ Status values: Not started, In progress, Blocked, Done.
 
 | ID | Task | Files | Depends on | Status |
 |---|---|---|---|---|
-| T00 | Set up and confirm the baseline | - | - | Not started |
-| T01 | Soil property panel prototypes | 7 | T00 | Not started |
+| T00 | Set up and confirm the baseline | - | - | Done |
+| T01 | Soil property panel prototypes | 7 | T00 | Done |
 | T02 | SSURGO area query library | 10 | T00 | Done |
 | T03 | GEE API docs and erosion module | 31 | T00 | Done |
 | T04 | Drought and resource concern modules | 15 | T00 | Done |
-| T05 | Map layer integration guides | 6 | T00 | Not started |
+| T05 | Map layer integration guides | 6 | T00 | Done |
 | T06 | Conservation practices module | 17 | T00 | Done |
 | T07 | In-field soil health assessment | 26 | T00 | Done |
-| T08 | SSURGO soil interpretations | 6 | T00 | Not started |
-| T09 | Land Capability Classification | 5 | T00 | Not started |
-| T10 | Ecological site (EDIT) integration | 1 | T00 | Not started |
+| T08 | SSURGO soil interpretations | 6 | T00 | Done |
+| T09 | Land Capability Classification | 5 | T00 | Done |
+| T10 | Ecological site (EDIT) integration | 1 | T00 | Done |
 | T11 | Multi land use framework | 28 | T00 | Done |
-| T12 | Site design and feature guides | 6 | T00 | Not started |
+| T12 | Site design and feature guides | 6 | T00 | Done |
 | T13 | Colour system | 3 | T00 | Done |
-| T14 | OSD dataset | 24,407 | T00 | Not started |
-| T15 | Consolidate findings and gap backlog | - | T01-T14 | Not started |
-| T16 | Apply dispositions and clean up the repo | - | T15 | Not started |
+| T14 | OSD dataset | 24,407 | T00 | Done |
+| T15 | Consolidate findings and gap backlog | - | T01-T14 | Done |
+| T16 | Apply dispositions and clean up the repo | - | T15 | Done |
 
 Suggested order: T02, T06 and T13 first (known copies, quick to close), then T03, T04, T07 and T11, then the rest.
 
@@ -75,9 +75,19 @@ Suggested order: T02, T06 and T13 first (known copies, quick to close), then T03
 
 ### T00: Set up and confirm the baseline
 
-- [ ] Compare the backup with the working folder (file count and checksums)
-- [ ] Record the app commit being evaluated
-- [ ] Run the app and list its routes, to check features in the browser
+- [x] Compare the backup with the working folder (file count and checksums)
+- [x] Record the app commit being evaluated
+- [x] Run the app and list its routes, to check features in the browser
+
+**Notes:**
+
+- **Backup:** `Projects/Property_Panel_Guide-SoilInterpExplorer-Backup`, outside this repo. Compared on 2026-12-17 with SHA-256 over every file: 24,568 files in each (161 outside `OSD/` plus 24,407 in `OSD/`), none only on one side, **0 differences**. The working copy is therefore still identical to the backup, and nothing in the evaluation changed it.
+- **Commit:** the app was evaluated at `69e3cacf`. Since then four commits landed (`1d82b8e4` concern names, `f478cf0e` drought and SVI, `dcd4c003` this document, merge `276f61e4`). None touched `Property_Panel_Guide/`. Current `master` is `276f61e4`.
+- **Routes** (pages router, 17 pages and 20 API routes):
+  - Pages: `/`, `/conservation`, `/conservation/planning-wizard`, `/field-analysis`, `/field-analysis/[fieldId]`, `/field-analysis/hybrid/[fieldId]`, `/land-use`, `/reports`, `/soil-health`, `/soil-health/assessment/[fieldId]`, `/soil-map`, `/suitability`, `/suitability/crop-suitability`, `/tools`, `/tools/nutrient-calc`, `/tools/rusle2`, `/tools/rusle-eos`.
+  - API: `/api/cdl-value`, `/api/cropscape`, `/api/ecological-site/[ecoclassid]` (and `/overview`), `/api/gee/[...path]` plus fixed proxies for drought, comprehensive resource concerns, RUSLE and terrain (each with and without an `/api` segment) and zone delineate and optimize, `/api/gee-properties/list` and two tile routes, `/api/osd`, `/api/point-assessment/comprehensive`.
+  - Not in the app, as the earlier tasks found: Field Work and State Resources sections.
+- **Running app:** the dev server on port 3188 (started before this task; I did not start or stop it) answered 200 for `/conservation`, `/soil-map`, `/soil-health`, `/land-use`, `/field-analysis`, `/tools/rusle-eos` and `/tools/nutrient-calc`. The first request to `/` timed out while the page compiled and was not repeated. Status codes show only that the pages render; the browser checks that were made are listed in the evaluation log.
 
 ### T01: Soil property panel prototypes
 
@@ -85,16 +95,20 @@ Suggested order: T02, T06 and T13 first (known copies, quick to close), then T03
 
 **Key questions**
 
-- [ ] Which classification classes and thresholds appear in the app?
-- [ ] Which panel features (tabs, depth views, ratings) were dropped?
+- [x] Which classification classes and thresholds appear in the app?
+- [x] Which panel features (tabs, depth views, ratings) were dropped?
 
 **Work**
 
-- [ ] Evaluate the 7 files
-- [ ] Fill in the crosswalk rows
-- [ ] Write notes and gaps
+- [x] Evaluate the 7 files
+- [x] Fill in the crosswalk rows
+- [x] Write notes and gaps
 
 **Notes:**
+
+- **Which classes and thresholds appear in the app?** The five property classifications (clay, organic matter, pH, available water, conductivity), with the same ranges, in `OSDPanel.tsx`. One label differs (see the classification row).
+- **Which panel features were dropped?** The taxonomy tab, the quality score and the generated legends. The app added SSURGO and cropland tabs.
+- Nothing in the Guide's panel files is imported by the app, so none of the files needs to stay for the app to run.
 
 ### T02: SSURGO area query library
 
@@ -184,16 +198,22 @@ Checked against the live schema at `/openapi.json` on 2026-12-16. No calculation
 
 **Key questions**
 
-- [ ] Which SOLUS and terrain layers are available on the map?
-- [ ] Which files duplicate files of the same name in `gee-api-docs/`?
+- [x] Which SOLUS and terrain layers are available on the map?
+- [x] Which files duplicate files of the same name in `gee-api-docs/`?
 
 **Work**
 
-- [ ] Evaluate the 6 files
-- [ ] Fill in the crosswalk rows
-- [ ] Write notes and gaps
+- [x] Evaluate the 6 files
+- [x] Fill in the crosswalk rows
+- [x] Write notes and gaps
 
 **Notes:**
+
+- **Which layers are on the map?** All of the live API's properties: 25 soil (including the four SOLUS layers, three SVI layers and five crop productivity layers) and 11 terrain, which match the Guide's lists. Checked by calling the two list routes on 2026-12-17 and loading `/soil-map` in a browser, where the properties list returned 200 and SOLUS and terrain names appeared. Every layer was not counted on screen.
+- **Duplicates:** `nextjs-integration.md` and `nextjs-react-hooks.md` here are byte-identical to the copies in `gee-api-docs/`.
+- Out of date: the Guide and `docs/GEE_MAP_LAYER_INTEGRATION.md` say 29 soil and 40 total properties; the live API has 25 and 36. The same count is in comments in `src/hooks/` and `src/types/mapLayers.ts`.
+- **Gap (depth selector):** the depth control does not change any map layer. In `SoilMap.tsx` the selected depth is only logged for rasters; it is passed to the point soil profile request, which `.env.local` points at `http://localhost:8000`. The SOLUS layers exist only at 0 cm.
+- Dead code: `GEELayerControl.tsx`, `GEELayerProvider.tsx` and `useLayerGroups` are not used by any page, and `hooks/useMapLayers.tsx` is a different file hidden behind `useMapLayers.ts`. `DepthSelector.tsx` is not used.
 
 ### T06: Conservation practices module
 
@@ -247,16 +267,20 @@ Checked against the live schema at `/openapi.json` on 2026-12-16. No calculation
 
 **Key questions**
 
-- [ ] Which interpretations are queried and shown?
-- [ ] Are the app components actually rendered on a page?
+- [x] Which interpretations are queried and shown?
+- [x] Are the app components actually rendered on a page?
 
 **Work**
 
-- [ ] Evaluate the 6 files
-- [ ] Fill in the crosswalk rows
-- [ ] Write notes and gaps
+- [x] Evaluate the 6 files
+- [x] Fill in the crosswalk rows
+- [x] Write notes and gaps
 
 **Notes:**
+
+- **Which interpretations are queried and shown?** All `cointerp` rows for each component are queried in `SoilMap.tsx:853` with no filter, and shown by `OSDPanel`. Plain-language translations exist for land capability, hydrologic group and drainage class only.
+- **Are the app components rendered?** `ui/SoilDashboard.tsx` is (from `PropertyPanel.tsx:2607`). `ui/SoilInterpretationsComponent.tsx` is not imported anywhere, although `docs/LCC_ARCHITECTURE.md` describes it as the "Interpretations Tab".
+- **Gap:** the Guide's wildlife habitat, engineering, corrosion and frost action translations, and its recommendation generator, were not ported.
 
 ### T09: Land Capability Classification
 
@@ -264,16 +288,21 @@ Checked against the live schema at `/openapi.json` on 2026-12-16. No calculation
 
 **Key questions**
 
-- [ ] Is any LCC class or subclass logic in the app?
-- [ ] Do the SQL queries still run against Soil Data Access?
+- [x] Is any LCC class or subclass logic in the app?
+- [x] Do the SQL queries still run against Soil Data Access?
 
 **Work**
 
-- [ ] Evaluate the 5 files
-- [ ] Fill in the crosswalk rows
-- [ ] Write notes and gaps
+- [x] Evaluate the 5 files
+- [x] Fill in the crosswalk rows
+- [x] Write notes and gaps
 
 **Notes:**
+
+- **Is any LCC logic in the app?** Yes. `src/lib/lcc-formatter.ts` parses the class and subclass, describes them, lists limitations and builds management notes for the dominant component. It is used by `OSDPanel`, `PropertyPanel` and `SoilDashboard`.
+- **Do the SQL queries still run?** No. All 8 queries fail on Soil Data Access (run 2026-12-17 with placeholder values). They use columns that do not exist, for example `cointerp.interpname`, `rating_class`, `component.awc_r` and `kffact`. LCC is stored in `component.nirrcapcl`, `nirrcapscl`, `irrcapcl` and `irrcapscl`, which the app already reads.
+- **Gap:** no map unit or area-weighted LCC summary. The field analysis soil table shows the non-irrigated class of each component only (`useFieldSSURGO.ts:443`).
+- The field analysis components do not import `lcc-formatter.ts`.
 
 ### T10: Ecological site (EDIT) integration
 
@@ -281,15 +310,19 @@ Checked against the live schema at `/openapi.json` on 2026-12-16. No calculation
 
 **Key questions**
 
-- [ ] Which EDIT endpoints are used, and which documented ones are not?
+- [x] Which EDIT endpoints are used, and which documented ones are not?
 
 **Work**
 
-- [ ] Evaluate the 1 files
-- [ ] Fill in the crosswalk rows
-- [ ] Write notes and gaps
+- [x] Evaluate the 1 files
+- [x] Fill in the crosswalk rows
+- [x] Write notes and gaps
 
 **Notes:**
+
+- **Which endpoints are used?** Both documented ones: the full description and the overview.
+- **Gap (host):** `edit-api.ts:121` still uses `edit.jornada.nmsu.edu`. It redirects to `edit.sc.egov.usda.gov`, and the redirect for the full description repeats the query string (`?measurementSystem=usc?measurementSystem=usc`). Whether the app copes with that was not tested.
+- **Not checked:** on 2026-12-17 both hosts answered 503, so the response shape could not be compared with the app's types.
 
 ### T11: Multi land use framework
 
@@ -325,16 +358,21 @@ Checked against the live schema at `/openapi.json` on 2026-12-16. No calculation
 
 **Key questions**
 
-- [ ] Which planned sections and routes exist?
-- [ ] Is the CSB tile backend described here the one in use?
+- [x] Which planned sections and routes exist?
+- [x] Is the CSB tile backend described here the one in use?
 
 **Work**
 
-- [ ] Evaluate the 6 files
-- [ ] Fill in the crosswalk rows
-- [ ] Write notes and gaps
+- [x] Evaluate the 6 files
+- [x] Fill in the crosswalk rows
+- [x] Write notes and gaps
 
 **Notes:**
+
+- **Which planned sections and routes exist?** Of the six sections in the layout plan, Field Work and State Resources have no pages. `/tools/nutrient-calc` exists but its sidebar entry is commented out, and `/tools/rusle2` only redirects to `/tools/rusle-eos`.
+- **Is the CSB tile backend in use?** No. The app reads a PMTiles archive on Cloudflare R2 (`docs/CSB_ARCHITECTURE.md` and `docs/CSB_R2_*.md` cover it), not the FastAPI service in the Guide.
+- **Gap:** the crop suitability host (`us-gaez-api.vercel.app`) is hard-coded.
+- Found in passing: the top navigation "Github" link points to the starter template's repository (`richard-unterberg/typescript-next-leaflet-starter`), not this project.
 
 ### T13: Colour system
 
@@ -361,27 +399,117 @@ Checked against the live schema at `/openapi.json` on 2026-12-16. No calculation
 
 **Look in:** `scripts/generateOSDDescriptions.js` and `.ts`, `public/data/osd-descriptions.json`, `src/utils/osdDescriptionLoader.ts`, `src/utils/osdParser.ts`, `src/pages/api/osd.ts`
 
-- [ ] Count series files against entries in `osd-descriptions.json`
-- [ ] Spot-check 20 series for parsing accuracy
-- [ ] Decide which of the two generator scripts to keep
-- [ ] Decide whether to remove `loadOSDFile`: no callers were found, and it looks for files directly in `OSD/` while they sit in letter subfolders
-- [ ] Decide where the source files should live and how to refresh them
+- [x] Count series files against entries in `osd-descriptions.json`
+- [x] Spot-check 20 series for parsing accuracy
+- [x] Decide which of the two generator scripts to keep
+- [x] Decide whether to remove `loadOSDFile`: no callers were found, and it looks for files directly in `OSD/` while they sit in letter subfolders
+- [x] Decide where the source files should live and how to refresh them
 
 **Notes:**
 
+- **Counts match.** 24,407 `.txt` files (A-Z subfolders, 169.7 MB, none empty, every file sits in the folder of its first letter) and 24,407 JSON entries. No series is missing in either direction. All entries carry the same `lastUpdated` of 2025-12-10, so the JSON was built in one run. The 24,407 files are tracked in git, and so is `public/data/osd-descriptions.json` (15.6 MB).
+- **The JSON is a build product that depends on this folder.** `scripts/generateOSDDescriptions.js` reads `Property_Panel_Guide/OSD` by path. Untracking or moving the folder (T16) would break regeneration unless the script's `OSD_SOURCE_DIR` changes with it. The app at run time reads only the JSON, through `osdDescriptionLoader.ts` (used by `OSDPanel`, `PropertyPanel`, `SoilDashboard`).
+- **Parsing is lossy for most series (important).** The generator finds a section only when the header sits alone on its line (`GEOGRAPHIC SETTING` or `GEOGRAPHIC SETTING:`). In 18,771 of 24,407 files the header is followed by text on the same line (`GEOGRAPHIC SETTING:  Dredge soils are...`), and only 5,455 have it alone. So for most series the generator never reads the geographic, drainage or use sections. Results:
+  - Only 4,426 entries (18%) have more than one paragraph; the rest hold just the first descriptive paragraph.
+  - 13,489 entries have a `RANGE IN CHARACTERISTICS` section in the source but no `rangeCharacteristics` in the JSON (13,637 without in total; 148 files have no such section).
+  - 33 entries have an empty description (for example ATSION, CHICONE, CROSSNORE). Their files use a short `KEY: value` list after the `SERIES` line, and the generator's "synthesise from structured data" step produced nothing.
+  - 709 descriptions are under 200 characters.
+- **Spot-check of 20 series** (seeded sample: DREDGE, BLEUMONT, MIRES, DARR, HASSELL, ANNISQUAM, KAWAIHAE, BTREE, TERRIER, ZAYANTE, SURYON, LESHARA, OLENTANGY, TALAWA, MUGWUMP, BLUESKY, CANYOUNG, WAUMAC, VANTO, TOKO): all 20 have a geographic setting and a use section in the source, and in 19 of the 20 neither shows in the JSON text (only MUGWUMP's description mentions use or vegetation). 7 of 20 have no range characteristics. Text that is present is accurate to the source apart from the intended simplifications (for example "mixed alluvium" becomes "mixed river sediments"). The extracted range list covers seven property names only (clay content, soil temperature, moisture regime, soil pH, soil reaction, dry period, depth to restrictive layer) and shows a single item for BLEUMONT. The parser did not misread values; it leaves most of the content out.
+- **Two generators, two parsers.** The `.js` script holds its own parser and produced the shipped JSON (it writes `rangeCharacteristics`). The `.ts` script imports `src/utils/osdTextParser.ts`, writes no range data, needs `ts-node/esm` (check that `ts-node` is installed before relying on it), and its entry type has no `rangeCharacteristics`. `osdTextParser.ts` is imported by nothing except that script. Keep the `.js` script (it is what the data came from and needs no extra tooling); delete the `.ts` script and `osdTextParser.ts`, or fold the better of the two parsers into one file. Neither is run from a `package.json` script.
+- **`loadOSDFile`** (`osdParser.ts:421`) has no callers, builds `OSD/<NAME>.txt` without the letter subfolder, and so would fail. Remove it. `parseOSD`/`osdParser.ts` is used only through `useOSDData.ts` with `osdApi.ts` (live UC Davis proxy, `/api/osd`); not re-checked live here.
+- **Where the source should live (recommendation).** Keep one copy of the raw files, in a data folder that is not named after a documentation guide (for example `data/osd-source/`), and point `OSD_SOURCE_DIR` there. Add an npm script (`generate:osd`) so the refresh is one command. Because the folder is 170 MB and the JSON is committed anyway, consider keeping the raw files out of git and fetching them from the NRCS source when a refresh is needed. That is a decision for you. Do not move anything before the parser fix, because a rerun is what changes the JSON.
+- **Suggested follow-ups (not done):** fix section detection to accept inline text after the colon (match a header at the start of a line, read to the next all-caps header), then regenerate and compare entry counts and lengths; give the 33 empty entries a fallback built from the `KEY: value` lines; decide whether the range-characteristics list should cover more than seven properties.
+
 ### T15: Consolidate findings
 
-- [ ] Count files by status and disposition
-- [ ] List unimplemented features worth building, with priority and rough size
-- [ ] List places where the app and the Guide disagree on rules or thresholds
+- [x] Count files by status and disposition
+- [x] List unimplemented features worth building, with priority and rough size
+- [x] List places where the app and the Guide disagree on rules or thresholds
+
+**Counts (161 non-OSD files, none Unverified; counted from the crosswalk rows).**
+
+| Status | Files |
+|---|---|
+| Reference only | 55 |
+| Not implemented | 34 |
+| Reimplemented | 31 |
+| Superseded | 21 |
+| Partial reuse | 11 |
+| Adapted | 5 |
+| Copied | 4 |
+
+| Disposition | Files |
+|---|---|
+| Archive | 103 |
+| Delete | 27 |
+| Backlog | 26 |
+| Keep in docs | 5 |
+
+Status by disposition: Delete = 11 Superseded, 4 Not implemented, 4 Adapted, 4 Reference only, 3 Copied, 1 Reimplemented. Backlog = 13 Not implemented, 5 Partial reuse, 4 Reimplemented, 3 Reference only, 1 Adapted. Keep in docs = 4 Reference only, 1 Partial reuse. OSD (24,407 files) is a separate dataset (T14): every file has a JSON entry, but the generator reads most of them incompletely.
+
+Backlog rows per task: T07 9, T11 7, T04 5, T02 1, T06 1, T08 1, T09 1, T12 1. The 26 Backlog rows collapse into the 12 items below.
+
+**Gap backlog (proposed priority; sizes are rough: S = under a day, M = a few days, L = a week or more).**
+
+| # | Item | Why it matters | Source | Size | Priority |
+|---|---|---|---|---|---|
+| 1 | Fix OSD section detection, regenerate `osd-descriptions.json`, add an npm script, give the 33 empty entries a fallback | The shipped data lacks geography, drainage, use and range text for about 82% of series, and the folder it is built from is slated for untracking | T14 | S-M | High |
+| 2 | Unify the resource-concern thresholds in one module | Three field components use different cut-offs for the same concerns (see the disagreement table); a concern can be flagged in one tab and not another | T04 (`severity.ts`, `combiner.ts`, `ranking.ts`) | M | High |
+| 3 | Fix the EDIT base URL and handle the redirect and 503 | The app still calls `edit.jornada.nmsu.edu`, which redirects to `edit.sc.egov.usda.gov` and duplicates the query string; both hosts returned 503 when tested | T10 | S | High |
+| 4 | Real multi-timeframe drought data (30/90/365 day) | Timeframes are simulated from one value; the request supports soil AWC and texture, which the app does not send | T04 | M | Medium |
+| 5 | Soil health results: restore score and practice recommendations, add completeness checks and CSV export | The score and recommendation blocks are commented out, so the results step shows only concerns | T07 (`assessmentUtils.js`, `constants.js`, `SoilHealthAssessmentForm.jsx`) | S-M | Medium |
+| 6 | Soil health field features: photo capture, offline sync queue, service worker | In the Guide; absent in the app (plain `localStorage` only) | T07 (`PhotoCapture.tsx`, `offlineStorage.ts`, `sw.js`, `IMPLEMENTATION_GUIDE.md`) | L | Low until field use is confirmed |
+| 7 | Soil health decision-tree visualisation and the 14 management questions | Not in the app | T07 | M | Low |
+| 8 | Soil interpretations: wildlife, engineering, corrosion, frost action, generated recommendations; wire in or delete the unused `SoilInterpretationsComponent` | `docs/LCC_ARCHITECTURE.md` calls the component the "Interpretations Tab" but nothing imports it | T08 | M | Medium |
+| 9 | Map-unit and area-weighted LCC roll-up, built on valid SDA columns | All 8 Guide LCC queries fail on live SDA, so they cannot be reused; the app reads component values directly | T09 | M | Medium |
+| 10 | Land uses beyond cropland (rangeland, forestry, wetland, developed, natural areas) | Listed in config but the analyses do not load; `/land-use` fails (HTTP 401 on erosion, missing practices JSON) and has no nav link. Decide: build, or hide and remove | T11 (`api_usecases/*`) | L | Decision needed |
+| 11 | Field Work and State Resources sections; nutrient calculator in the sidebar; field report export and multi-field comparison | Planned sections have no routes; the calculator exists but its sidebar entry is commented out | T12, T02 | M-L | Low-Medium |
+| 12 | Conservation practice cost ranges on `/conservation` | The field tab has them; `/conservation` does not. Guide figures are mock data, so do not port them | T06 | S-M | Low |
+
+**Where the app and the Guide disagree, or the app disagrees with itself.**
+
+| Area | Guide | App | Note |
+|---|---|---|---|
+| Resource-concern cut-offs across three field components | Five-level severity from several inputs | Erosion 5/10/10%, ponding 5/10/10%, gully 3/5/5%, water balance -30/-50/-50 mm, yield gap 10/15/15%, differing between components | App disagrees with itself; backlog 2 |
+| Soil health rating cut-offs | Module 90/75/60/45; other Guide analysis 85/70/50 | Commented-out block uses 85/70/50 | Guide disagrees with itself; choose one before restoring the score |
+| Soil health indicators and decision rules | `constants.js`, `assessmentUtils.js` | Same criteria, practice codes and four decision rules | Agree (3 indicator ids and severity labels renamed) |
+| Organic matter class, 2-4% band | "Good" | "Moderate-High" | One label; the app is newer |
+| Drought classes | PDSI table | `getPDSIDroughtClass` matches the NWS and Wikipedia scales (-1 mild, -2 moderate, -3 severe, -4 extreme) | Fixed earlier |
+| Soil vulnerability index | Class-based 1-4 | `rateSurfaceLoss` reads the value as a class mean; flags above 2.0 | Fixed earlier |
+| LCC queries | Eight SQL queries | Direct component columns | Guide queries invalid on live SDA |
+| SSURGO area queries in the land-use fetcher | WKT geometry | `JSON.stringify(geometry)` where WKT is needed | App bug in `tab-data-fetcher.ts` (demo page) |
+| Colour variables | 242 variables | All 242 present; 5 values differ (2 for contrast, 3 from removing dark mode) | App is newer; keep the app |
+| Layer and property counts | Docs say 29 soil and 40 terrain | Live API has 25 soil and 11 terrain | Docs out of date |
+| Field-analysis tabs by land use | Land-use specific tabs | Same tabs for every land use (`useFilteredTabs.ts` filtering commented out) | App gap |
+| Drought request inputs | `soil_awc`, `soil_texture` accepted | Not sent | App gap (backlog 4) |
+
+**Other findings to carry into T16.**
+- Dead code in the app: `GEELayerControl`, `GEELayerProvider`, `DepthSelector`, `useLayerGroups`, `hooks/useMapLayers.tsx` (shadowed by `useMapLayers.ts`), `ui/SoilInterpretationsComponent.tsx`, `loadOSDFile`, `osdTextParser.ts`.
+- `color-system.css` is imported twice (`src/globals.css` and `src/pages/_app.tsx`).
+- The top-nav "Github" link points to the starter template repository, not this project.
+- `NEXT_PUBLIC_SOIL_API_URL` is `http://localhost:8000` in `.env.local`, so the point profile fetch (and so the depth selector) has no backend in a shared environment.
+- The crop suitability host `us-gaez-api.vercel.app` is hard-coded.
+- The OSD generator reads from `Property_Panel_Guide/OSD`, so untracking the folder in T16 needs a new source path first.
+- T00 (baseline) is done: the backup is identical to the working folder. T16 has been applied (see its notes).
 
 ### T16: Apply dispositions
 
-- [ ] Get approval for the disposition list
-- [ ] Move "Keep in docs" files into `docs/`
-- [ ] Untrack `Property_Panel_Guide/`
-- [ ] Update references in `docs/`, root `.md` files, `src/` comments and `tsconfig.json`
-- [ ] Run type check, build and Playwright tests
+- [x] Get approval for the disposition list (approved by the user on 2026-12-18, together with the instruction to start T16 on the `docs/property-panel-evaluation-complete` branch)
+- [x] Move "Keep in docs" files into `docs/`
+- [x] Untrack `Property_Panel_Guide/`
+- [x] Update references in `docs/`, root `.md` files, `src/` comments and `tsconfig.json`
+- [x] Run type check, build and Playwright tests
+
+**Notes:**
+
+- **Commits on the branch:** `850151e4` moves the five kept docs; `f99f3920` moves the OSD source and tidies the OSD tooling; `285cb8de` untracks the Guide; `a77741a8` updates references.
+- **Kept docs, new names:** `ssurgo-area-query/README.md` is `docs/SSURGO_AREA_QUERY_LIBRARY.md`; `RESOURCE_CONCERNS_UPDATE.md`, `API_DATA_CACHING_GUIDE.md` and `MULTI_LAND_USE_FRAMEWORK_ARCHITECTURE.md` keep their names; `color-palette-guide.md` is `docs/COLOR_PALETTE_GUIDE.md`.
+- **OSD source:** the 24,407 files were moved with `git mv` to `data/osd-source/` and stay tracked, so the generator still works. `scripts/generateOSDDescriptions.js` reads from there and `npm run generate:osd` runs it. `public/data/osd-descriptions.json` was not regenerated. The inline-header parsing fix (T14 backlog item 1) is still to do.
+- **Removed code (T14 decisions):** `scripts/generateOSDDescriptions.ts`, `src/utils/osdTextParser.ts` and `loadOSDFile` in `src/utils/osdParser.ts`. Nothing imported them.
+- **Untracked:** the six prototype files that were still tracked (`QuickUpgrade.jsx`, `SoilPropertyDashboard.jsx`, `SoilPropertyPanel.jsx`, `implementation-guide.md`, `soil-property-panel-styles.css`, `soilPropertyClassification.js`). `.gitignore` already listed the folder. The folder stays on disk, and the backup is identical (T00). Delete dispositions therefore mean "not carried into the repo"; no file in the backup was removed.
+- **References:** the three `src/` comments and the root and `docs/` mentions now say "archived Property_Panel_Guide"; markdown links to Guide files became plain text; links to the moved SSURGO doc point to `docs/`. `tsconfig.json` no longer includes the Guide JSON; its `exclude` entry stays because the folder is still on disk.
+- **Checks:** `tsc --noEmit` clean; `next build` succeeded (all pages compiled); Playwright 371 passed, 121 skipped, 0 failed (the skips are the suite's own, not changed here).
+- **Not done:** the wider root cleanup (root `.md` files into `docs/`, `build-output.log`, `debug_imports.js`, `test-cdl-stac.html`, `ssurgo-api.http`, `navigation_functions.R`) was never approved and is not part of T16. `docs/OSD_INTEGRATION.md` and `docs/OSD_INTEGRATION_GUIDE.md` are partly stale (the API route now proxies UC Davis), and only the paths were corrected.
 
 ## Crosswalk
 
@@ -391,13 +519,13 @@ Preliminary statuses come from a text comparison only. It does not detect rewrit
 
 | Guide file | Status | App location | Gaps and notes | Disposition |
 |---|---|---|---|---|
-| `implementation-guide.md` | Unverified |  |  | |
-| `IMPLEMENTATION_GUIDE_OLD.md` | Unverified |  |  | |
-| `QuickUpgrade.jsx` | Unverified |  |  | |
-| `soil-property-panel-styles.css` | Unverified |  |  | |
-| `soilPropertyClassification.js` | Unverified |  |  | |
-| `SoilPropertyDashboard.jsx` | Unverified |  |  | |
-| `SoilPropertyPanel.jsx` | Unverified |  |  | |
+| `implementation-guide.md` | Reference only |  | Install and integration steps for the two prototype panels; the app did not adopt them | Archive |
+| `IMPLEMENTATION_GUIDE_OLD.md` | Superseded |  | Build plan for the first version of the app ("SoilViz Pro"), written before the current structure | Archive |
+| `QuickUpgrade.jsx` | Not implemented |  | Styling suggestions for the old panel header and property grid | Delete |
+| `soil-property-panel-styles.css` | Not implemented |  | Not imported anywhere. The app styles its panels with Tailwind and `src/styles/color-system.css` | Delete |
+| `soilPropertyClassification.js` | Partial reuse | `src/components/ui/OSDPanel.tsx:91` | Clay, pH, available water and conductivity ranges and labels are the same; organic matter differs in one label (4 to 2 band: "Good" here, "Moderate-High" in the app). Colours became CSS variables. The quality score, legend and regional optimum helpers were not ported | Archive |
+| `SoilPropertyDashboard.jsx` | Reimplemented | `src/components/ui/SoilDashboard.tsx` | Chart dashboard; the app version is larger and uses the same chart library | Archive |
+| `SoilPropertyPanel.jsx` | Reimplemented | `src/components/ui/PropertyPanel.tsx` | Guide tabs are overview, components, taxonomy and horizons. The app has profile, SSURGO, components, horizons and cropland. No taxonomy tab | Archive |
 
 ### T02: SSURGO area query library
 
@@ -474,12 +602,12 @@ Preliminary statuses come from a text comparison only. It does not detect rewrit
 
 | Guide file | Status | App location | Gaps and notes | Disposition |
 |---|---|---|---|---|
-| `map_layer_integration/FIELD_ANALYSIS_INTEGRATION.md` | Unverified |  |  | |
-| `map_layer_integration/nextjs-integration.md` | Unverified |  |  | |
-| `map_layer_integration/nextjs-react-hooks.md` | Unverified |  |  | |
-| `map_layer_integration/soil-terrain-map-explorer.md` | Unverified |  |  | |
-| `map_layer_integration/SOLUS_INTEGRATION.md` | Unverified |  |  | |
-| `map_layer_integration/TERRAIN_INTEGRATION.md` | Unverified |  |  | |
+| `map_layer_integration/FIELD_ANALYSIS_INTEGRATION.md` | Reference only | `src/hooks/useComprehensiveFieldAssessment.ts` | Describes the assessment endpoints the field analysis module calls (see T03) | Archive |
+| `map_layer_integration/nextjs-integration.md` | Superseded | `src/lib/geeApiClient.ts` | Byte-identical to `gee-api-docs/nextjs-integration.md` | Delete |
+| `map_layer_integration/nextjs-react-hooks.md` | Superseded | `src/hooks/` | Byte-identical to `gee-api-docs/nextjs-react-hooks.md`; uses React Query, which the app does not | Delete |
+| `map_layer_integration/soil-terrain-map-explorer.md` | Reimplemented | `src/pages/soil-map.tsx`, `src/components/Map/LayerControl.tsx` | The map explorer exists and builds its layer list from the live API. Guide says 29 soil properties; the API has 25 | Archive |
+| `map_layer_integration/SOLUS_INTEGRATION.md` | Reimplemented | `src/lib/mapLayerApi.ts`, `src/pages/api/gee-properties/` | The four SOLUS layers (sand, clay, silt, organic carbon at 0 cm) are in the live list, so the map offers them. Guide uses MapLibre; the app uses Leaflet | Archive |
+| `map_layer_integration/TERRAIN_INTEGRATION.md` | Reimplemented | `src/components/Map/LayerControl.tsx` | All 11 terrain ids match the live API and appear under "Terrain Properties" | Archive |
 
 ### T06: Conservation practices module
 
@@ -538,28 +666,28 @@ Preliminary statuses come from a text comparison only. It does not detect rewrit
 
 | Guide file | Status | App location | Gaps and notes | Disposition |
 |---|---|---|---|---|
-| `Interpretations/README.md` | Unverified |  |  | |
-| `Interpretations/soil-api.ts` | Unverified |  |  | |
-| `Interpretations/soil-interpretation-framework.md` | Unverified |  |  | |
-| `Interpretations/SoilDashboard.tsx` | Unverified |  |  | |
-| `Interpretations/soilInterpretations.ts` | Partial reuse | `src/utils/soilInterpretations.ts` | Preliminary: about half of lines | |
-| `Interpretations/useSoilData.ts` | Unverified |  |  | |
+| `Interpretations/README.md` | Reference only |  | Setup guide for the framework, including database setup the app does not use | Archive |
+| `Interpretations/soil-api.ts` | Not implemented |  | Next.js route reading component data (land capability, drainage, flooding). The app queries SDA from the browser instead | Archive |
+| `Interpretations/soil-interpretation-framework.md` | Reference only | `src/utils/soilInterpretations.ts` | Design document; the plain-language translation idea is in the app for three classes only | Archive |
+| `Interpretations/SoilDashboard.tsx` | Reimplemented | `src/components/ui/SoilDashboard.tsx` | App dashboard is much larger (1331 lines against 418) and is rendered by `PropertyPanel.tsx:2607` | Archive |
+| `Interpretations/soilInterpretations.ts` | Partial reuse | `src/utils/soilInterpretations.ts` | App has land capability, hydrologic group and drainage translations. Guide also has wildlife habitat, engineering, corrosion, frost action and `generateRecommendations` | Backlog |
+| `Interpretations/useSoilData.ts` | Not implemented | `src/hooks/useSoilData.tsx` | Different purpose: the app hook fetches a point soil profile from a backend. Guide hook is a React Query data layer with filters and analytics | Archive |
 
 ### T09: Land Capability Classification
 
 | Guide file | Status | App location | Gaps and notes | Disposition |
 |---|---|---|---|---|
-| `LCC/nextjs_api_implementation.js` | Unverified |  |  | |
-| `LCC/react_lcc_components.jsx` | Unverified |  |  | |
-| `LCC/ssurgo_lcc_framework.md` | Unverified |  |  | |
-| `LCC/ssurgo_lcc_sql_queries.sql` | Unverified |  |  | |
-| `LCC/supporting_utilities.js` | Unverified |  |  | |
+| `LCC/nextjs_api_implementation.js` | Not implemented |  | Component, map unit and area LCC routes. Imports modules that are not in the folder | Archive |
+| `LCC/react_lcc_components.jsx` | Not implemented | `src/components/ui/OSDPanel.tsx` | Summary card, area summary, legend and comparison table. The app shows LCC inside the OSD and property panels | Backlog |
+| `LCC/ssurgo_lcc_framework.md` | Reference only | `docs/LCC_ARCHITECTURE.md` | The app has its own architecture document for its LCC code | Archive |
+| `LCC/ssurgo_lcc_sql_queries.sql` | Superseded | `src/components/Map/SoilMap.tsx:587` | None of the 8 queries runs against Soil Data Access. LCC is read from the component columns `nirrcapcl` and `irrcapcl`, as the app does | Delete |
+| `LCC/supporting_utilities.js` | Partial reuse | `src/lib/lcc-formatter.ts` | App has class and subclass parsing, descriptions and limitations per component. No map unit or area-weighted roll-up | Archive |
 
 ### T10: Ecological site (EDIT) integration
 
 | Guide file | Status | App location | Gaps and notes | Disposition |
 |---|---|---|---|---|
-| `ESD/edit-api-integration-guide.md` | Unverified |  |  | |
+| `ESD/edit-api-integration-guide.md` | Reimplemented | `src/lib/edit-api.ts`, `src/pages/api/ecological-site/`, `src/lib/esd-formatter.ts`, `src/components/ui/ESDDetailModal.tsx` | Both documented endpoints (full description and overview) are used, with a request queue and in-memory cache. The guide host `edit.jornada.nmsu.edu` now redirects to `edit.sc.egov.usda.gov` | Archive |
 
 ### T11: Multi land use framework
 
@@ -598,12 +726,12 @@ Preliminary statuses come from a text comparison only. It does not detect rewrit
 
 | Guide file | Status | App location | Gaps and notes | Disposition |
 |---|---|---|---|---|
-| `CSB_tile_service.md` | Unverified |  |  | |
-| `NEXTJS_CROP_SUITABILITY_MODULE.md` | Unverified |  |  | |
-| `NEXTJS_RUSLE_INTEGRATION_GUIDE.md` | Unverified |  |  | |
-| `RUSLE_MULTI_SCENARIO_GUIDE.md` | Unverified |  |  | |
-| `site_layout/site_layout.md` | Unverified |  |  | |
-| `site_layout/site_layout_description.md` | Unverified |  |  | |
+| `CSB_tile_service.md` | Superseded | `src/lib/csbTiles.ts`, `src/lib/csbClient.ts` | Describes a FastAPI and Earth Engine service. The app reads a PMTiles file on Cloudflare R2 (reachable when tested) | Archive |
+| `NEXTJS_CROP_SUITABILITY_MODULE.md` | Reimplemented | `src/lib/crop-suitability/api.ts`, `src/pages/suitability/` | Same two endpoints (`/api/v1/crops`, `/api/v1/calculate`). The crops route answered 200 when tested. The app hard-codes the host instead of reading an environment variable | Archive |
+| `NEXTJS_RUSLE_INTEGRATION_GUIDE.md` | Reimplemented | `src/pages/tools/rusle-eos.tsx`, `src/types/geeApi.ts` | Multi-scenario request and result types are in the app and the page asks for scenarios | Archive |
+| `RUSLE_MULTI_SCENARIO_GUIDE.md` | Reference only | `src/pages/tools/rusle-eos.tsx` | User guide for the same feature. Its timing claims were not checked | Archive |
+| `site_layout/site_layout.md` | Partial reuse | `src/components/layout/SidebarLayout.tsx` | Navigation shell exists; the document is an implementation plan for a different file structure | Archive |
+| `site_layout/site_layout_description.md` | Partial reuse | `src/components/layout/SidebarLayout.tsx`, `src/components/Dashboard/ModuleGrid.tsx` | Six planned sections. The app has pages for conservation planning, soil assessment, technical tools and reports. Field Work and State Resources have no routes | Backlog |
 
 ### T13: Colour system
 

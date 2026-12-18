@@ -289,9 +289,9 @@ if (loading) {
 ## 📚 Resources
 
 ### Documentation
-- [GEE API v2.1.0 Reference](../Property_Panel_Guide/gee-api-docs/API_UPDATE_SUMMARY.md)
-- [Field Analysis Integration Guide](../Property_Panel_Guide/gee-api-docs/FIELD_ANALYSIS_INTEGRATION.md)
-- [Endpoint Examples](../Property_Panel_Guide/gee-api-docs/ENDPOINT_EXAMPLES.md)
+- GEE API v2.1.0 Reference (archived, not in repo: `Property_Panel_Guide/gee-api-docs/API_UPDATE_SUMMARY.md`)
+- Field Analysis Integration Guide (archived, not in repo: `Property_Panel_Guide/gee-api-docs/FIELD_ANALYSIS_INTEGRATION.md`)
+- Endpoint Examples (archived, not in repo: `Property_Panel_Guide/gee-api-docs/ENDPOINT_EXAMPLES.md`)
 
 ### Code Files
 - Types: `src/types/geeApi.ts`

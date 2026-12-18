@@ -215,7 +215,7 @@ Recommended: Integrate turf.js for accurate calculations
 ### Internal Docs
 - `SSURGO_FIELD_ANALYSIS_INTEGRATION.md` - Complete guide
 - `SSURGO_QUICK_START.md` - Quick start
-- `/Property_Panel_Guide/ssurgo-area-query/README.md` - Library docs
+- `docs/SSURGO_AREA_QUERY_LIBRARY.md` - Library docs
 
 ### External Resources
 - NRCS SDA API: https://sdmdataaccess.nrcs.usda.gov

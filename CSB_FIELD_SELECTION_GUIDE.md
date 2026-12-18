@@ -329,7 +329,7 @@ const handleMapClick = async (e: L.LeafletMouseEvent) => {
 ## API Documentation Reference
 
 For complete GEE API documentation, see:
-- `/Property_Panel_Guide/gee-api-docs/nextjs-integration.md`
+- `archived Property_Panel_Guide/gee-api-docs/nextjs-integration.md`
 - GEE API Swagger: `https://gee-api-production.up.railway.app/docs`
 
 ## Support

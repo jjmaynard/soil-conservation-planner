@@ -224,7 +224,7 @@ export interface PFactorParams {
 }
 ```
 
-*Reference: Complete types in `Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/src/lib/gee-client/types.ts`*
+*Reference: Complete types in `archived Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/src/lib/gee-client/types.ts`*
 
 #### 1.3 GEE API Client
 
@@ -2690,9 +2690,9 @@ src/pages/_app.tsx (add React Query provider - optional)
 
 ### Documentation References
 - API Docs: https://gee-api-production.up.railway.app/docs
-- Architecture: `Property_Panel_Guide/gee-api-docs/architecture.md`
-- Next.js Integration: `Property_Panel_Guide/gee-api-docs/nextjs-integration.md`
-- Quick Start: `Property_Panel_Guide/gee-api-docs/quick-start-gee-api.md`
+- Architecture: `archived Property_Panel_Guide/gee-api-docs/architecture.md`
+- Next.js Integration: `archived Property_Panel_Guide/gee-api-docs/nextjs-integration.md`
+- Quick Start: `archived Property_Panel_Guide/gee-api-docs/quick-start-gee-api.md`
 
 ---
 
@@ -2741,7 +2741,7 @@ Client → calculateRUSLE() → Complete analysis with all factors + statistics
 - [ ] Test against production API
 - [ ] Update documentation and examples
 
-**Reference:** Complete migration guide in `Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/MIGRATION_GUIDE.md`
+**Reference:** Complete migration guide in `archived Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/MIGRATION_GUIDE.md`
 
 ---
 
@@ -2846,9 +2846,9 @@ This integration represents a significant leap forward in providing farmers and 
 - \u2705 Added performance metrics and comparisons
 
 **References:**
-- Migration Guide: `Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/MIGRATION_GUIDE.md`
-- Type Definitions: `Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/src/lib/gee-client/types.ts`
-- API Examples: `Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/README.md`
+- Migration Guide: `archived Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/MIGRATION_GUIDE.md`
+- Type Definitions: `archived Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/src/lib/gee-client/types.ts`
+- API Examples: `archived Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/README.md`
 3. ✅ Assess drought vulnerability with 16 different metrics
 4. ✅ Identify priority resource concerns for any field
 5. ✅ Get targeted practice recommendations based on comprehensive analysis

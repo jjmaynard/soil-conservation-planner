@@ -187,4 +187,4 @@ function MyComponent() {
 
 - **SSURGO Issues**: https://sdmdataaccess.nrcs.usda.gov
 - **Documentation**: See `SSURGO_FIELD_ANALYSIS_INTEGRATION.md`
-- **Library Docs**: `/Property_Panel_Guide/ssurgo-area-query/`
+- **Library Docs**: `archived Property_Panel_Guide/ssurgo-area-query/`

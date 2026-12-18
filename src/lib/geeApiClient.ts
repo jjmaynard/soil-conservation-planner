@@ -3,7 +3,7 @@
 // ============================================================================
 // Complete client for Google Earth Engine API with RUSLE calculations,
 // CSB field boundaries, terrain analysis, NDVI, drought assessment, and more.
-// Reference: Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/
+// Reference: archived Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/
 
 import axios, { AxiosInstance, AxiosError } from 'axios'
 import type { DroughtAssessmentRequest, DroughtAssessmentResponse } from '@/types/drought'
