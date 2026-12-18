@@ -2,7 +2,7 @@
 // GEE API v2.1.0 Type Definitions
 // ============================================================================
 // Complete type definitions for GEE API unified endpoint architecture
-// Reference: Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/src/lib/gee-client/types.ts
+// Reference: archived Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/src/lib/gee-client/types.ts
 
 // ============================================================================
 // Core RUSLE Types (v2.1.0 Unified Endpoint)

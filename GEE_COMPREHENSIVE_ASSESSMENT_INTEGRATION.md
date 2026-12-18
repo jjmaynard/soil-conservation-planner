@@ -343,7 +343,7 @@ GEE API v2.1.0 - Comprehensive Assessment Endpoint
 3. **Multi-Scenario RUSLE**: Not yet integrated from `/api/rusle/calculate` multi-scenario feature
 
 ## Documentation References
-- GEE API Documentation: Property_Panel_Guide/gee-api-docs/
+- GEE API Documentation: archived Property_Panel_Guide/gee-api-docs/
 - SSURGO Integration: SSURGO_INTEGRATION_COMPLETE.md
 - Type Definitions: src/types/geeApi.ts
 - API Client: src/lib/geeApiClient.ts

@@ -960,7 +960,7 @@ export interface SSURGOComponent {
 
 ## 📚 Related Documentation
 
-- **SSURGO LCC Framework:** `Property_Panel_Guide/LCC/ssurgo_lcc_framework.md`
+- **SSURGO LCC Framework:** `archived Property_Panel_Guide/LCC/ssurgo_lcc_framework.md`
 - **OSD Integration:** `docs/OSD_INTEGRATION.md`
 - **Property Panel Guide:** `Property_Panel_Guide/`
 - **Type Definitions:** `src/types/lcc.ts`, `src/types/soil.ts`

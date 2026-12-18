@@ -270,14 +270,14 @@ Each component provides context-specific management advice:
 ## Documentation References
 
 ### API Documentation
-- `docs/Property_Panel_Guide/gee-api-docs/API_UPDATE_SUMMARY.md` - Complete v2.1.0 reference
-- `docs/Property_Panel_Guide/gee-api-docs/ENDPOINT_EXAMPLES.md` - Working code examples
-- `docs/Property_Panel_Guide/gee-api-docs/FIELD_ANALYSIS_INTEGRATION.md` - Integration guide
+- `archived Property_Panel_Guide/gee-api-docs/API_UPDATE_SUMMARY.md` - Complete v2.1.0 reference
+- `archived Property_Panel_Guide/gee-api-docs/ENDPOINT_EXAMPLES.md` - Working code examples
+- `archived Property_Panel_Guide/gee-api-docs/FIELD_ANALYSIS_INTEGRATION.md` - Integration guide
 
 ### Implementation Guides
-- `docs/Property_Panel_Guide/gee-api-docs/nextjs-integration.md` - API client setup
-- `docs/Property_Panel_Guide/gee-api-docs/nextjs-react-hooks.md` - React Query patterns
-- `docs/Property_Panel_Guide/map_layer_integration/` - Map visualization (TODO)
+- `archived Property_Panel_Guide/gee-api-docs/nextjs-integration.md` - API client setup
+- `archived Property_Panel_Guide/gee-api-docs/nextjs-react-hooks.md` - React Query patterns
+- `archived Property_Panel_Guide/map_layer_integration/` - Map visualization (TODO)
 
 ## Known Issues
 

@@ -2,7 +2,7 @@
 // useRUSLECalculation Hook - v2.1.0 Unified Endpoint
 // ============================================================================
 // Simplified hook leveraging GEE API v2.1.0 unified RUSLE endpoint
-// Reference: Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/
+// Reference: archived Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/
 
 import { useState, useCallback } from 'react'
 import { geeApi } from '#lib/geeApiClient'

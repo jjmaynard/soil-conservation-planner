@@ -15,7 +15,7 @@ This system provides a standardized method for extracting, parsing, and displayi
 
 2. **API Endpoint** (`src/pages/api/osd.ts`)
    - REST endpoint: `GET /api/osd?component=ABBOTT`
-   - Loads OSD files from `Property_Panel_Guide/OSD/`
+   - Proxies the UC Davis soil series API (the OSD text files in `data/osd-source/` are used only to build `public/data/osd-descriptions.json`)
    - Returns parsed and formatted data
 
 3. **React Hook** (`src/hooks/useOSDData.tsx`)
@@ -225,12 +225,10 @@ The parser extracts the following sections from OSD text files:
 ## File Organization
 
 ```
-Property_Panel_Guide/
-└── OSD/
-    ├── ABBOTT.txt
-    ├── ABBOTTSTOWN.txt
-    ├── ABBYVILLE.txt
-    └── ... (all OSD text files)
+data/osd-source/
+├── A/ (ABBOTT.txt, ABBOTTSTOWN.txt, ...)
+├── B/
+└── ... (one folder per letter, 24,407 files)
 
 src/
 ├── utils/
@@ -346,7 +344,7 @@ To test the OSD system:
 
 ```bash
 # 1. Ensure OSD files are in place
-ls Property_Panel_Guide/OSD/ABBOTT.txt
+ls data/osd-source/A/ABBOTT.txt
 
 # 2. Start development server
 npm run dev
@@ -363,9 +361,9 @@ curl http://localhost:3000/api/osd?component=ABBOTT
 ## Maintenance
 
 ### Adding New OSD Files
-1. Place `.txt` file in `Property_Panel_Guide/OSD/`
+1. Place `.txt` file in `data/osd-source/<first letter>/`, then run `npm run generate:osd`
 2. Name file as `{COMPONENT_NAME}.txt` (uppercase)
-3. No code changes needed - system auto-detects
+3. Commit the regenerated `public/data/osd-descriptions.json`
 
 ### Updating Parser
 If NRCS changes OSD format:

@@ -296,10 +296,10 @@ if (ssurgoData?.soils) {
 
 ## Documentation References
 
-- **SSURGO Library**: `/Property_Panel_Guide/ssurgo-area-query/README.md`
-- **Quick Reference**: `/Property_Panel_Guide/ssurgo-area-query/QUICKREF.md`
-- **Examples**: `/Property_Panel_Guide/ssurgo-area-query/EXAMPLES.md`
-- **Installation**: `/Property_Panel_Guide/ssurgo-area-query/INSTALLATION.md`
+- **SSURGO Library**: `docs/SSURGO_AREA_QUERY_LIBRARY.md`
+- **Quick Reference**: `archived Property_Panel_Guide/ssurgo-area-query/QUICKREF.md`
+- **Examples**: `archived Property_Panel_Guide/ssurgo-area-query/EXAMPLES.md`
+- **Installation**: `archived Property_Panel_Guide/ssurgo-area-query/INSTALLATION.md`
 
 ## Conclusion
 
