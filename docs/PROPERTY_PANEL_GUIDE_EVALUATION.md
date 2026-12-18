@@ -43,7 +43,7 @@ A task is **done** when none of its rows is Unverified, every implemented row ci
 
 ## Evaluation log
 
-every task except T16 was evaluated against commit `69e3cacf`. Code was compared by diff, exports, imports and searches; documentation was classified from headings and opening sections rather than read line by line. For T04, T07 and T11 the Guide's large components and documents were compared by structure, key rules and headings, not line by line. The browser was used only for the soil health results step, the `/land-use` page, the soil map layer list and the concern name fix; nothing else was confirmed by running the app. T00 is still open.
+every task was evaluated against commit `69e3cacf`. Code was compared by diff, exports, imports and searches; documentation was classified from headings and opening sections rather than read line by line. For T04, T07 and T11 the Guide's large components and documents were compared by structure, key rules and headings, not line by line. The browser was used only for the soil health results step, the `/land-use` page, the soil map layer list and the concern name fix; nothing else was confirmed by running the app. T00 is still open.
 
 ## Task tracker
 
@@ -67,7 +67,7 @@ Status values: Not started, In progress, Blocked, Done.
 | T13 | Colour system | 3 | T00 | Done |
 | T14 | OSD dataset | 24,407 | T00 | Done |
 | T15 | Consolidate findings and gap backlog | - | T01-T14 | Done |
-| T16 | Apply dispositions and clean up the repo | - | T15 | Not started |
+| T16 | Apply dispositions and clean up the repo | - | T15 | Done |
 
 Suggested order: T02, T06 and T13 first (known copies, quick to close), then T03, T04, T07 and T11, then the rest.
 
@@ -490,15 +490,26 @@ Backlog rows per task: T07 9, T11 7, T04 5, T02 1, T06 1, T08 1, T09 1, T12 1. T
 - `NEXT_PUBLIC_SOIL_API_URL` is `http://localhost:8000` in `.env.local`, so the point profile fetch (and so the depth selector) has no backend in a shared environment.
 - The crop suitability host `us-gaez-api.vercel.app` is hard-coded.
 - The OSD generator reads from `Property_Panel_Guide/OSD`, so untracking the folder in T16 needs a new source path first.
-- T00 (baseline) is done: the backup is identical to the working folder, so T16 can proceed once you approve the dispositions.
+- T00 (baseline) is done: the backup is identical to the working folder. T16 has been applied (see its notes).
 
 ### T16: Apply dispositions
 
-- [ ] Get approval for the disposition list
-- [ ] Move "Keep in docs" files into `docs/`
-- [ ] Untrack `Property_Panel_Guide/`
-- [ ] Update references in `docs/`, root `.md` files, `src/` comments and `tsconfig.json`
-- [ ] Run type check, build and Playwright tests
+- [x] Get approval for the disposition list (approved by the user on 2026-12-18, together with the instruction to start T16 on the `docs/property-panel-evaluation-complete` branch)
+- [x] Move "Keep in docs" files into `docs/`
+- [x] Untrack `Property_Panel_Guide/`
+- [x] Update references in `docs/`, root `.md` files, `src/` comments and `tsconfig.json`
+- [x] Run type check, build and Playwright tests
+
+**Notes:**
+
+- **Commits on the branch:** `850151e4` moves the five kept docs; `f99f3920` moves the OSD source and tidies the OSD tooling; `285cb8de` untracks the Guide; `a77741a8` updates references.
+- **Kept docs, new names:** `ssurgo-area-query/README.md` is `docs/SSURGO_AREA_QUERY_LIBRARY.md`; `RESOURCE_CONCERNS_UPDATE.md`, `API_DATA_CACHING_GUIDE.md` and `MULTI_LAND_USE_FRAMEWORK_ARCHITECTURE.md` keep their names; `color-palette-guide.md` is `docs/COLOR_PALETTE_GUIDE.md`.
+- **OSD source:** the 24,407 files were moved with `git mv` to `data/osd-source/` and stay tracked, so the generator still works. `scripts/generateOSDDescriptions.js` reads from there and `npm run generate:osd` runs it. `public/data/osd-descriptions.json` was not regenerated. The inline-header parsing fix (T14 backlog item 1) is still to do.
+- **Removed code (T14 decisions):** `scripts/generateOSDDescriptions.ts`, `src/utils/osdTextParser.ts` and `loadOSDFile` in `src/utils/osdParser.ts`. Nothing imported them.
+- **Untracked:** the six prototype files that were still tracked (`QuickUpgrade.jsx`, `SoilPropertyDashboard.jsx`, `SoilPropertyPanel.jsx`, `implementation-guide.md`, `soil-property-panel-styles.css`, `soilPropertyClassification.js`). `.gitignore` already listed the folder. The folder stays on disk, and the backup is identical (T00). Delete dispositions therefore mean "not carried into the repo"; no file in the backup was removed.
+- **References:** the three `src/` comments and the root and `docs/` mentions now say "archived Property_Panel_Guide"; markdown links to Guide files became plain text; links to the moved SSURGO doc point to `docs/`. `tsconfig.json` no longer includes the Guide JSON; its `exclude` entry stays because the folder is still on disk.
+- **Checks:** `tsc --noEmit` clean; `next build` succeeded (all pages compiled); Playwright 371 passed, 121 skipped, 0 failed (the skips are the suite's own, not changed here).
+- **Not done:** the wider root cleanup (root `.md` files into `docs/`, `build-output.log`, `debug_imports.js`, `test-cdl-stac.html`, `ssurgo-api.http`, `navigation_functions.R`) was never approved and is not part of T16. `docs/OSD_INTEGRATION.md` and `docs/OSD_INTEGRATION_GUIDE.md` are partly stale (the API route now proxies UC Davis), and only the paths were corrected.
 
 ## Crosswalk
 
