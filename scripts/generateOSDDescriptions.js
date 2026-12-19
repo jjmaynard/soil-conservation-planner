@@ -5,7 +5,8 @@ const fs = require('fs');
 const path = require('path');
 
 const OSD_SOURCE_DIR = path.join(__dirname, '..', 'data', 'osd-source');
-const OUTPUT_FILE = path.join(__dirname, '..', 'public', 'data', 'osd-descriptions.json');
+const OUTPUT_FILE = process.env.OSD_OUTPUT_FILE ||
+  path.join(__dirname, '..', 'public', 'data', 'osd-descriptions.json');
 
 // Parse OSD text file
 function parseOSDText(fileContent, seriesName) {
@@ -17,7 +18,7 @@ function parseOSDText(fileContent, seriesName) {
   const drainageAndPermeability = extractSection(lines, 'DRAINAGE AND PERMEABILITY');
   const useAndVegetation = extractSection(lines, 'USE AND VEGETATION');
   
-  const fullDescription = formatForGeneralAudience({
+  let fullDescription = formatForGeneralAudience({
     seriesName,
     description,
     rangeInCharacteristics,
@@ -26,11 +27,49 @@ function parseOSDText(fileContent, seriesName) {
     useAndVegetation,
   });
   
+  if (!fullDescription) {
+    fullDescription = describeFromKeyValueLines(lines, seriesName);
+  }
+
   // Extract range characteristics as a structured list
   const rangeCharacteristicsList = rangeInCharacteristics ? 
     extractRangeCharacteristicsList(rangeInCharacteristics) : null;
   
   return { fullDescription, rangeCharacteristics: rangeCharacteristicsList };
+}
+
+// Some files have no descriptive paragraph; they list "DEPTH CLASS: Very deep" style lines
+// before the typical pedon. Build one sentence from those.
+function describeFromKeyValueLines(lines, seriesName) {
+  const kv = {};
+  for (const line of lines) {
+    const t = line.trim();
+    if (/^TYPICAL PEDON/.test(t)) break;
+    const m = t.match(/^([A-Za-z][A-Za-z ()-]+?):\s*(.+)$/);
+    const key = m && m[1].toUpperCase();
+    if (m && !kv[key]) kv[key] = m[2].replace(/\s+/g, ' ').trim();
+  }
+  const get = (prefix) => {
+    const key = Object.keys(kv).find(k => k.startsWith(prefix));
+    return key ? kv[key] : '';
+  };
+  const depth = get('DEPTH CLASS').toLowerCase();
+  const drainage = get('DRAINAGE CLASS').toLowerCase();
+  const parent = get('PARENT MATERIAL');
+  const slope = get('SLOPE');
+  const temp = get('MEAN ANNUAL AIR TEMPERATURE');
+  const precip = get('MEAN ANNUAL PRECIPITATION');
+  if (!depth && !drainage && !parent && !slope && !temp && !precip) return '';
+
+  const name = seriesName.charAt(0).toUpperCase() + seriesName.slice(1).toLowerCase();
+  const traits = [depth, drainage].filter(Boolean).join(', ');
+  let text = `The ${name} series consists of ${traits ? traits + ' ' : ''}soils`;
+  if (parent) text += ` that formed in ${simplifyTechnicalTerms(parent.toLowerCase())}`;
+  text += '.';
+  if (slope) text += ` Slopes are ${slope.toLowerCase().replace(/\.$/, '')}.`;
+  if (precip) text += ` Mean annual precipitation is about ${precip.replace(/\.$/, '')}.`;
+  if (temp) text += ` Mean annual air temperature is about ${temp.replace(/\.$/, '')}.`;
+  return text;
 }
 
 function extractFirstDescription(lines) {
@@ -147,41 +186,38 @@ function extractFirstDescription(lines) {
   return '';
 }
 
+// A section header is either an all-caps line on its own ("GEOGRAPHIC SETTING")
+// or an all-caps label followed by a colon, with or without text after it
+// ("GEOGRAPHIC SETTING:  Dredge soils are on alluvial fans...").
+function isSectionHeaderLine(trimmedLine) {
+  if (/^[A-Z][A-Z0-9 &,()\/'-]{3,}:/.test(trimmedLine)) return true;
+  return trimmedLine.length > 5 &&
+    /^[A-Z\s:]+$/.test(trimmedLine) &&
+    trimmedLine === trimmedLine.toUpperCase();
+}
+
 function extractSection(lines, sectionHeader) {
   let inSection = false;
   const sectionLines = [];
-  
-  // List of sections to exclude
-  const excludedSections = ['TAXONOMIC CLASS', 'TYPICAL PEDON', 'TYPE LOCATION', 'COMPETING SERIES', 
-                            'GEOGRAPHICALLY ASSOCIATED SOILS', 'DISTRIBUTION AND EXTENT', 
-                            'SOIL SURVEY REGIONAL OFFICE', 'SERIES ESTABLISHED', 'REMARKS'];
-  
+
   for (let i = 0; i < lines.length; i++) {
     const trimmedLine = lines[i].trim();
-    
-    // Check for exact match of the section header we want
-    if (trimmedLine === sectionHeader || trimmedLine === sectionHeader + ':') {
-      inSection = true;
+
+    if (!inSection) {
+      if (trimmedLine === sectionHeader || trimmedLine.startsWith(sectionHeader + ':')) {
+        inSection = true;
+        const rest = trimmedLine.slice(sectionHeader.length).replace(/^\s*:\s*/, '').trim();
+        if (rest) sectionLines.push(rest);
+      }
       continue;
     }
-    
-    if (inSection) {
-      // Stop if we hit another all-caps section header
-      const isAllCaps = trimmedLine === trimmedLine.toUpperCase() && trimmedLine.length > 5;
-      const hasOnlyLettersSpacesColons = /^[A-Z\s:]+$/.test(trimmedLine);
-      
-      if (isAllCaps && hasOnlyLettersSpacesColons && !trimmedLine.includes('--')) {
-        // This looks like a section header, stop here
-        break;
-      }
-      
-      if (trimmedLine !== '') {
-        sectionLines.push(trimmedLine);
-      }
-    }
+
+    // The next header ends the section
+    if (isSectionHeaderLine(trimmedLine) && !trimmedLine.includes('--')) break;
+    if (trimmedLine !== '') sectionLines.push(trimmedLine);
   }
-  
-  return sectionLines.join(' ').trim();
+
+  return sectionLines.join(' ').replace(/\s+/g, ' ').trim();
 }
 
 function formatForGeneralAudience(data) {
@@ -244,11 +280,11 @@ function extractRangeCharacteristicsList(rangeText) {
   const characteristics = [];
   
   // Mean annual soil temperature
-  const soilTempMatch = rangeText.match(/mean annual soil temperature[^\d]+(\d+ to \d+)/i);
+  const soilTempMatch = rangeText.match(/mean annual soil temperature[^\d]+(\d+ to \d+)(?:\s*degrees\s*([CF]))?/i);
   if (soilTempMatch) {
     characteristics.push({
       property: 'Soil Temperature',
-      value: `${soilTempMatch[1]} degrees C`,
+      value: soilTempMatch[2] ? `${soilTempMatch[1]} degrees ${soilTempMatch[2].toUpperCase()}` : soilTempMatch[1],
       importance: 'Affects plant growth and microbial activity'
     });
   }
@@ -305,11 +341,11 @@ function extractRangeCharacteristicsList(rangeText) {
   }
   
   // Depth to restrictive layer
-  const depthMatch = rangeText.match(/depth to [\w\s]+ (?:is |ranges from )(\d+ to \d+)/i);
+  const depthMatch = rangeText.match(/depth to [\w\s]+ (?:is |ranges from )(\d+ to \d+)(?:\s+(inches|centimeters|cm|feet|meters))?/i);
   if (depthMatch) {
     characteristics.push({
       property: 'Depth to Restrictive Layer',
-      value: `${depthMatch[1]} cm`,
+      value: depthMatch[2] ? `${depthMatch[1]} ${depthMatch[2]}` : depthMatch[1],
       importance: 'Affects root development'
     });
   }
@@ -331,7 +367,7 @@ function extractClimateInfo(geographicText) {
   const tempMatch = geographicText.match(/mean annual (?:air )?temperature is (\d+\s+to\s+\d+\s+degrees\s+F)/i);
   if (tempMatch) climateInfo.push(`average temperatures of ${tempMatch[1]}`);
   
-  const frostMatch = geographicText.match(/frost-free period is (\d+\s+to\s+\d+\s+days)/i);
+  const frostMatch = geographicText.match(/frost-free (?:period|season) is (\d+\s+to\s+\d+\s+days)/i);
   if (frostMatch) climateInfo.push(`a growing season of ${frostMatch[1]}`);
   
   return climateInfo.length > 0 ? climateInfo.join(', ') + '.' : '';
@@ -339,21 +375,32 @@ function extractClimateInfo(geographicText) {
 
 function simplifyDrainageInfo(drainageText) {
   const info = [];
-  
-  if (drainageText.includes('Well drained')) {
-    info.push('Water drains readily through this soil');
-  } else if (drainageText.includes('Moderately well drained')) {
-    info.push('Water drains at a moderate rate');
-  } else if (drainageText.includes('poorly drained')) {
+  const text = drainageText.toLowerCase();
+
+  // Most specific class first: "poorly drained" is inside "very poorly" and "somewhat poorly",
+  // and "well drained" is inside "moderately well" and "somewhat excessively".
+  if (text.includes('very poorly drained')) {
+    info.push('This soil stays wet for long periods');
+  } else if (text.includes('somewhat poorly drained')) {
+    info.push('This soil is wet for part of the year');
+  } else if (text.includes('poorly drained')) {
     info.push('This soil tends to stay wet');
+  } else if (text.includes('moderately well drained')) {
+    info.push('Water drains at a moderate rate');
+  } else if (text.includes('somewhat excessively drained')) {
+    info.push('Water drains quickly through this soil');
+  } else if (text.includes('excessively drained')) {
+    info.push('Water drains very quickly through this soil');
+  } else if (text.includes('well drained')) {
+    info.push('Water drains readily through this soil');
   }
-  
-  if (drainageText.toLowerCase().includes('slow permeability')) {
+
+  if (text.includes('slow permeability')) {
     info.push('water moves slowly through the soil');
-  } else if (drainageText.toLowerCase().includes('moderate permeability')) {
+  } else if (text.includes('moderate permeability')) {
     info.push('water moves at a moderate pace');
   }
-  
+
   return info.length > 0 ? info.join(', ') + '.' : '';
 }
 
