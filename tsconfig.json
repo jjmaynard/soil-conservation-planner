@@ -29,5 +29,5 @@
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
-  "exclude": ["node_modules", "Property_Panel_Guide/**/*"]
+  "exclude": ["node_modules", "archive/**/*"]
 }
