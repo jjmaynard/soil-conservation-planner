@@ -117,8 +117,20 @@ export interface EcologicalSiteData {
   };
 }
 
+// EDIT moved from edit.jornada.nmsu.edu to edit.sc.egov.usda.gov. The old host
+// still answers with a 302, but the redirect repeats the query string
+// ("?measurementSystem=usc?measurementSystem=usc"), so call the new host directly.
+export const EDIT_HOST = 'https://edit.sc.egov.usda.gov';
+
+function editHttpError(status: number, body: string): Error {
+  if (status === 502 || status === 503 || status === 504) {
+    return new Error(`EDIT_UNAVAILABLE: the EDIT service returned ${status}. Try again later.`);
+  }
+  return new Error(`EDIT API error: ${status} - ${body}`);
+}
+
 export class EditApiService {
-  private baseUrl = 'https://edit.jornada.nmsu.edu/services';
+  private baseUrl = `${EDIT_HOST}/services`;
   
   // Parse SSURGO ecoclassid into components
   static parseEcoclassId(ecoclassid: string): EcoclassId | null {
@@ -175,7 +187,7 @@ export class EditApiService {
         if (!response.ok) {
           const errorText = await response.text();
           console.error('EditApiService: Error response:', errorText);
-          throw new Error(`EDIT API error: ${response.status} - ${errorText}`);
+          throw editHttpError(response.status, errorText);
         }
         
         const data = await response.json();
@@ -222,7 +234,7 @@ export class EditApiService {
         if (!response.ok) {
           const errorText = await response.text();
           console.error('EditApiService: Error response:', errorText);
-          throw new Error(`EDIT API error: ${response.status} - ${errorText}`);
+          throw editHttpError(response.status, errorText);
         }
         
         const data = await response.json();

@@ -3,6 +3,7 @@
 
 import React, { useState } from 'react'
 import { createPortal } from 'react-dom'
+import { EDIT_HOST } from '#src/lib/edit-api'
 import {
   X,
   ChevronDown,
@@ -232,7 +233,7 @@ export function ESDDetailModal({ esdData, onClose }: ESDDetailModalProps) {
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src={`https://edit.jornada.nmsu.edu${img.path}`.replace('Image preview', '')}
+                            src={`${EDIT_HOST}${img.path}`.replace('Image preview', '')}
                             alt={img.caption || 'Ecological site image'}
                             className="w-full h-32 object-cover group-hover:scale-105 transition-transform"
                             onError={(e) => {
@@ -382,7 +383,7 @@ export function ESDDetailModal({ esdData, onClose }: ESDDetailModalProps) {
                 <p>
                   For more detailed information, visit the{' '}
                   <a
-                    href={`https://edit.jornada.nmsu.edu/catalogs/esd/${esdData.ecoclassId}`}
+                    href={`${EDIT_HOST}/catalogs/esd/${esdData.ecoclassId}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-blue-600 hover:text-blue-800 underline"
@@ -441,7 +442,7 @@ export function ESDDetailModal({ esdData, onClose }: ESDDetailModalProps) {
 
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={`https://edit.jornada.nmsu.edu${images[selectedImageIndex].path}`.replace('Image preview', '')}
+                src={`${EDIT_HOST}${images[selectedImageIndex].path}`.replace('Image preview', '')}
                 alt={images[selectedImageIndex].caption}
                 className="max-w-full max-h-[calc(90vh-140px)] object-contain"
                 onError={(e) => {

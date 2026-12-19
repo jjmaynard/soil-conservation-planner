@@ -2,6 +2,7 @@
 // Transforms complex EDIT API responses into farmer-friendly data structures
 
 import type { EcologicalSiteData } from './edit-api';
+import { EDIT_HOST } from './edit-api';
 
 export interface FarmerFriendlyESD {
   basicInfo: {
@@ -351,7 +352,7 @@ function formatImages(images: any[]): Array<{url: string; caption: string}> {
       
       // If the path is relative, prepend the EDIT base URL
       if (imageUrl && !imageUrl.startsWith('http')) {
-        imageUrl = `https://edit.jornada.nmsu.edu${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
+        imageUrl = `${EDIT_HOST}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
       }
       
       return {

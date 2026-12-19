@@ -139,7 +139,7 @@ export const DATA_SOURCES: Record<string, DataSource> = {
     configPath: '/config/data/ecological-sites.json',
     cacheStrategy: 'long-term',
     cacheDuration: 90 * 24 * 60 * 60, // 90 days
-    documentation: 'https://edit.jornada.nmsu.edu/',
+    documentation: 'https://edit.sc.egov.usda.gov/',
     notes: '⚠️ Static JSON - External API in development. Data from EDIT catalog.'
   },
 

@@ -97,6 +97,13 @@ export default async function handler(
     }
     
     console.error('API Route Error fetching overview:', error);
+    if (error instanceof Error && error.message.startsWith('EDIT_UNAVAILABLE')) {
+      return res.status(503).json({
+        error: 'Ecological site service temporarily unavailable',
+        details: error.message
+      });
+    }
+
     res.status(500).json({ 
       error: 'Failed to fetch ecological site overview',
       details: error instanceof Error ? error.message : 'Unknown error'
