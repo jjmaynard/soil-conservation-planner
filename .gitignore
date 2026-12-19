@@ -43,7 +43,7 @@ next-env.d.ts
 .vscode/*
 
 # Documentation and Guides
-Property_Panel_Guide/
+archive/
 
 # Local agent skills
 .github/
