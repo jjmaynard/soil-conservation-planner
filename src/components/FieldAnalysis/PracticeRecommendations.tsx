@@ -5,6 +5,7 @@
 import { CheckCircle, Target, TrendingUp, DollarSign, Clock } from 'lucide-react'
 import type { EnhancedFieldData } from '#hooks/useComprehensiveFieldAssessment'
 import { rateSurfaceLoss } from '#utils/svi'
+import { isConcern } from '#utils/concernThresholds'
 
 interface PracticeRecommendationsProps {
   geeData?: EnhancedFieldData | null
@@ -31,11 +32,11 @@ export default function PracticeRecommendations({ geeData, compact = false }: Pr
     const { combined } = geeData
 
     // Track which concerns are present
-    const hasErosion = (combined.erosion.high_risk_area_pct || 0) > 10
-    const hasPonding = (combined.drainage.gee_ponding_risk_pct || 0) > 10
-    const hasGully = (combined.concentrated_flow.gully_risk_pct || 0) > 5
-    const hasDrought = (combined.drought_risk.water_balance_mm || 0) < -50
-    const hasYieldGap = (combined.productivity.yield_gap_pct || 0) > 15
+    const hasErosion = isConcern('erosion', combined.erosion.high_risk_area_pct)
+    const hasPonding = isConcern('ponding', combined.drainage.gee_ponding_risk_pct)
+    const hasGully = isConcern('gully', combined.concentrated_flow.gully_risk_pct)
+    const hasDrought = isConcern('drought', combined.drought_risk.water_balance_mm)
+    const hasYieldGap = isConcern('yieldGap', combined.productivity.yield_gap_pct)
     const hasSoilQuality = rateSurfaceLoss(combined.svi.surface_loss_mean).isConcern
 
     // Cover Crops (340) - Universal benefit
