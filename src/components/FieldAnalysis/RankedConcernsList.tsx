@@ -5,6 +5,8 @@
 import { AlertTriangle, TrendingDown, Droplets, Target, Sprout, Shield } from 'lucide-react'
 import type { EnhancedFieldData } from '#hooks/useComprehensiveFieldAssessment'
 import { rateSurfaceLoss } from '#utils/svi'
+import { isConcern, rateConcernSeverity } from '#utils/concernThresholds'
+import type { ConcernSeverity } from '#utils/concernThresholds'
 
 interface RankedConcernsListProps {
   geeData?: EnhancedFieldData | null
@@ -16,7 +18,7 @@ interface RankedConcern {
   name: string
   category: 'erosion' | 'drainage' | 'flow' | 'drought' | 'productivity' | 'soil_quality'
   priority: number // 1-10 scale
-  severity: 'Critical' | 'High' | 'Moderate' | 'Low'
+  severity: ConcernSeverity
   impactScore: number
   primaryMetric: string
   icon: any
@@ -31,13 +33,13 @@ export default function RankedConcernsList({ geeData, compact = false }: RankedC
 
     // Erosion Risk
     const erosionRisk = combined.erosion.high_risk_area_pct || 0
-    if (erosionRisk > 5) {
+    if (isConcern('erosion', erosionRisk)) {
       concerns.push({
         id: 'erosion',
         name: 'Sheet & Rill Erosion',
         category: 'erosion',
         priority: Math.min(10, Math.round(erosionRisk / 10 * 10)),
-        severity: erosionRisk > 30 ? 'Critical' : erosionRisk > 20 ? 'High' : erosionRisk > 10 ? 'Moderate' : 'Low',
+        severity: rateConcernSeverity('erosion', erosionRisk),
         impactScore: erosionRisk,
         primaryMetric: `${erosionRisk.toFixed(1)}% high risk area`,
         icon: TrendingDown
@@ -46,13 +48,13 @@ export default function RankedConcernsList({ geeData, compact = false }: RankedC
 
     // Ponding/Drainage
     const pondingRisk = combined.drainage.gee_ponding_risk_pct || 0
-    if (pondingRisk > 5) {
+    if (isConcern('ponding', pondingRisk)) {
       concerns.push({
         id: 'ponding',
         name: 'Ponding & Poor Drainage',
         category: 'drainage',
         priority: Math.min(10, Math.round(pondingRisk / 10 * 10)),
-        severity: pondingRisk > 25 ? 'Critical' : pondingRisk > 15 ? 'High' : pondingRisk > 8 ? 'Moderate' : 'Low',
+        severity: rateConcernSeverity('ponding', pondingRisk),
         impactScore: pondingRisk,
         primaryMetric: `${pondingRisk.toFixed(1)}% ponding risk`,
         icon: Droplets
@@ -61,13 +63,13 @@ export default function RankedConcernsList({ geeData, compact = false }: RankedC
 
     // Concentrated Flow
     const gullyRisk = combined.concentrated_flow.gully_risk_pct || 0
-    if (gullyRisk > 3) {
+    if (isConcern('gully', gullyRisk)) {
       concerns.push({
         id: 'concentrated_flow',
         name: 'Concentrated Flow & Gullies',
         category: 'flow',
         priority: Math.min(10, Math.round(gullyRisk / 5 * 10)),
-        severity: gullyRisk > 15 ? 'Critical' : gullyRisk > 10 ? 'High' : gullyRisk > 5 ? 'Moderate' : 'Low',
+        severity: rateConcernSeverity('gully', gullyRisk),
         impactScore: gullyRisk,
         primaryMetric: `${gullyRisk.toFixed(1)}% gully risk`,
         icon: Target
@@ -76,14 +78,14 @@ export default function RankedConcernsList({ geeData, compact = false }: RankedC
 
     // Drought/Water Deficit
     const waterBalance = combined.drought_risk.water_balance_mm
-    if (waterBalance !== null && waterBalance < -30) {
+    if (waterBalance !== null && isConcern('drought', waterBalance)) {
       const deficitScore = Math.min(100, Math.abs(waterBalance) / 2)
       concerns.push({
         id: 'drought',
         name: 'Water Deficit & Drought',
         category: 'drought',
         priority: Math.min(10, Math.round(deficitScore / 10)),
-        severity: waterBalance < -150 ? 'Critical' : waterBalance < -100 ? 'High' : waterBalance < -50 ? 'Moderate' : 'Low',
+        severity: rateConcernSeverity('drought', waterBalance),
         impactScore: deficitScore,
         primaryMetric: `${waterBalance.toFixed(0)} mm deficit`,
         icon: Droplets
@@ -92,13 +94,13 @@ export default function RankedConcernsList({ geeData, compact = false }: RankedC
 
     // Productivity Gap
     const yieldGap = combined.productivity.yield_gap_pct || 0
-    if (yieldGap > 10) {
+    if (isConcern('yieldGap', yieldGap)) {
       concerns.push({
         id: 'productivity',
         name: 'Below-Average Productivity',
         category: 'productivity',
         priority: Math.min(10, Math.round(yieldGap / 10 * 5)),
-        severity: yieldGap > 35 ? 'High' : yieldGap > 20 ? 'Moderate' : 'Low',
+        severity: rateConcernSeverity('yieldGap', yieldGap),
         impactScore: yieldGap,
         primaryMetric: `${yieldGap.toFixed(1)}% yield gap`,
         icon: Sprout
@@ -128,8 +130,6 @@ export default function RankedConcernsList({ geeData, compact = false }: RankedC
 
   const getSeverityColor = (severity: string) => {
     switch (severity) {
-      case 'Critical':
-        return { bg: '#7f1d1d', text: '#ffffff', border: '#991b1b' }
       case 'High':
         return { bg: '#dc2626', text: '#ffffff', border: '#b91c1c' }
       case 'Moderate':

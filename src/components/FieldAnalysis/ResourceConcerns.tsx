@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react'
 import { AlertTriangle, CheckCircle } from 'lucide-react'
 import type { EnhancedFieldData } from '#hooks/useComprehensiveFieldAssessment'
 import { rateSurfaceLoss } from '#utils/svi'
+import { isConcern, rateConcernSeverity } from '#utils/concernThresholds'
 
 interface ResourceConcernsProps {
   fieldId: string
@@ -59,10 +60,8 @@ export default function ResourceConcerns({ fieldId, geeData, fieldAcres = 0 }: R
       const combined = assessmentData.combined
 
       // 1. EROSION CONCERN
-      if (combined.erosion.high_risk_area_pct > 10) {
-        const severity = 
-          combined.erosion.high_risk_area_pct > 30 ? 'High' :
-          combined.erosion.high_risk_area_pct > 15 ? 'Moderate' : 'Low'
+      if (isConcern('erosion', combined.erosion.high_risk_area_pct)) {
+        const severity = rateConcernSeverity('erosion', combined.erosion.high_risk_area_pct)
         
         detectedConcerns.push({
           id: 'erosion',
@@ -81,10 +80,8 @@ export default function ResourceConcerns({ fieldId, geeData, fieldAcres = 0 }: R
       }
 
       // 2. PONDING/DRAINAGE CONCERN
-      if (combined.drainage.gee_ponding_risk_pct > 10 || combined.drainage.combined_concern) {
-        const severity = 
-          combined.drainage.gee_ponding_risk_pct > 25 ? 'High' :
-          combined.drainage.gee_ponding_risk_pct > 15 ? 'Moderate' : 'Low'
+      if (isConcern('ponding', combined.drainage.gee_ponding_risk_pct) || combined.drainage.combined_concern) {
+        const severity = rateConcernSeverity('ponding', combined.drainage.gee_ponding_risk_pct)
         
         detectedConcerns.push({
           id: 'ponding',
@@ -103,10 +100,8 @@ export default function ResourceConcerns({ fieldId, geeData, fieldAcres = 0 }: R
       }
 
       // 3. CONCENTRATED FLOW / GULLY CONCERN
-      if (combined.concentrated_flow.gully_risk_pct > 5) {
-        const severity = 
-          combined.concentrated_flow.gully_risk_pct > 15 ? 'High' :
-          combined.concentrated_flow.gully_risk_pct > 8 ? 'Moderate' : 'Low'
+      if (isConcern('gully', combined.concentrated_flow.gully_risk_pct)) {
+        const severity = rateConcernSeverity('gully', combined.concentrated_flow.gully_risk_pct)
         
         detectedConcerns.push({
           id: 'concentrated_flow',
@@ -125,10 +120,8 @@ export default function ResourceConcerns({ fieldId, geeData, fieldAcres = 0 }: R
       }
 
       // 4. DROUGHT / WATER DEFICIT CONCERN
-      if (combined.drought_risk.water_balance_mm !== null && combined.drought_risk.water_balance_mm < -50) {
-        const severity = 
-          combined.drought_risk.water_balance_mm < -150 ? 'High' :
-          combined.drought_risk.water_balance_mm < -100 ? 'Moderate' : 'Low'
+      if (combined.drought_risk.water_balance_mm !== null && isConcern('drought', combined.drought_risk.water_balance_mm)) {
+        const severity = rateConcernSeverity('drought', combined.drought_risk.water_balance_mm)
         
         detectedConcerns.push({
           id: 'drought',
@@ -147,10 +140,8 @@ export default function ResourceConcerns({ fieldId, geeData, fieldAcres = 0 }: R
       }
 
       // 5. PRODUCTIVITY / YIELD GAP CONCERN
-      if (combined.productivity.yield_gap_pct > 15) {
-        const severity = 
-          combined.productivity.yield_gap_pct > 30 ? 'High' :
-          combined.productivity.yield_gap_pct > 20 ? 'Moderate' : 'Low'
+      if (isConcern('yieldGap', combined.productivity.yield_gap_pct)) {
+        const severity = rateConcernSeverity('yieldGap', combined.productivity.yield_gap_pct)
         
         detectedConcerns.push({
           id: 'productivity',
