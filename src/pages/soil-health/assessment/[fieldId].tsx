@@ -29,7 +29,7 @@ import {
   Palette
 } from 'lucide-react'
 import { soilHealthIndicators, getIndicatorsByCategory } from '#src/data/soilHealthIndicators'
-import { analyzeResourceConcerns, calculateOverallSoilHealthScore } from '#src/utils/resourceConcernAnalysis'
+import { analyzeResourceConcerns, calculateOverallSoilHealthScore, rateSoilHealthScore, SOIL_HEALTH_RATING_CUTOFFS } from '#src/utils/resourceConcernAnalysis'
 import { generatePracticeRecommendations } from '#src/utils/practiceRecommendations'
 import type { SoilHealthAssessment, AssessedIndicator, SoilContext } from '#src/types/soilHealth'
 import IndicatorDetailModal from '#components/common/IndicatorDetailModal'
@@ -255,6 +255,14 @@ export default function SoilHealthAssessmentPage() {
       router.push('/soil-health')
     }, 1000)
   }
+
+  // Analysis for the results step, derived from the indicators so it never lags behind the form
+  const assessedCount = assessment ? assessment.indicators.filter(i => i.meets_criteria !== null).length : 0
+  const unableCount = assessment ? assessment.indicators.filter(i => i.meets_criteria === null).length : 0
+  const overallScore = assessment ? calculateOverallSoilHealthScore(assessment.indicators) : 0
+  const scoreRating = rateSoilHealthScore(overallScore)
+  const liveConcerns = assessment ? analyzeResourceConcerns(assessment.indicators) : []
+  const practiceRecs = generatePracticeRecommendations(liveConcerns)
 
   if (!assessment) {
     return (
@@ -744,33 +752,51 @@ export default function SoilHealthAssessmentPage() {
                 <p className="text-green-100 text-sm mt-1">Overall soil health score, resource concerns, and practice recommendations</p>
               </div>
 
-              {/* Overall Score removed - overallScore property doesn't exist in SoilHealthAssessment type */}
-              {/*
+              {/* Overall score, derived from the indicators assessed so far */}
               <div className="bg-gradient-to-r from-green-50 to-green-100 border border-green-200 rounded-lg p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-semibold text-gray-900">Overall Soil Health Score</h3>
-                  <div className="text-4xl font-bold text-green-700">{assessment.overallScore}%</div>
+                  <div>
+                    <h3 className="text-xl font-semibold text-gray-900">Overall Soil Health Score</h3>
+                    <p className="text-sm text-gray-600 mt-1">
+                      {assessedCount} of {soilHealthIndicators.length} indicators assessed
+                      {unableCount > 0 ? `, ${unableCount} unable to assess` : ''}
+                    </p>
+                  </div>
+                  {assessedCount > 0 ? (
+                    <div className="text-right">
+                      <div className="text-4xl font-bold text-green-700">{overallScore}%</div>
+                      <div className="text-sm font-medium text-gray-700">{scoreRating}</div>
+                    </div>
+                  ) : (
+                    <div className="text-sm text-gray-600">Assess at least one indicator to see a score</div>
+                  )}
                 </div>
-                <div className="w-full bg-white rounded-full h-4">
-                  <div
-                    className="h-4 rounded-full transition-all"
-                    style={{
-                      width: `${assessment.overallScore}%`,
-                      backgroundColor: assessment.overallScore >= 85 ? '#16a34a' :
-                                     assessment.overallScore >= 70 ? '#22c55e' :
-                                     assessment.overallScore >= 50 ? '#eab308' : '#ef4444'
-                    }}
-                  />
-                </div>
+                {assessedCount > 0 && (
+                  <>
+                    <div className="w-full bg-white rounded-full h-4">
+                      <div
+                        className="h-4 rounded-full transition-all"
+                        style={{
+                          width: `${overallScore}%`,
+                          backgroundColor: scoreRating === 'Excellent' ? '#16a34a' :
+                                           scoreRating === 'Good' ? '#22c55e' :
+                                           scoreRating === 'Fair' ? '#eab308' : '#ef4444'
+                        }}
+                      />
+                    </div>
+                    <p className="text-xs text-gray-500 mt-2">
+                      Share of assessed indicators that meet their criteria. Excellent {SOIL_HEALTH_RATING_CUTOFFS.excellent}% or more, Good {SOIL_HEALTH_RATING_CUTOFFS.good}-{SOIL_HEALTH_RATING_CUTOFFS.excellent - 1}%, Fair {SOIL_HEALTH_RATING_CUTOFFS.fair}-{SOIL_HEALTH_RATING_CUTOFFS.good - 1}%, Poor below {SOIL_HEALTH_RATING_CUTOFFS.fair}%.
+                    </p>
+                  </>
+                )}
               </div>
-              */}
 
               {/* Resource Concerns */}
-              {assessment.resourceConcerns.length > 0 && (
+              {liveConcerns.length > 0 && (
                 <div className="border border-gray-200 rounded-lg p-6">
                   <h3 className="text-xl font-semibold text-gray-900 mb-4">Resource Concerns Identified</h3>
                   <div className="space-y-3">
-                    {assessment.resourceConcerns.map((concern, index) => (
+                    {liveConcerns.map((concern, index) => (
                       <div key={index} className="flex items-start p-3 rounded-lg" style={{ backgroundColor: '#f9fafb' }}>
                         <AlertCircle 
                           className="w-5 h-5 mr-3 flex-shrink-0 mt-0.5"
@@ -810,13 +836,12 @@ export default function SoilHealthAssessmentPage() {
                 </div>
               )}
 
-              {/* Practice Recommendations removed - practiceRecommendations property doesn't exist in SoilHealthAssessment type */}
-              {/*
-              {assessment.practiceRecommendations.length > 0 && (
+              {/* Practice Recommendations */}
+              {practiceRecs.length > 0 && (
                 <div className="border border-gray-200 rounded-lg p-6">
                   <h3 className="text-xl font-semibold text-gray-900 mb-4">Conservation Practice Recommendations</h3>
                   <div className="space-y-4">
-                    {assessment.practiceRecommendations.map((rec, index) => (
+                    {practiceRecs.map((rec, index) => (
                       <div key={index} className="rounded-lg p-4" style={{ border: '1px solid #bbf7d0', backgroundColor: '#f0fdf4' }}>
                         <div className="flex items-center justify-between mb-2">
                           <h4 className="font-semibold text-gray-900">
@@ -853,7 +878,6 @@ export default function SoilHealthAssessmentPage() {
                   </div>
                 </div>
               )}
-              */}
 
               <div className="flex gap-4">
                 <button
