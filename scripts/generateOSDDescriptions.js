@@ -296,6 +296,34 @@ function simplifyTechnicalTerms(text) {
   return simplified;
 }
 
+// Newer files write the range section as "Key: value" lines ("Soil Reaction: Very strongly
+// acid to neutral", "Depth to Bedrock: Greater than 102 cm (40 inches)"). The patterns below
+// handle the older prose; the helpers here are tried only when those find nothing.
+const REACTION_CLASS = '(?:ultra acid|extremely acid|very strongly acid|strongly acid|moderately acid|slightly acid|mildly acid|neutral|slightly alkaline|mildly alkaline|moderately alkaline|strongly alkaline|very strongly alkaline)';
+
+function colonReaction(rangeText) {
+  const m = rangeText.match(new RegExp(`(?:soil reaction|reaction class|reaction)\\s*:\\s*(${REACTION_CLASS}(?:\\s+(?:to|or|through)\\s+${REACTION_CLASS})?)`, 'i'));
+  return m ? m[1].replace(/\s+/g, ' ').toLowerCase() : null;
+}
+
+// Reads the value after "<label>:" up to the next "Key:" label, a semicolon or a sentence end.
+// The label is matched without regard to case; the next-key test needs a capital letter, so it
+// is applied to the original text.
+function colonValue(rangeText, labelPattern) {
+  const label = rangeText.match(new RegExp(`(?:${labelPattern})\\s*:\\s*`, 'i'));
+  if (!label) return null;
+  const rest = rangeText.slice(label.index + label[0].length);
+  const end = rest.search(/\.(?:\s|$)|;|\s+[A-Z][A-Za-z()\/ -]{2,40}:/);
+  let v = (end === -1 ? rest : rest.slice(0, end)).replace(/\s+/g, ' ').trim();
+  // Cut off whatever sentence or label follows the measurement
+  v = v.replace(/\s+(?!(?:Greater|More|Less|Fahrenheit|Celsius)\b)[A-Z][a-z]+.*$/, '')
+       .replace(/[.,;]?\s*,?\s+(?:and|but|where|with|the)\b.*$/, '')
+       .replace(/[.,;\s]+$/, '');
+  // Keep real measurements ("20 to 40 inches", "Greater than 60 inches"); drop prose
+  if (!/\d/.test(v) || v.length > 70 || v.includes(':') || !/^(?:\d|(?:greater|more|less|deeper|over)\b)/i.test(v)) return null;
+  return v;
+}
+
 function extractRangeCharacteristicsList(rangeText) {
   // Extract key soil characteristics as a structured list
   const characteristics = [];
@@ -310,6 +338,15 @@ function extractRangeCharacteristicsList(rangeText) {
     });
   }
   
+  if (!soilTempMatch) {
+    const t = colonValue(rangeText, '(?:mean annual )?soil temperature');
+    if (t) characteristics.push({
+      property: 'Soil Temperature',
+      value: t,
+      importance: 'Affects plant growth and microbial activity'
+    });
+  }
+
   // Clay content
   const clayMatch = rangeText.match(/clay content[^\d]+(\d+ to \d+) percent/i);
   if (clayMatch) {
@@ -359,6 +396,13 @@ function extractRangeCharacteristicsList(rangeText) {
         });
       }
     }
+    if (!characteristics.some(c => c.property === 'Soil pH') && colonReaction(rangeText)) {
+      characteristics.push({
+        property: 'Soil Reaction',
+        value: colonReaction(rangeText),
+        importance: 'Affects nutrient availability and crop selection'
+      });
+    }
   }
   
   // Depth to restrictive layer
@@ -371,6 +415,15 @@ function extractRangeCharacteristicsList(rangeText) {
     });
   }
   
+  if (!depthMatch) {
+    const d = colonValue(rangeText, 'depth to (?:a )?(?:bedrock|lithic contact|paralithic contact|densic contact|restrictive layer|permafrost)');
+    if (d) characteristics.push({
+      property: 'Depth to Restrictive Layer',
+      value: d,
+      importance: 'Affects root development'
+    });
+  }
+
   return characteristics.length > 0 ? characteristics : null;
 }
 
