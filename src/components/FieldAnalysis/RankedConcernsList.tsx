@@ -6,7 +6,7 @@ import { AlertTriangle, TrendingDown, Droplets, Target, Sprout, Shield } from 'l
 import type { EnhancedFieldData } from '#hooks/useComprehensiveFieldAssessment'
 import AssessmentUnavailableNotice, { getUnavailableMeasurements } from './AssessmentUnavailableNotice'
 import { rateSurfaceLoss } from '#utils/svi'
-import { isConcern, rateConcernSeverity } from '#utils/concernThresholds'
+import { isConcern, rateConcernSeverity, concernPriority, bandPriority } from '#utils/concernThresholds'
 import type { ConcernSeverity } from '#utils/concernThresholds'
 
 interface RankedConcernsListProps {
@@ -18,7 +18,7 @@ interface RankedConcern {
   id: string
   name: string
   category: 'erosion' | 'drainage' | 'flow' | 'drought' | 'productivity' | 'soil_quality'
-  priority: number // 1-10 scale
+  priority: number // 1-10 scale, same bands as severity (see bandPriority)
   severity: ConcernSeverity
   impactScore: number
   primaryMetric: string
@@ -39,7 +39,7 @@ export default function RankedConcernsList({ geeData, compact = false }: RankedC
         id: 'erosion',
         name: 'Sheet & Rill Erosion',
         category: 'erosion',
-        priority: Math.min(10, Math.round(erosionRisk / 10 * 10)),
+        priority: concernPriority('erosion', erosionRisk),
         severity: rateConcernSeverity('erosion', erosionRisk),
         impactScore: erosionRisk,
         primaryMetric: `${erosionRisk.toFixed(1)}% high risk area`,
@@ -54,7 +54,7 @@ export default function RankedConcernsList({ geeData, compact = false }: RankedC
         id: 'ponding',
         name: 'Ponding & Poor Drainage',
         category: 'drainage',
-        priority: Math.min(10, Math.round(pondingRisk / 10 * 10)),
+        priority: concernPriority('ponding', pondingRisk),
         severity: rateConcernSeverity('ponding', pondingRisk),
         impactScore: pondingRisk,
         primaryMetric: `${pondingRisk.toFixed(1)}% ponding risk`,
@@ -69,7 +69,7 @@ export default function RankedConcernsList({ geeData, compact = false }: RankedC
         id: 'concentrated_flow',
         name: 'Concentrated Flow & Gullies',
         category: 'flow',
-        priority: Math.min(10, Math.round(gullyRisk / 5 * 10)),
+        priority: concernPriority('gully', gullyRisk),
         severity: rateConcernSeverity('gully', gullyRisk),
         impactScore: gullyRisk,
         primaryMetric: `${gullyRisk.toFixed(1)}% gully risk`,
@@ -85,7 +85,7 @@ export default function RankedConcernsList({ geeData, compact = false }: RankedC
         id: 'drought',
         name: 'Water Deficit & Drought',
         category: 'drought',
-        priority: Math.min(10, Math.round(deficitScore / 10)),
+        priority: concernPriority('drought', waterBalance),
         severity: rateConcernSeverity('drought', waterBalance),
         impactScore: deficitScore,
         primaryMetric: `${waterBalance.toFixed(0)} mm deficit`,
@@ -100,7 +100,7 @@ export default function RankedConcernsList({ geeData, compact = false }: RankedC
         id: 'productivity',
         name: 'Below-Average Productivity',
         category: 'productivity',
-        priority: Math.min(10, Math.round(yieldGap / 10 * 5)),
+        priority: concernPriority('yieldGap', yieldGap),
         severity: rateConcernSeverity('yieldGap', yieldGap),
         impactScore: yieldGap,
         primaryMetric: `${yieldGap.toFixed(1)}% yield gap`,
@@ -117,7 +117,7 @@ export default function RankedConcernsList({ geeData, compact = false }: RankedC
         id: 'svi',
         name: 'Soil Vulnerability',
         category: 'soil_quality',
-        priority: Math.min(10, Math.round(sviScore / 10)),
+        priority: bandPriority(surfaceLoss, 2.0, 2.5, 3.2),
         severity: sviRating.severity,
         impactScore: sviScore,
         primaryMetric: `SVI class: ${surfaceLoss.toFixed(2)} of 4`,
@@ -256,13 +256,13 @@ export default function RankedConcernsList({ geeData, compact = false }: RankedC
                       <div 
                         className="h-full rounded-full transition-all"
                         style={{ 
-                          width: `${concern.priority * 10}%`,
+                          width: `${Math.round(concern.priority) * 10}%`,
                           backgroundColor: colors.bg
                         }}
                       />
                     </div>
                     <span className="text-xs font-semibold text-gray-600">
-                      {concern.priority}/10
+                      {Math.round(concern.priority)}/10
                     </span>
                   </div>
                 </div>
