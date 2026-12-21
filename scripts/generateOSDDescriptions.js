@@ -15,7 +15,11 @@ function parseOSDText(fileContent, seriesName) {
   const description = extractFirstDescription(lines);
   const rangeInCharacteristics = extractSection(lines, 'RANGE IN CHARACTERISTICS');
   const geographicSetting = extractSection(lines, 'GEOGRAPHIC SETTING');
-  const drainageAndPermeability = extractSection(lines, 'DRAINAGE AND PERMEABILITY');
+  // Older files head this section "DRAINAGE AND PERMEABILITY", newer ones
+  // "DRAINAGE AND SATURATED HYDRAULIC CONDUCTIVITY"
+  const drainageAndPermeability =
+    extractSection(lines, 'DRAINAGE AND PERMEABILITY') ||
+    extractSection(lines, 'DRAINAGE AND SATURATED HYDRAULIC CONDUCTIVITY');
   const useAndVegetation = extractSection(lines, 'USE AND VEGETATION');
   
   let fullDescription = formatForGeneralAudience({
@@ -28,7 +32,7 @@ function parseOSDText(fileContent, seriesName) {
   });
   
   // Too short to be a real description (for example "These are soils." or a lone "Slope-5 percent" line)
-  if (!fullDescription || fullDescription.length < 80) {
+  if (!fullDescription || !description || description.length < 80) {
     const generated = describeFromKeyValueLines(lines, seriesName);
     if (generated) {
       // Keep the land use, drainage and location paragraphs already built; drop the stub
@@ -390,9 +394,28 @@ function extractClimateInfo(geographicText) {
   return climateInfo.length > 0 ? climateInfo.join(', ') + '.' : '';
 }
 
+// Newer files list "Drainage Class (Agricultural): Well drained", sometimes just "Well",
+// and give conductivity as "Saturated Hydraulic Conductivity Class: Moderately low".
+function normalizeDrainageText(drainageText) {
+  let text = drainageText;
+  const cls = text.match(/drainage class[^:]*:\s*(.*?)(?=\s+(?:Internal|Index|Flooding|Ponding|Saturated|Permeability|Shrink|Depth)\b|$)/i);
+  if (cls) {
+    const value = cls[1].replace(/[.\s]+$/, '');
+    if (value && !/drain/i.test(value)) text = text.replace(cls[0], `${cls[0].slice(0, cls[0].length - cls[1].length)}${value} drained.`);
+  }
+  const ksat = text.match(/saturated hydraulic conductivity class[^:]*:\s*([A-Za-z ]+?)(?:[.\s]*(?=\s+(?:Permeability|Shrink|Flooding|Ponding|Index)\b)|[.\s]*$)/i);
+  if (ksat && !/\bto\b|\bor\b/i.test(ksat[1])) {
+    const k = ksat[1].toLowerCase().trim();
+    if (/^(very low|low|moderately low)$/.test(k)) text += ' slow permeability';
+    else if (/^(moderately high|high|very high)$/.test(k)) text += ' [ksat-fast]';
+    else if (k === 'moderate') text += ' moderate permeability';
+  }
+  return text;
+}
+
 function simplifyDrainageInfo(drainageText) {
   const info = [];
-  const text = drainageText.toLowerCase();
+  const text = normalizeDrainageText(drainageText).toLowerCase();
 
   // Most specific class first: "poorly drained" is inside "very poorly" and "somewhat poorly",
   // and "well drained" is inside "moderately well" and "somewhat excessively".
@@ -414,6 +437,8 @@ function simplifyDrainageInfo(drainageText) {
 
   if (text.includes('slow permeability')) {
     info.push('water moves slowly through the soil');
+  } else if (text.includes('[ksat-fast]')) {
+    info.push('water moves quickly through the soil');
   } else if (text.includes('moderate permeability')) {
     info.push('water moves at a moderate pace');
   }
