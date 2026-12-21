@@ -11,7 +11,7 @@ interface TerrainAttributesProps {
 }
 
 export default function TerrainAttributes({ fieldId, geeData }: TerrainAttributesProps) {
-  if (!geeData?.geeAssessment) {
+  if (!geeData?.geeAssessment?.erosion_risk) {
     return (
       <div className="text-center py-8">
         <Mountain className="w-12 h-12 mx-auto mb-3 text-gray-400" />

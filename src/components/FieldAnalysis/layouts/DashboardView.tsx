@@ -8,6 +8,7 @@ import type { EnhancedFieldData } from '#hooks/useComprehensiveFieldAssessment'
 import RankedConcernsList from '../RankedConcernsList'
 import PracticeRecommendations from '../PracticeRecommendations'
 import DroughtDashboard from '../DroughtDashboard'
+import AssessmentUnavailableNotice from '../AssessmentUnavailableNotice'
 
 interface DashboardViewProps {
   fieldData: any
@@ -52,6 +53,8 @@ export default function DashboardView({ fieldData, ssurgoData, geeData, onCardCl
           Comprehensive overview of soil, productivity, and resource concerns
         </p>
       </div>
+
+      <AssessmentUnavailableNotice geeData={geeData} />
 
       {/* KPI Cards - Top Row */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -115,7 +118,9 @@ export default function DashboardView({ fieldData, ssurgoData, geeData, onCardCl
               <Droplets className="w-6 h-6" style={{ color: '#0369a1' }} />
             </div>
             <span className="text-xs font-medium px-2 py-1 rounded" style={{ backgroundColor: '#bae6fd', color: '#0c4a6e' }}>
-              {geeData?.combined?.drainage?.combined_concern === true ? 'Concern' : 'Normal'}
+              {geeData?.combined?.drainage?.combined_concern === true
+                ? 'Concern'
+                : geeData?.geeAssessment?.ponding ? 'Normal' : 'Unknown'}
             </span>
           </div>
           <h3 className="text-sm font-medium text-sky-700 mb-1">Drainage Class</h3>
@@ -154,7 +159,7 @@ export default function DashboardView({ fieldData, ssurgoData, geeData, onCardCl
           </div>
           <h3 className="text-sm font-medium text-green-700 mb-1">Productivity (NDVI Peak)</h3>
           <div className="text-xl sm:text-2xl font-bold text-green-900 mb-1">
-            {productivity !== null ? Number(productivity).toFixed(2) : '-'}
+            {productivity !== null && productivity !== undefined ? Number(productivity).toFixed(2) : '-'}
           </div>
           <div className="text-sm text-green-700">
             {geeData?.combined?.productivity?.yield_gap_pct !== null && geeData?.combined?.productivity?.yield_gap_pct !== undefined
@@ -185,7 +190,7 @@ export default function DashboardView({ fieldData, ssurgoData, geeData, onCardCl
           </div>
           <h3 className="text-sm font-medium text-amber-700 mb-1">Soil Vulnerability</h3>
           <div className="text-xl sm:text-2xl font-bold text-amber-900 mb-1">
-            {sviRisk !== null ? Number(sviRisk).toFixed(2) : '-'}
+            {sviRisk !== null && sviRisk !== undefined ? Number(sviRisk).toFixed(2) : '-'}
           </div>
           <div className="text-sm text-amber-700">
             Surface loss index
@@ -224,7 +229,7 @@ export default function DashboardView({ fieldData, ssurgoData, geeData, onCardCl
           <div className="text-xl sm:text-2xl font-bold mb-1" style={{ 
             color: droughtRisk !== null && droughtRisk !== undefined && droughtRisk < 0 ? '#991b1b' : '#0c4a6e'
           }}>
-            {droughtRisk !== null ? `${Number(droughtRisk).toFixed(0)} mm` : '-'}
+            {droughtRisk !== null && droughtRisk !== undefined ? `${Number(droughtRisk).toFixed(0)} mm` : '-'}
           </div>
           <div className="text-sm" style={{ 
             color: droughtRisk !== null && droughtRisk !== undefined && droughtRisk < 0 ? '#991b1b' : '#0369a1'

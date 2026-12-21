@@ -4,6 +4,7 @@
 
 import { AlertTriangle, TrendingDown, Droplets, Target, Sprout, Shield } from 'lucide-react'
 import type { EnhancedFieldData } from '#hooks/useComprehensiveFieldAssessment'
+import AssessmentUnavailableNotice, { getUnavailableMeasurements } from './AssessmentUnavailableNotice'
 import { rateSurfaceLoss } from '#utils/svi'
 import { isConcern, rateConcernSeverity } from '#utils/concernThresholds'
 import type { ConcernSeverity } from '#utils/concernThresholds'
@@ -143,6 +144,10 @@ export default function RankedConcernsList({ geeData, compact = false }: RankedC
 
   const concerns = getConcerns()
 
+  if (concerns.length === 0 && getUnavailableMeasurements(geeData)) {
+    return <AssessmentUnavailableNotice geeData={geeData} />
+  }
+
   if (concerns.length === 0) {
     return (
       <div className="text-center py-8">
@@ -191,6 +196,8 @@ export default function RankedConcernsList({ geeData, compact = false }: RankedC
 
   return (
     <div className="space-y-3">
+      <AssessmentUnavailableNotice geeData={geeData} />
+
       {/* Header */}
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-bold text-gray-900">Priority-Ranked Concerns</h3>

@@ -14,7 +14,7 @@ import type { ProcessedFieldData } from './useFieldSSURGO'
 
 // Cache configuration
 const CACHE_DURATION_HOURS = 24
-const CACHE_KEY_PREFIX = 'gee_assessment_'
+const CACHE_KEY_PREFIX = 'gee_assessment_v2_'
 
 export interface EnhancedFieldData {
   // SSURGO soil data
@@ -238,7 +238,9 @@ export function useComprehensiveFieldAssessment(): UseComprehensiveFieldAssessme
           ...enhancedData,
           cropProductivity: existingCached?.cropProductivity || enhancedData.cropProductivity,
         }
-        setCachedData(cacheKey, cachedPayload)
+        if (!geeAssessment.unavailable?.length) {
+          setCachedData(cacheKey, cachedPayload)
+        }
       } catch (err) {
         const error = err instanceof Error ? err : new Error('Unknown error')
         setError(error)
@@ -319,7 +321,9 @@ export function useComprehensiveFieldAssessment(): UseComprehensiveFieldAssessme
         // Update cache with merged state and crop-specific data.
         if (wkt || fieldId) {
           const cacheKey = getCacheKey(wkt || '', fieldId)
-          if (mergedDataForCache) {
+          // Caching without a complete assessment would stop it being requested again
+          const assessed = mergedDataForCache?.geeAssessment
+          if (assessed && !assessed.unavailable?.length) {
             setCachedData(cacheKey, mergedDataForCache)
           }
         }
@@ -365,11 +369,11 @@ function combineData(
   
   // Calculate combined erosion risk
   const ssurgoErosionRisk = ssurgoData?.erosion.avgErosion || null
-  const geeErosionRisk = geeAssessment.erosion_risk.statistics.mean_risk
-  const highRiskPct = geeAssessment.erosion_risk.statistics.high_risk_area_pct
+  const geeErosionRisk = geeAssessment.erosion_risk?.statistics.mean_risk ?? null
+  const highRiskPct = geeAssessment.erosion_risk?.statistics.high_risk_area_pct ?? null
   
   let combinedErosionRisk: 'Low' | 'Moderate' | 'High' | 'Unknown' = 'Unknown'
-  if (geeErosionRisk !== null) {
+  if (geeErosionRisk !== null && highRiskPct !== null) {
     if (geeErosionRisk < 0.3 && highRiskPct < 10) {
       combinedErosionRisk = 'Low'
     } else if (geeErosionRisk < 0.6 && highRiskPct < 25) {
@@ -381,7 +385,7 @@ function combineData(
 
   // Calculate combined drainage concern
   const ssurgoHydricPct = ssurgoData?.drainage.hydricPercent || null
-  const geePondingRiskPct = geeAssessment.ponding.ponding_metrics.high_ponding_risk_pct
+  const geePondingRiskPct = geeAssessment.ponding?.ponding_metrics.high_ponding_risk_pct ?? null
   const combinedDrainageConcern = 
     (ssurgoHydricPct !== null && ssurgoHydricPct > 20) || 
     (geePondingRiskPct > 15)
@@ -397,16 +401,16 @@ function combineData(
     return ((low * 1) + (moderate * 2) + (moderatelyHigh * 3) + (high * 4)) / classifiedTotal
   }
 
-  const sviMetrics = geeAssessment.svi.svi_metrics
+  const sviMetrics = geeAssessment.svi?.svi_metrics
   const surfaceLossMean =
-    sviMetrics.surface_loss_mean ??
-    getClassWeightedMean(sviMetrics.surface_loss_class_pct)
+    sviMetrics?.surface_loss_mean ??
+    getClassWeightedMean(sviMetrics?.surface_loss_class_pct)
   const subsurfaceDrainedMean =
-    sviMetrics.subsurface_drained_mean ??
-    getClassWeightedMean(sviMetrics.subsurface_drained_class_pct)
+    sviMetrics?.subsurface_drained_mean ??
+    getClassWeightedMean(sviMetrics?.subsurface_drained_class_pct)
   const subsurfaceUndrainedMean =
-    sviMetrics.subsurface_undrained_mean ??
-    getClassWeightedMean(sviMetrics.subsurface_undrained_class_pct)
+    sviMetrics?.subsurface_undrained_mean ??
+    getClassWeightedMean(sviMetrics?.subsurface_undrained_class_pct)
 
   return {
     ssurgoData,
@@ -422,21 +426,21 @@ function combineData(
       drainage: {
         ssurgo_hydric_pct: ssurgoHydricPct,
         gee_ponding_risk_pct: geePondingRiskPct,
-        depression_area_pct: geeAssessment.ponding.ponding_metrics.depression_area_pct,
+        depression_area_pct: geeAssessment.ponding?.ponding_metrics.depression_area_pct ?? null,
         combined_concern: combinedDrainageConcern,
       },
       productivity: {
-        ndvi_peak_mean: geeAssessment.productivity.productivity_metrics.ndvi_peak_mean,
-        yield_gap_pct: geeAssessment.productivity.yield_gap.mean_gap_pct,
-        stability_cv: geeAssessment.soil_quality.productivity_stability.ndvi_peak_cv,
+        ndvi_peak_mean: geeAssessment.productivity?.productivity_metrics.ndvi_peak_mean ?? null,
+        yield_gap_pct: geeAssessment.productivity?.yield_gap.mean_gap_pct ?? null,
+        stability_cv: geeAssessment.soil_quality?.productivity_stability.ndvi_peak_cv ?? null,
       },
       drought_risk: {
-        water_balance_mm: geeAssessment.drought.water_balance.balance_mm,
-        pdsi_mean: geeAssessment.drought.drought_indices.pdsi_mean,
+        water_balance_mm: geeAssessment.drought?.water_balance.balance_mm ?? null,
+        pdsi_mean: geeAssessment.drought?.drought_indices.pdsi_mean ?? null,
       },
       concentrated_flow: {
-        channel_density: geeAssessment.concentrated_flow.flow_metrics.channel_density_m_per_ha,
-        gully_risk_pct: geeAssessment.concentrated_flow.flow_metrics.high_gully_risk_pct,
+        channel_density: geeAssessment.concentrated_flow?.flow_metrics.channel_density_m_per_ha ?? null,
+        gully_risk_pct: geeAssessment.concentrated_flow?.flow_metrics.high_gully_risk_pct ?? null,
       },
       svi: {
         surface_loss_mean: surfaceLossMean,
