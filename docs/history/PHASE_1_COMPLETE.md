@@ -314,7 +314,7 @@ To verify Phase 1 implementation:
 
 ## Documentation References
 
-- **GEE_API_INTEGRATION_PLAN.md** - Complete integration strategy
+- **docs/gee/GEE_API_INTEGRATION_PLAN.md** - Complete integration strategy
 - **Migration Guide:** `archived Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/MIGRATION_GUIDE.md`
 - **Type Definitions:** `archived Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/src/lib/gee-client/types.ts`
 - **API Examples:** `archived Property_Panel_Guide/gee-api-docs/nextjs-erosion-module/README.md`
