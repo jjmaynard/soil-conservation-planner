@@ -4,6 +4,7 @@
 
 import { CheckCircle, Target, TrendingUp, DollarSign, Clock } from 'lucide-react'
 import type { EnhancedFieldData } from '#hooks/useComprehensiveFieldAssessment'
+import AssessmentUnavailableNotice, { getUnavailableMeasurements } from './AssessmentUnavailableNotice'
 import { rateSurfaceLoss } from '#utils/svi'
 import { isConcern } from '#utils/concernThresholds'
 
@@ -278,6 +279,10 @@ export default function PracticeRecommendations({ geeData, compact = false }: Pr
 
   const practices = getRecommendations()
 
+  if (practices.length === 0 && getUnavailableMeasurements(geeData)) {
+    return <AssessmentUnavailableNotice geeData={geeData} />
+  }
+
   if (practices.length === 0) {
     return (
       <div className="text-center py-8">
@@ -291,6 +296,7 @@ export default function PracticeRecommendations({ geeData, compact = false }: Pr
   if (compact) {
     return (
       <div className="space-y-2">
+        <AssessmentUnavailableNotice geeData={geeData} />
         {practices.slice(0, 5).map((practice) => {
           const colors = getEffectivenessColor(practice.effectiveness)
           return (
@@ -318,6 +324,8 @@ export default function PracticeRecommendations({ geeData, compact = false }: Pr
 
   return (
     <div className="space-y-3">
+      <AssessmentUnavailableNotice geeData={geeData} />
+
       {/* Header */}
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-bold text-gray-900">Recommended Conservation Practices</h3>

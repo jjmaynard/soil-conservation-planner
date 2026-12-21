@@ -472,179 +472,52 @@ class GEEAPIClient {
         console.warn('[GEE API] Multitemporal assessment unavailable; returning core-only merged assessment')
       }
 
-      const emptySoilProductivity = {
-        all_crops: { mean: 0, min: 0, max: 0, std: 0 },
-        corn: { mean: 0, min: 0, max: 0, std: 0 },
-        soybeans: { mean: 0, min: 0, max: 0, std: 0 },
-        small_grains: { mean: 0, min: 0, max: 0, std: 0 },
-        cotton: { mean: 0, min: 0, max: 0, std: 0 },
-        visualization: {
-          all_crops: { tile_url: '', min: 0, max: 1, palette: [] },
-          corn: { tile_url: '', min: 0, max: 1, palette: [] },
-          soybeans: { tile_url: '', min: 0, max: 1, palette: [] },
-          small_grains: { tile_url: '', min: 0, max: 1, palette: [] },
-          cotton: { tile_url: '', min: 0, max: 1, palette: [] },
-        },
-        description: '',
-      }
+      // A source that failed stays missing. Filling it with zeros would report
+      // unmeasured conditions as "no concern".
+      const unavailable: Array<'core' | 'multitemporal'> = []
+      if (!core) unavailable.push('core')
+      if (!multitemporal) unavailable.push('multitemporal')
 
-      const safeCore = core || {
-        assessment_year: body.year,
-        timestamp: new Date().toISOString(),
-        erosion_risk: {
-          statistics: {
-            mean_risk: 0,
-            min_risk: 0,
-            max_risk: 0,
-            std_dev: 0,
-            high_risk_area_pct: 0,
-          },
-          risk_levels: {},
-          visualization: {
-            thumbnail_url: '',
-            tile_url: '',
-            description: '',
-          },
-          methodology: '',
-        },
-        concentrated_flow: {
-          flow_metrics: {
-            channel_density_m_per_ha: 0,
-            convergent_area_pct: 0,
-            high_gully_risk_pct: 0,
-          },
-          twi_stats: { mean: 0, p75: 0, p90: 0 },
-          spi_stats: { mean: 0, max: 0, p90: 0, p95: 0 },
-          visualization: {
-            spi_tile_url: '',
-            twi_tile_url: '',
-            channels_tile_url: '',
-            spi_thumbnail_url: '',
-            description: '',
-          },
-          methodology: '',
-        },
-        ponding: {
-          ponding_metrics: {
-            depression_area_pct: 0,
-            twi_above_12_pct: 0,
-            high_ponding_risk_pct: 0,
-          },
-          twi_stats: { mean: 0, p75: 0, p90: 0 },
-          visualization: {
-            twi_tile_url: '',
-            depressions_tile_url: '',
-            wet_areas_tile_url: '',
-            twi_thumbnail_url: '',
-            description: '',
-          },
-          methodology: '',
-        },
-        drought: {
-          water_balance: {
-            growing_season_precip_mm: 0,
-            growing_season_eto_mm: 0,
-            balance_mm: 0,
-          },
-          drought_indices: {
-            pdsi_mean: 0,
-            pdsi_min: 0,
-          },
-          visualization: {
-            water_deficit_tile_url: '',
-            vpd_tile_url: '',
-            deficit_thumbnail_url: '',
-            description: '',
-          },
-          methodology: '',
-        },
-        soil_productivity: emptySoilProductivity,
-        svi: {
-          svi_metrics: {},
-          visualization: {
-            surface_tile_url: '',
-            subsurface_drained_tile_url: '',
-            subsurface_undrained_tile_url: '',
-            surface_thumbnail_url: '',
-            description: '',
-          },
-          methodology: '',
-        },
-      }
-
-      const safeMultitemporal = multitemporal || {
-        assessment_year: body.year,
-        timestamp: new Date().toISOString(),
-        soil_quality: {
-          productivity_stability: {
-            ndvi_peak_mean: 0,
-            ndvi_peak_std: 0,
-            ndvi_peak_cv: 0,
-            years_analyzed: 0,
-          },
-        },
-        productivity: {
-          productivity_metrics: {
-            ndvi_peak_mean: 0,
-            ndvi_peak_std: 0,
-          },
-          yield_gap: {
-            mean_gap_pct: 0,
-            p75_gap_pct: 0,
-            p90_gap_pct: 0,
-          },
-          visualization: {
-            yield_gap_tile_url: '',
-            mean_ndvi_tile_url: '',
-            max_ndvi_tile_url: '',
-            yield_gap_thumbnail_url: '',
-            yield_gap_legend: undefined,
-            mean_ndvi_legend: undefined,
-            max_ndvi_legend: undefined,
-            description: '',
-          },
-          methodology: '',
-        },
-      }
-
-      const productivityVisualization = {
-        yield_gap_tile_url: safeMultitemporal.productivity.visualization?.yield_gap_tile_url || '',
-        mean_ndvi_tile_url: safeMultitemporal.productivity.visualization?.mean_ndvi_tile_url || '',
-        max_ndvi_tile_url: safeMultitemporal.productivity.visualization?.max_ndvi_tile_url || '',
-        yield_gap_thumbnail_url: safeMultitemporal.productivity.visualization?.yield_gap_thumbnail_url || '',
-        yield_gap_legend: safeMultitemporal.productivity.visualization?.yield_gap_legend,
-        mean_ndvi_legend: safeMultitemporal.productivity.visualization?.mean_ndvi_legend,
-        max_ndvi_legend: safeMultitemporal.productivity.visualization?.max_ndvi_legend,
-        nccpi_corn_tile_url: safeCore.soil_productivity.visualization.corn.tile_url,
-        nccpi_soy_tile_url: safeCore.soil_productivity.visualization.soybeans.tile_url,
-        nccpi_sg_tile_url: safeCore.soil_productivity.visualization.small_grains.tile_url,
-        nccpi_cotton_tile_url: safeCore.soil_productivity.visualization.cotton.tile_url,
-        nccpi_all_tile_url: safeCore.soil_productivity.visualization.all_crops.tile_url,
-        description: safeMultitemporal.productivity.visualization?.description || safeCore.soil_productivity.description,
-      }
+      const soilProductivity = core?.soil_productivity
+      const productivity = multitemporal?.productivity
 
       const merged: ComprehensiveFieldAssessment = {
-        assessment_year: safeCore.assessment_year || safeMultitemporal.assessment_year,
-        timestamp: safeCore.timestamp || safeMultitemporal.timestamp,
-        erosion_risk: safeCore.erosion_risk,
-        concentrated_flow: safeCore.concentrated_flow,
-        ponding: safeCore.ponding,
-        drought: safeCore.drought,
-        soil_quality: safeMultitemporal.soil_quality,
-        productivity: {
-          productivity_metrics: safeMultitemporal.productivity.productivity_metrics,
-          yield_gap: safeMultitemporal.productivity.yield_gap,
-          nccpi_metrics: {
-            corn_mean: safeCore.soil_productivity.corn.mean,
-            soybean_mean: safeCore.soil_productivity.soybeans.mean,
-            small_grains_mean: safeCore.soil_productivity.small_grains.mean,
-            cotton_mean: safeCore.soil_productivity.cotton.mean,
-            all_crops_mean: safeCore.soil_productivity.all_crops.mean,
+        assessment_year: core?.assessment_year || multitemporal?.assessment_year,
+        timestamp: core?.timestamp || multitemporal?.timestamp,
+        erosion_risk: core?.erosion_risk,
+        concentrated_flow: core?.concentrated_flow,
+        ponding: core?.ponding,
+        drought: core?.drought,
+        soil_quality: multitemporal?.soil_quality,
+        productivity: productivity && {
+          productivity_metrics: productivity.productivity_metrics,
+          yield_gap: productivity.yield_gap,
+          nccpi_metrics: soilProductivity && {
+            corn_mean: soilProductivity.corn.mean,
+            soybean_mean: soilProductivity.soybeans.mean,
+            small_grains_mean: soilProductivity.small_grains.mean,
+            cotton_mean: soilProductivity.cotton.mean,
+            all_crops_mean: soilProductivity.all_crops.mean,
           },
-          visualization: productivityVisualization,
-          methodology: safeMultitemporal.productivity.methodology || 'Merged core + multitemporal assessment',
+          visualization: {
+            yield_gap_tile_url: productivity.visualization?.yield_gap_tile_url || '',
+            mean_ndvi_tile_url: productivity.visualization?.mean_ndvi_tile_url || '',
+            max_ndvi_tile_url: productivity.visualization?.max_ndvi_tile_url || '',
+            yield_gap_thumbnail_url: productivity.visualization?.yield_gap_thumbnail_url || '',
+            yield_gap_legend: productivity.visualization?.yield_gap_legend,
+            mean_ndvi_legend: productivity.visualization?.mean_ndvi_legend,
+            max_ndvi_legend: productivity.visualization?.max_ndvi_legend,
+            nccpi_corn_tile_url: soilProductivity?.visualization.corn.tile_url || '',
+            nccpi_soy_tile_url: soilProductivity?.visualization.soybeans.tile_url || '',
+            nccpi_sg_tile_url: soilProductivity?.visualization.small_grains.tile_url || '',
+            nccpi_cotton_tile_url: soilProductivity?.visualization.cotton.tile_url || '',
+            nccpi_all_tile_url: soilProductivity?.visualization.all_crops.tile_url || '',
+            description: productivity.visualization?.description || soilProductivity?.description || '',
+          },
+          methodology: productivity.methodology || 'Merged core + multitemporal assessment',
         },
-        svi: safeCore.svi,
+        svi: core?.svi,
+        unavailable,
       }
 
       return merged

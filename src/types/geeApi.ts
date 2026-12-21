@@ -549,6 +549,8 @@ export interface ProductivityAssessment {
 export interface ComprehensiveFieldAssessment {
   assessment_year: number
   timestamp: string
+  /** Upstream requests that failed. Their fields below are undefined, not zero. */
+  unavailable?: Array<'core' | 'multitemporal'>
   erosion_risk: {
     statistics: {
       mean_risk: number

@@ -5,6 +5,7 @@
 import { useState, useEffect } from 'react'
 import { AlertTriangle, CheckCircle } from 'lucide-react'
 import type { EnhancedFieldData } from '#hooks/useComprehensiveFieldAssessment'
+import AssessmentUnavailableNotice, { getUnavailableMeasurements } from './AssessmentUnavailableNotice'
 import { rateSurfaceLoss } from '#utils/svi'
 import { isConcern, rateConcernSeverity } from '#utils/concernThresholds'
 
@@ -80,7 +81,7 @@ export default function ResourceConcerns({ fieldId, geeData, fieldAcres = 0 }: R
       }
 
       // 2. PONDING/DRAINAGE CONCERN
-      if (isConcern('ponding', combined.drainage.gee_ponding_risk_pct) || combined.drainage.combined_concern) {
+      if (isConcern('ponding', combined.drainage.gee_ponding_risk_pct) || (combined.drainage.combined_concern && combined.drainage.gee_ponding_risk_pct !== null)) {
         const severity = rateConcernSeverity('ponding', combined.drainage.gee_ponding_risk_pct)
         
         detectedConcerns.push({
@@ -222,6 +223,8 @@ export default function ResourceConcerns({ fieldId, geeData, fieldAcres = 0 }: R
 
   return (
     <div className="space-y-4">
+      <AssessmentUnavailableNotice geeData={geeData} />
+
       {/* Summary */}
       <div className="grid grid-cols-2 gap-3">
         <div className="p-3 rounded-lg" style={{ backgroundColor: '#fee2e2', border: '1px solid #fecaca' }}>
@@ -314,7 +317,7 @@ export default function ResourceConcerns({ fieldId, geeData, fieldAcres = 0 }: R
       </div>
 
       {/* No Concerns Message */}
-      {detectedConcerns.length === 0 && (
+      {detectedConcerns.length === 0 && !getUnavailableMeasurements(geeData) && (
         <div className="flex items-center justify-center gap-2 p-6 rounded-lg" style={{ backgroundColor: '#dcfce7', border: '1px solid #bbf7d0' }}>
           <CheckCircle className="w-5 h-5" style={{ color: '#16a34a' }} />
           <p className="text-sm font-medium" style={{ color: '#166534' }}>
