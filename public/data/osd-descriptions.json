@@ -10161,9 +10161,9 @@
   },
   "APPOQUINIMINK": {
     "series": "APPOQUINIMINK",
-    "description": "The Appoquinimink series consists of very deep, very poorly drained soils that formed in loamy fluvial sediments, high in silt, overlying organic materials dominantly from herbaceous plants. Slopes are 0 to 1 percent. Mean annual precipitation is about 44 inches. Mean annual air temperature is about 56 degrees F.",
+    "description": "The Appoquinimink series consists of very deep, very poorly drained soils that formed in loamy fluvial sediments, high in silt, overlying organic materials dominantly from herbaceous plants. They are on salt-water tidal marshes in estuaries which are continuously saturated and flooded twice daily by tidal waters. Slopes are 0 to 1 percent. Mean annual precipitation is about 44 inches. Mean annual air temperature is about 56 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:20.690Z"
+    "lastUpdated": "2026-12-21T19:29:19.683Z"
   },
   "APRON": {
     "series": "APRON",
@@ -14604,9 +14604,9 @@
   },
   "ATSION": {
     "series": "ATSION",
-    "description": "The Atsion series consists of very deep, poorly drained soils that formed in sandy marine sediments. Slopes are 0 to 2 percent. Mean annual precipitation is about 44 inches. Mean annual air temperature is about 56 degrees F.",
+    "description": "The Atsion series consists of very deep, poorly drained soils that formed in sandy marine sediments. They are on flats and depressions. Slopes are 0 to 2 percent. Mean annual precipitation is about 44 inches. Mean annual air temperature is about 56 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:26.168Z"
+    "lastUpdated": "2026-12-21T19:29:19.757Z"
   },
   "ATTELLA": {
     "series": "ATTELLA",
@@ -21552,9 +21552,9 @@
   },
   "BEALES": {
     "series": "BEALES",
-    "description": "Slopes range from 0 to 70 percent\n\nWater drains quickly through this soil.",
+    "description": "The Beales series consists of very deep, somewhat excessively drained soils that formed in loess over wind-deposited sand. They are on sandy hills and sandy plains. Mean annual precipitation is about 15 inches, 381 mm.\n\nWater drains quickly through this soil.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:27.446Z"
+    "lastUpdated": "2026-12-21T19:29:19.865Z"
   },
   "BEAM": {
     "series": "BEAM",
@@ -23324,7 +23324,7 @@
   },
   "BEECH": {
     "series": "BEECH",
-    "description": "Land use: used for pasture and grazing; suitable for hay production.",
+    "description": "The Beech series consists of very deep, moderately well drained soils that formed in hillslope sediments. They are on hill and hillslope. Slopes are 3 to 35 percent. Mean annual precipitation is about 1066 to 1168 mm (42 to 46 inches). Mean annual air temperature is about 10.5 to 12.7 degrees C (51 to 56 degrees F).\n\nLand use: used for pasture and grazing; suitable for hay production.",
     "rangeCharacteristics": [
       {
         "property": "Depth to Restrictive Layer",
@@ -23332,7 +23332,7 @@
         "importance": "Affects root development"
       }
     ],
-    "lastUpdated": "2026-12-19T00:34:27.568Z"
+    "lastUpdated": "2026-12-21T19:29:19.889Z"
   },
   "BEECHCREEK": {
     "series": "BEECHCREEK",
@@ -26600,9 +26600,9 @@
   },
   "BESTPITCH": {
     "series": "BESTPITCH",
-    "description": "The Bestpitch series consists of very deep, very poorly soils that formed in organic deposits underlain by fine-textured mineral sediments. Slopes are 0 to 1 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 56 degrees F.",
+    "description": "The Bestpitch series consists of very deep, very poorly drained soils that formed in organic deposits underlain by fine-textured mineral sediments. They are on brackish estuarine marshes along tidally influenced rivers and creeks. Slopes are 0 to 1 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 56 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:27.804Z"
+    "lastUpdated": "2026-12-21T19:29:19.939Z"
   },
   "BESTROM": {
     "series": "BESTROM",
@@ -33847,7 +33847,7 @@
   },
   "BOHICA": {
     "series": "BOHICA",
-    "description": "Slopes range from 0 to 20 percent\n\nWater drains readily through this soil.",
+    "description": "The Bohica series consists of very deep, well drained soils that formed in loess over river sediments or deposits reworked by wind. They are on stream terraces, plains, terraces, or hills. Mean annual precipitation is about 12 inches, 305 mm.\n\nWater drains readily through this soil.",
     "rangeCharacteristics": [
       {
         "property": "Soil Temperature",
@@ -33855,7 +33855,7 @@
         "importance": "Affects plant growth and microbial activity"
       }
     ],
-    "lastUpdated": "2026-12-19T00:34:28.319Z"
+    "lastUpdated": "2026-12-21T19:29:20.049Z"
   },
   "BOHICKET": {
     "series": "BOHICKET",
@@ -52119,9 +52119,9 @@
   },
   "CARROLLTON": {
     "series": "CARROLLTON",
-    "description": "Land use: suitable for crop production; used for pasture and grazing.",
+    "description": "The Carrollton series consists of moderately deep, moderately well and well drained soils that formed in interbedded shale, siltstone, and fine grained sandstone. They are on mountains, hills, plateaus. Slopes are 3 to 50 percent. Mean annual precipitation is about 762 to 1143 millimeters (30 to 45 inches). Mean annual air temperature is about 4 to 7 degrees C (40 to 45 degrees F).\n\nLand use: suitable for crop production; used for pasture and grazing.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:29.687Z"
+    "lastUpdated": "2026-12-21T19:29:20.356Z"
   },
   "CARRWASH": {
     "series": "CARRWASH",
@@ -53709,9 +53709,9 @@
   },
   "CATASKA": {
     "series": "CATASKA",
-    "description": "Land use: used for pasture and grazing; suitable for hay production.",
+    "description": "The Cataska series consists of shallow, excessively drained soils that formed in residuum that is affected by soil creep in the upper solum. They are on mountain slope, hillslopes, and ridges. Slopes are typically 15 to 70 percent, but range from 5 to 95 percent. Mean annual precipitation is about 1168 millimeters (46 inches) near the Type Location. Mean annual air temperature is about 8 to 14 degrees C (46 to 57 degrees F).\n\nLand use: used for pasture and grazing; suitable for hay production.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:29.810Z"
+    "lastUpdated": "2026-12-21T19:29:20.380Z"
   },
   "CATAULA": {
     "series": "CATAULA",
@@ -59370,9 +59370,9 @@
   },
   "CHICONE": {
     "series": "CHICONE",
-    "description": "The Chicone series consists of very deep, very poorly drained soils that formed in loamy fluvial sediments underlain by highly decomposed organic material. Slopes are 0 to 1 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 56 degrees F.",
+    "description": "The Chicone series consists of very deep, very poorly drained soils that formed in loamy fluvial sediments underlain by highly decomposed organic material. They are on flood plains. Slopes are 0 to 1 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 56 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:30.290Z"
+    "lastUpdated": "2026-12-21T19:29:20.468Z"
   },
   "CHICORA": {
     "series": "CHICORA",
@@ -59801,9 +59801,9 @@
   },
   "CHILLUM": {
     "series": "CHILLUM",
-    "description": "The Chillum series consists of very deep, well drained soils that formed in silty wind-deposited material underlain by loamy marine sediments. Slopes are 0 to 40 percent. Mean annual precipitation is about 42 inches. Mean annual air temperature is about 55 degrees F.",
+    "description": "The Chillum series consists of very deep, well drained soils that formed in silty wind-deposited material underlain by loamy marine sediments. They are on dissected uplands. Slopes are 0 to 40 percent. Mean annual precipitation is about 42 inches. Mean annual air temperature is about 55 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:30.328Z"
+    "lastUpdated": "2026-12-21T19:29:20.474Z"
   },
   "CHILLYBU": {
     "series": "CHILLYBU",
@@ -64211,7 +64211,7 @@
   },
   "CLIFFDELL": {
     "series": "CLIFFDELL",
-    "description": "Landform-mountain slopes, summits\n\nLand use: used for pasture and grazing.",
+    "description": "The Cliffdell series consists of very deep, well drained soils that formed in residuum and hillslope sediments derived from basalt, andesite, porphyritic basalt, and minor amounts of tuff and scoria with a mantle of volcanic ash. They are on mountain slopes, summits. Slopes are 5 to 75 cm. Mean annual precipitation is about 1150 mm. Mean annual air temperature is about 6 degrees C.\n\nLand use: used for pasture and grazing.",
     "rangeCharacteristics": [
       {
         "property": "Soil Temperature",
@@ -64229,7 +64229,7 @@
         "importance": "Affects nutrient availability and crop selection"
       }
     ],
-    "lastUpdated": "2026-12-19T00:34:30.679Z"
+    "lastUpdated": "2026-12-21T19:29:20.537Z"
   },
   "CLIFFDOWN": {
     "series": "CLIFFDOWN",
@@ -64302,9 +64302,9 @@
   },
   "CLIFFTOP": {
     "series": "CLIFFTOP",
-    "description": "Land use: used for pasture and grazing; suitable for hay production.",
+    "description": "The Clifftop series consists of moderatelydeep, well drained soils that formed in residuum derived from of early pennsylvania period acid shale, siltstone, or fine-grained sandstone (members of the pottsville series or its analogue). They are on ridge, hillslope, mountain slope. Slopes are 3 to 70 percent. Mean annual precipitation is about 1143 to 1397 mm (45 to 55 inches). Mean annual air temperature is about 9 to 13 degrees C (48 to 55 degrees F).\n\nLand use: used for pasture and grazing; suitable for hay production.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:30.684Z"
+    "lastUpdated": "2026-12-21T19:29:20.538Z"
   },
   "CLIFSAND": {
     "series": "CLIFSAND",
@@ -65129,9 +65129,9 @@
   },
   "CLYMER": {
     "series": "CLYMER",
-    "description": "Land use: suitable for crop production; used for pasture and grazing.",
+    "description": "The Clymer series consists of deep, well drained soils that formed in residuum from sandstone. They are on hill and hillside. Slopes are 3 to 35 percent. Mean annual precipitation is about 889 to 1219 millimeters (35 to 48 inches). Mean annual air temperature is about 8 to 14 degrees C (46 to 57 degrees F).\n\nLand use: suitable for crop production; used for pasture and grazing.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:30.748Z"
+    "lastUpdated": "2026-12-21T19:29:20.550Z"
   },
   "COACHELLA": {
     "series": "COACHELLA",
@@ -66595,9 +66595,9 @@
   },
   "COLEMANTOWN": {
     "series": "COLEMANTOWN",
-    "description": "The Colemantown series consists of very deep, poorly drained soils that formed in glauconite bearing fluviomarine deposits. Slopes are 0 to 2 percent. Mean annual precipitation is about 1143 mm (45 inches). Mean annual air temperature is about 13 degrees C. (56 degrees F.).",
+    "description": "The Colemantown series consists of very deep, poorly drained soils that formed in glauconite bearing fluviomarine deposits. They are on depression, low flat, and drainageway. Slopes are 0 to 2 percent. Mean annual precipitation is about 1143 mm (45 inches). Mean annual air temperature is about 13 degrees C (56 degrees F).",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:30.879Z"
+    "lastUpdated": "2026-12-21T19:29:20.570Z"
   },
   "COLEPOINT": {
     "series": "COLEPOINT",
@@ -67426,9 +67426,9 @@
   },
   "COLTS_NECK": {
     "series": "COLTS_NECK",
-    "description": "The Colts_neck series consists of well drained, very deep soils that formed in loamy marine sediments that contain glauconite. Slopes are 0 to 40 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 52 degrees F.",
+    "description": "The Colts_neck series consists of well drained, very deep drained soils that formed in loamy marine sediments that contain glauconite. They are on upland summits and side slopes. Slopes are 0 to 40 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 52 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:30.989Z"
+    "lastUpdated": "2026-12-21T19:29:20.583Z"
   },
   "COLUMBIA": {
     "series": "COLUMBIA",
@@ -73711,7 +73711,7 @@
   },
   "CRANBERRYSLOUGH": {
     "series": "CRANBERRYSLOUGH",
-    "description": "Soil moisture subclass-typic",
+    "description": "The Cranberryslough series consists of very deep (shallow to permafrost), poorly drained soils that formed in mossy organic material over hillslope sediments. They are on hillslope, saddle. Slopes are 1 to 33 percent. Mean annual precipitation is about 320 mm. Mean annual air temperature is about -3 degrees C.",
     "rangeCharacteristics": [
       {
         "property": "Soil pH",
@@ -73719,7 +73719,7 @@
         "importance": "Affects nutrient availability and crop selection"
       }
     ],
-    "lastUpdated": "2026-12-19T00:34:31.640Z"
+    "lastUpdated": "2026-12-21T19:29:20.672Z"
   },
   "CRANDALL": {
     "series": "CRANDALL",
@@ -75313,9 +75313,9 @@
   },
   "CROSSNORE": {
     "series": "CROSSNORE",
-    "description": "The Crossnore series consists of moderately deep, well drained soils that formed in residuum affected by soil creep in the upper part, weathered from low-grade metasedimentary rocks. Slopes are 8 to 95 percent. Mean annual precipitation is about About 55 inches.",
+    "description": "The Crossnore series consists of moderately deep, well drained soils that formed in residuum affected by soil creep in the upper part, weathered from low-grade metasedimentary rocks. They are on ridges and hill slopes. Slopes are 8 to 95 percent. Mean annual precipitation is about 55 inches.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:31.780Z"
+    "lastUpdated": "2026-12-21T19:29:20.697Z"
   },
   "CROSSPLAIN": {
     "series": "CROSSPLAIN",
@@ -77738,9 +77738,9 @@
   },
   "CUTSHIN": {
     "series": "CUTSHIN",
-    "description": "",
+    "description": "The Cutshin series consists of deep and very deep, well drained soils that formed in hillslope sediments. They are on hillslopes and mountain slopes. Slopes are 25 to 80 percent. Mean annual precipitation is about 716 to 1479 millimeters (28 to 58 inches). Mean annual air temperature is about 5.4 to 20 degrees C (42 to 68 degrees Fahrenheit).",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:31.983Z"
+    "lastUpdated": "2026-12-21T19:29:20.731Z"
   },
   "CUTTERBANK": {
     "series": "CUTTERBANK",
@@ -87515,9 +87515,9 @@
   },
   "DITNEY": {
     "series": "DITNEY",
-    "description": "Land use: used for pasture and grazing; suitable for hay production.",
+    "description": "The Ditney series consists of moderately deep, well drained soils that formed in residuum that is affected by soil creep in the upper solum. They are on mountain slope and ridges. Slopes are typically 15 to 75 percent, but range from 8 to 95 percent. Mean annual precipitation is about 1168 millimeters (46 inches); near Kingsport, TN. Mean annual air temperature is about 8 to 14 degrees C (46 to 57 degrees F).\n\nLand use: used for pasture and grazing; suitable for hay production.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:32.816Z"
+    "lastUpdated": "2026-12-21T19:29:20.887Z"
   },
   "DITTMAR": {
     "series": "DITTMAR",
@@ -89544,9 +89544,9 @@
   },
   "DORMONT": {
     "series": "DORMONT",
-    "description": "Land use: suitable for crop production; used for pasture and grazing.",
+    "description": "The Dormont series consists of deep and very deep, moderately well drained soils that formed in residuum. They are on hill and hillslope. Slopes are 0 to 50 percent. Mean annual precipitation is about 940 to 1220 mm (37 to 48 inches). Mean annual air temperature is about 8 to 13 degrees C (46 to 55 degrees F).\n\nLand use: suitable for crop production; used for pasture and grazing.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:32.997Z"
+    "lastUpdated": "2026-12-21T19:29:20.920Z"
   },
   "DORNA": {
     "series": "DORNA",
@@ -90033,9 +90033,9 @@
   },
   "DOUBLETOP": {
     "series": "DOUBLETOP",
-    "description": "",
+    "description": "The Doubletop series consists of moderately deep, well drained soils that formed in residuum. They are on mountain flank. Slopes are 2 to 60 percent. Mean annual precipitation is about 1143 to 1520 millimeters. Mean annual air temperature is about 4 to 8 degrees C (40 to 47 degrees F).",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:33.041Z"
+    "lastUpdated": "2026-12-21T19:29:20.928Z"
   },
   "DOUBTFUL": {
     "series": "DOUBTFUL",
@@ -98304,9 +98304,9 @@
   },
   "ELKTON": {
     "series": "ELKTON",
-    "description": "The Elkton series consists of very deep, poorly drained soils that formed in silty wind-deposited material underlain by loamy alluvial or marine sediments. Slopes are 0 to 2 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 56 degrees F.",
+    "description": "The Elkton series consists of very deep, poorly drained soils that formed in silty wind-deposited material underlain by loamy alluvial or marine sediments. They are on low-lying uplands, lowlands, and ancient floodplains. Slopes are 0 to 2 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 56 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:33.737Z"
+    "lastUpdated": "2026-12-21T19:29:21.054Z"
   },
   "ELKWALOW": {
     "series": "ELKWALOW",
@@ -106311,9 +106311,9 @@
   },
   "FEDSCREEK": {
     "series": "FEDSCREEK",
-    "description": "Land use: used for pasture and grazing.",
+    "description": "The Fedscreek series consists of deep and very deep, well drained soils that formed in hillslope sediments. They are on hillslope, mountain side. Slopes are 8 to 90 percent. Mean annual precipitation is about 1016 to 1244.6 millimeters 40 to 49 inches. Mean annual air temperature is about 11.67 to 15.00 degrees C, 53 to 59 degrees F.\n\nLand use: used for pasture and grazing.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:34.336Z"
+    "lastUpdated": "2026-12-21T19:29:21.173Z"
   },
   "FEEDER": {
     "series": "FEEDER",
@@ -112964,7 +112964,7 @@
   },
   "FOURTHCREEK": {
     "series": "FOURTHCREEK",
-    "description": "Landform- mountain slopes",
+    "description": "The Fourthcreek series consists of moderately deep to paralithic contact, well drained soils that formed in thick mantle of volcanic ash mixed with loess over residuum derived from granite and granodiorite. They are on mountain slopes. Slopes are 15 to 30 percent. Mean annual precipitation is about 770 mm. Mean annual air temperature is about 4 degrees C.",
     "rangeCharacteristics": [
       {
         "property": "Soil Temperature",
@@ -112977,7 +112977,7 @@
         "importance": "Affects water retention and workability"
       }
     ],
-    "lastUpdated": "2026-12-19T00:34:34.781Z"
+    "lastUpdated": "2026-12-21T19:29:21.262Z"
   },
   "FOURWHEEL": {
     "series": "FOURWHEEL",
@@ -114941,7 +114941,7 @@
   },
   "FRIZZELCREEK": {
     "series": "FRIZZELCREEK",
-    "description": "Landform- mountain slopes",
+    "description": "The Frizzelcreek series consists of moderately deep to paralithic contact, well drained soils that formed in thick mantle of volcanic ash mixed with loess over residuum derived from granite and granodiorite. They are on mountain slopes. Slopes are 15 to 30 percent. Mean annual precipitation is about 770 mm. Mean annual air temperature is about 4 degrees C.",
     "rangeCharacteristics": [
       {
         "property": "Soil Temperature",
@@ -114954,7 +114954,7 @@
         "importance": "Affects water retention and workability"
       }
     ],
-    "lastUpdated": "2026-12-19T00:34:34.924Z"
+    "lastUpdated": "2026-12-21T19:29:21.289Z"
   },
   "FRIZZELL": {
     "series": "FRIZZELL",
@@ -115681,9 +115681,9 @@
   },
   "FULLERTON": {
     "series": "FULLERTON",
-    "description": "Land use: used for pasture and grazing; suitable for hay production.",
+    "description": "The Fullerton series consists of very deep, well drained soils that formed in cherty limestone. They are on ridges. Slopes are 2 to 70 percent. Mean annual precipitation is about 1143 to 1580 millimeters. Mean annual air temperature is about 8 to 22 degrees C.\n\nLand use: used for pasture and grazing; suitable for hay production.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:34.974Z"
+    "lastUpdated": "2026-12-21T19:29:21.301Z"
   },
   "FULMER": {
     "series": "FULMER",
@@ -116756,9 +116756,9 @@
   },
   "GALLOWAY": {
     "series": "GALLOWAY",
-    "description": "The Galloway series consists of very deep, moderately well drained soils that formed in sandy, unconsolidated marine sediments. Slopes are 0 to 5 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 55 degrees F.",
+    "description": "The Galloway series consists of very deep, moderately well drained soils that formed in sandy, unconsolidated marine sediments. They are on nearly level to undulating marine terraces, upland flats, or shallow depressions. Slopes are 0 to 5 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 55 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:35.048Z"
+    "lastUpdated": "2026-12-21T19:29:21.317Z"
   },
   "GALLUP": {
     "series": "GALLUP",
@@ -118554,9 +118554,9 @@
   },
   "GAUDINEER": {
     "series": "GAUDINEER",
-    "description": "",
+    "description": "The Gaudineer series consists of deep or very deep, well drained soils that formed in hillslope sediments or hillslope sediments over residuum. They are on mountain slope, hillslope. Slopes are 3 to 60 percent. Mean annual precipitation is about 1319 to 1490 mm (52 to 59 inches). Mean annual air temperature is about 6.3 to 7.3 degrees C (43 to 45 degrees F).",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:35.175Z"
+    "lastUpdated": "2026-12-21T19:29:21.341Z"
   },
   "GAULD": {
     "series": "GAULD",
@@ -127846,9 +127846,9 @@
   },
   "GREENWICH": {
     "series": "GREENWICH",
-    "description": "The Greenwich series consists of very deep, well drained soils that formed in loamy wind-deposited and alluvial deposits high in silt underlain by loamy and sandy alluvial sediments. Slopes are 0 to 5 percent. Mean annual precipitation is about 1118 mm (44 inches). Mean annual air temperature is about 13 degrees C. (55 degrees F.).",
+    "description": "The Greenwich series consists of very deep, well drained soils that formed in loamy wind-deposited and alluvial deposits high in silt underlain by loamy and sandy alluvial sediments. They are on undulating uplands. Slopes are 0 to 5 percent. Mean annual precipitation is about 1118 mm (44 inches). Mean annual air temperature is about 13 degrees C (55 degrees F).",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:35.841Z"
+    "lastUpdated": "2026-12-21T19:29:21.467Z"
   },
   "GREENWOOD": {
     "series": "GREENWOOD",
@@ -131130,9 +131130,9 @@
   },
   "GUYANDOTTE": {
     "series": "GUYANDOTTE",
-    "description": "",
+    "description": "The Guyandotte series consists of very deep, well drained soils that formed in hillslope sediments from acid and neutral sandstone, shale, and siltstone. They are on coves and drainageways. Slopes are 35 to 90 percent. Mean annual precipitation is about 1000 to 1500 millimeters (40 to 60 inches).",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:36.058Z"
+    "lastUpdated": "2026-12-21T19:29:21.512Z"
   },
   "GUYANOGA": {
     "series": "GUYANOGA",
@@ -133081,9 +133081,9 @@
   },
   "HAMBROOK": {
     "series": "HAMBROOK",
-    "description": "MLRA SOIL SURVEY REGIONAL OFFICE (MO) RESPONSIBLE: Morgantown, West Virginia",
+    "description": "The Hambrook series consists of very deep, well drained soils that formed in stratified alluvial and marine sediments. They are on slightly depressional uplands. Slopes are 0 to 5 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 55 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:36.210Z"
+    "lastUpdated": "2026-12-21T19:29:21.540Z"
   },
   "HAMBURG": {
     "series": "HAMBURG",
@@ -133597,9 +133597,9 @@
   },
   "HANDSHOE": {
     "series": "HANDSHOE",
-    "description": "",
+    "description": "The Handshoe series consists of very deep, well drained soils that formed in hillslope sediments. They are on mountain slopes. Slopes are 20 to 90 percent. Mean annual precipitation is about 716 to 1392 millimeters (28 to 55 inches). Mean annual air temperature is about 3.8 to 19.3 degrees C (39 to 68 degrees F).",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:36.249Z"
+    "lastUpdated": "2026-12-21T19:29:21.547Z"
   },
   "HANDY": {
     "series": "HANDY",
@@ -135747,9 +135747,9 @@
   },
   "HARTLETON": {
     "series": "HARTLETON",
-    "description": "Land use: suitable for crop production; used for pasture and grazing.",
+    "description": "The Hartleton series consists of deep, well drained soils that formed in glacial till or frost churned residuum derived from sandstone, shale, and siltstone. They are on mountain slopes, ridges, hills, hillslopes. Slopes are 0 to 75 percent. Mean annual precipitation is about 914 to 1270 millimeters (36 to 50 inches). Mean annual air temperature is about 6.1 to 12.2 degrees C (43 to 54 degrees F).\n\nLand use: suitable for crop production; used for pasture and grazing.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:36.439Z"
+    "lastUpdated": "2026-12-21T19:29:21.579Z"
   },
   "HARTNER": {
     "series": "HARTNER",
@@ -136111,7 +136111,7 @@
   },
   "HASSHOLLOW": {
     "series": "HASSHOLLOW",
-    "description": "Drainage class-well drained\n\nLand use: used for pasture and grazing.",
+    "description": "The Hasshollow series consists of very deep, well drained soils that formed in thick mantle of volcanic ash over till derived from mixed sources. They are on mid slopes of lateral moraines, mountain slopes. Slopes are 0 to 90 percent. Mean annual precipitation is about 1320 mm. Mean annual air temperature is about 3 degrees C.\n\nLand use: used for pasture and grazing.",
     "rangeCharacteristics": [
       {
         "property": "Soil Temperature",
@@ -136124,7 +136124,7 @@
         "importance": "Affects water retention and workability"
       }
     ],
-    "lastUpdated": "2026-12-19T00:34:36.523Z"
+    "lastUpdated": "2026-12-21T19:29:21.584Z"
   },
   "HASSLER": {
     "series": "HASSLER",
@@ -144770,7 +144770,7 @@
   },
   "HONEYMOONCAN": {
     "series": "HONEYMOONCAN",
-    "description": "Landscape-mountains\n\nLand use: used for pasture and grazing.",
+    "description": "The Honeymooncan series consists of deep to lithic bedrock, well drained soils that formed in thick mantle of volcanic ash over hillslope sediments and residuum derived from metavolcanic rock. They are on mountain slopes. Slopes are 0 to 60 percent. Mean annual precipitation is about 710 mm. Mean annual air temperature is about 4 degrees C.\n\nLand use: used for pasture and grazing.",
     "rangeCharacteristics": [
       {
         "property": "Soil Temperature",
@@ -144783,7 +144783,7 @@
         "importance": "Affects water retention and workability"
       }
     ],
-    "lastUpdated": "2026-12-19T00:34:37.368Z"
+    "lastUpdated": "2026-12-21T19:29:21.718Z"
   },
   "HONEYVILLE": {
     "series": "HONEYVILLE",
@@ -148756,9 +148756,9 @@
   },
   "HURLOCK": {
     "series": "HURLOCK",
-    "description": "The Hurlock series consists of very deep, poorly drained soils that formed in stratified alluvial and marine sediments. Slopes are 0 to 2 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 55 degrees F.",
+    "description": "The Hurlock series consists of very deep, poorly drained soils that formed in stratified alluvial and marine sediments. They are on low-lying uplands, broad depressions, and narrow ancient floodplains. Slopes are 0 to 2 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 55 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:37.615Z"
+    "lastUpdated": "2026-12-21T19:29:21.772Z"
   },
   "HURRICANE": {
     "series": "HURRICANE",
@@ -151337,9 +151337,9 @@
   },
   "INGLESIDE": {
     "series": "INGLESIDE",
-    "description": "The Ingleside series consists of very deep, well drained soils that formed in stratified loamy alluvial and marine sediments. Slopes are 0 to 15 percent. Mean annual precipitation is about 42 to 48 inches. Mean annual air temperature is about 52 to 58 degrees F.",
+    "description": "The Ingleside series consists of very deep, well drained soils that formed in stratified loamy alluvial and marine sediments. They are on broad uplands, slight depressions, and adjacent to alluvial terraces. Slopes are 0 to 15 percent. Mean annual precipitation is about 42 to 48 inches. Mean annual air temperature is about 52 to 58 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:37.786Z"
+    "lastUpdated": "2026-12-21T19:29:21.807Z"
   },
   "INGLEWOOD": {
     "series": "INGLEWOOD",
@@ -153172,9 +153172,9 @@
   },
   "ITMANN": {
     "series": "ITMANN",
-    "description": "These are soils.",
+    "description": "The Itmann series consists of very deep, somewhat excessively drained soils that formed in coal extraction mine spoil derived from acid regolith, mainly carboliths (high carbon content rocks) of mine waste rock. They are on hill and hillslope. Slopes are 0 to 90 percent. Mean annual precipitation is about 1016 to 1270 mm (40 to 50 inches). Mean annual air temperature is about 11 to 13 degrees C (52 to 56 degrees F).",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:38.007Z"
+    "lastUpdated": "2026-12-21T19:29:21.835Z"
   },
   "ITME": {
     "series": "ITME",
@@ -160392,7 +160392,7 @@
   },
   "KANER": {
     "series": "KANER",
-    "description": "Landform-mountain slopes, ridges",
+    "description": "The Kaner series consists of very deep, well drained soils that formed in volcanic ash mixed with hillslope sediments and residuum derived from granite, gneiss, phyllite, and diorite. They are on mountain slopes, ridges. Slopes are 5 to 75 percent. Mean annual precipitation is about 1800 mm. Mean annual air temperature is about 4 degrees C.",
     "rangeCharacteristics": [
       {
         "property": "Soil Temperature",
@@ -160405,7 +160405,7 @@
         "importance": "Good water availability for crops"
       }
     ],
-    "lastUpdated": "2026-12-19T00:34:38.608Z"
+    "lastUpdated": "2026-12-21T19:29:21.935Z"
   },
   "KANESPRINGS": {
     "series": "KANESPRINGS",
@@ -161051,7 +161051,7 @@
   },
   "KARNAK": {
     "series": "KARNAK",
-    "description": "Land use: suitable for crop production.",
+    "description": "The Karnak series consists of very deep, poorly and very poorly drained soils that formed in clayey non-acid slackwater river sediments. They are on flood plain or terrace. Slopes are 0 to 2 percent. Mean annual precipitation is about 1000 to 1400 millimeters. Mean annual air temperature is about 12 to 15 degrees C.\n\nLand use: suitable for crop production.",
     "rangeCharacteristics": [
       {
         "property": "Soil Reaction",
@@ -161059,7 +161059,7 @@
         "importance": "Affects nutrient availability and crop selection"
       }
     ],
-    "lastUpdated": "2026-12-19T00:34:38.671Z"
+    "lastUpdated": "2026-12-21T19:29:21.945Z"
   },
   "KARNES": {
     "series": "KARNES",
@@ -161973,7 +161973,7 @@
   },
   "KAYMINE": {
     "series": "KAYMINE",
-    "description": "Land use: used for pasture and grazing.",
+    "description": "The Kaymine series consists of very deep, well drained soils that formed in formed in regolith from surface coal mine operations. They are on hillslope, ridge and mountain side. Slopes are 0 to 80 percent. Mean annual precipitation is about 1016 to 1270 millimeters (40 to 50 inches). Mean annual air temperature is about 11.11 to 13.33 degrees C (52 to 56 degrees F).\n\nLand use: used for pasture and grazing.",
     "rangeCharacteristics": [
       {
         "property": "Clay Content",
@@ -161981,7 +161981,7 @@
         "importance": "Affects water retention and workability"
       }
     ],
-    "lastUpdated": "2026-12-19T00:34:38.745Z"
+    "lastUpdated": "2026-12-21T19:29:21.958Z"
   },
   "KAYO": {
     "series": "KAYO",
@@ -163754,9 +163754,9 @@
   },
   "KENTUCK": {
     "series": "KENTUCK",
-    "description": "The Kentuck series consists of very deep, very poorly drained soils that formed in silty wind-deposited deposits underlain by loamy alluvial or marine sediments. Slopes are 0 to 2 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 56 degrees F.",
+    "description": "The Kentuck series consists of very deep, very poorly drained soils that formed in silty wind-deposited deposits underlain by loamy alluvial or marine sediments. They are on low-lying uplands, narrow ancient floodplains, and slightly concave closed depressions. Slopes are 0 to 2 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 56 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:38.900Z"
+    "lastUpdated": "2026-12-21T19:29:21.986Z"
   },
   "KENTWOOD": {
     "series": "KENTWOOD",
@@ -173458,9 +173458,9 @@
   },
   "LAKEHURST": {
     "series": "LAKEHURST",
-    "description": "The Lakehurst series consists of very deep, moderately well drained soils that formed in sandy coastal plain sediments. Slopes are 0 to 5 percent. Mean annual precipitation is about 44 inches. Mean annual air temperature is about 56 degrees F.",
+    "description": "The Lakehurst series consists of very deep, moderately well drained soils that formed in sandy coastal plain sediments. They are on broad flats bordering streams and depressions. Slopes are 0 to 5 percent. Mean annual precipitation is about 44 inches. Mean annual air temperature is about 56 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:48.954Z"
+    "lastUpdated": "2026-12-21T19:29:22.131Z"
   },
   "LAKELAND": {
     "series": "LAKELAND",
@@ -179605,9 +179605,9 @@
   },
   "LEIPSIC": {
     "series": "LEIPSIC",
-    "description": "These are soils.\n\nWater drains at a moderate rate.",
+    "description": "The Leipsic series consists of very deep soils that formed in silty wind-deposited deposits underlain by stratified alluvial sediments. They are on interfluves and side slopes of low-lying uplands and terraces. Slopes are 0 to 10 percent. Mean annual precipitation is about 44 inches. Mean annual air temperature is about 55 degrees F.\n\nWater drains at a moderate rate.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:34:57.510Z"
+    "lastUpdated": "2026-12-21T19:29:22.219Z"
   },
   "LEISY": {
     "series": "LEISY",
@@ -182870,9 +182870,9 @@
   },
   "LINKER": {
     "series": "LINKER",
-    "description": "Land use: used for pasture and grazing.",
+    "description": "The Linker series consists of moderately deep, well drained soils that formed in loamy residuum. They are on hills and mountains. Slopes are 1 to 15 percent. Mean annual precipitation is about 1100 to 1540 millimeters. Mean annual air temperature is about 12 to 17 degrees C.\n\nLand use: used for pasture and grazing.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:02.265Z"
+    "lastUpdated": "2026-12-21T19:29:22.265Z"
   },
   "LINKLETTER": {
     "series": "LINKLETTER",
@@ -183144,7 +183144,7 @@
   },
   "LINVILLE": {
     "series": "LINVILLE",
-    "description": "Landscape-plateaus, canyonlands, hills\n\nLand use: used for pasture and grazing.",
+    "description": "The Linville series consists of deep, very deep, well drained soils that formed in slope river sediments and hillslope sediments derived from basalt and loess with a minor amount of volcanic ash. They are on north- and east-facing hillslopes, ridges, canyon walls. Slopes are 0 to 90 percent. Mean annual precipitation is about 430 mm. Mean annual air temperature is about 9 degrees C.\n\nLand use: used for pasture and grazing.",
     "rangeCharacteristics": [
       {
         "property": "Soil Temperature",
@@ -183162,7 +183162,7 @@
         "importance": "Affects nutrient availability and crop selection"
       }
     ],
-    "lastUpdated": "2026-12-19T00:35:02.577Z"
+    "lastUpdated": "2026-12-21T19:29:22.268Z"
   },
   "LINWELL": {
     "series": "LINWELL",
@@ -186423,7 +186423,7 @@
   },
   "LONGBOW": {
     "series": "LONGBOW",
-    "description": "Depth class-very deep",
+    "description": "The Longbow series consists of very deep, well drained soils that formed in hillslope sediments derived from igneous rock mixed with till and volcanic ash throughout. They are on glacially influenced structural benches, cirque floors. Slopes are 0 to 60 percent. Mean annual precipitation is about 2600 mm. Mean annual air temperature is about 6 degrees C.",
     "rangeCharacteristics": [
       {
         "property": "Soil Temperature",
@@ -186441,7 +186441,7 @@
         "importance": "Affects nutrient availability and crop selection"
       }
     ],
-    "lastUpdated": "2026-12-19T00:35:07.597Z"
+    "lastUpdated": "2026-12-21T19:29:22.311Z"
   },
   "LONGBRANCH": {
     "series": "LONGBRANCH",
@@ -186649,7 +186649,7 @@
   },
   "LONGMIRE": {
     "series": "LONGMIRE",
-    "description": "Mean annual air temperature-about 5 degrees C",
+    "description": "The Longmire series consists of very deep, well drained soils that formed in volcanic ash over hillslope sediments derived from andesite. They are on debris aprons, glacial valley walls. Slopes are 5 to 100 percent. Mean annual precipitation is about 2000 mm. Mean annual air temperature is about 5 degrees C.",
     "rangeCharacteristics": [
       {
         "property": "Soil Temperature",
@@ -186667,7 +186667,7 @@
         "importance": "Affects nutrient availability and crop selection"
       }
     ],
-    "lastUpdated": "2026-12-19T00:35:08.000Z"
+    "lastUpdated": "2026-12-21T19:29:22.314Z"
   },
   "LONGMONT": {
     "series": "LONGMONT",
@@ -194234,9 +194234,9 @@
   },
   "MANDY": {
     "series": "MANDY",
-    "description": "",
+    "description": "The Mandy series consists of moderately deep, well drained soils that formed in residuum and/or creep deposits, often mixed by tree throws. They are on mountain slopes, ridges, hills, hillslopes. Slopes are 3 to 80 percent. Mean annual precipitation is about 1100 to 1490 millimeters (43 to 59 inches). Mean annual air temperature is about 6.1 to 7.3 degrees C (43 to 45 degrees F).",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:17.843Z"
+    "lastUpdated": "2026-12-21T19:29:22.426Z"
   },
   "MANET": {
     "series": "MANET",
@@ -194612,9 +194612,9 @@
   },
   "MANOKIN": {
     "series": "MANOKIN",
-    "description": "These are soils.\n\nWater drains at a moderate rate.",
+    "description": "The Manokin series consists of very deep, moderately well drained soils that formed in silty wind-deposited deposits over fluviomarine sediments. They are on interfluves, broad upstream divides, and flats. Slopes are 0 to 5 percent. Mean annual precipitation is about 42 to 46 inches. Mean annual air temperature is about 56 to 59 degrees.\n\nWater drains at a moderate rate.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:18.392Z"
+    "lastUpdated": "2026-12-21T19:29:22.436Z"
   },
   "MANOR": {
     "series": "MANOR",
@@ -196718,9 +196718,9 @@
   },
   "MARROWBONE": {
     "series": "MARROWBONE",
-    "description": "Land use: used for pasture and grazing.",
+    "description": "The Marrowbone series consists of moderately deep, well drained soils that formed in residuum. They are on hill slopes, mountain slopes, and ridges. Slopes are 8 to 120 percent. Mean annual precipitation is about 980 to 1245 millimeters (40 to 49 inches). Mean annual air temperature is about 11.7 to 13.9 degrees C (53 to 57 degrees F).\n\nLand use: used for pasture and grazing.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:21.528Z"
+    "lastUpdated": "2026-12-21T19:29:22.469Z"
   },
   "MARSDEN": {
     "series": "MARSDEN",
@@ -197980,9 +197980,9 @@
   },
   "MATAPEAKE": {
     "series": "MATAPEAKE",
-    "description": "MLRA SOIL SURVEY REGIONAL OFFICE (MO) RESPONSIBLE: Morgantown, West Virginia",
+    "description": "The Matapeake series consists of very deep, well drained soils that formed in silty wind-deposited sediments underlain by coarser fluvial or marine sediments. They are on upland interfluves and side slopes. Slopes are 0 to 30 percent. Mean annual precipitation is about 40 inches. Mean annual air temperature is about 56 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:23.358Z"
+    "lastUpdated": "2026-12-21T19:29:22.487Z"
   },
   "MATAWAN": {
     "series": "MATAWAN",
@@ -198038,9 +198038,9 @@
   },
   "MATEWAN": {
     "series": "MATEWAN",
-    "description": "Land use: used for pasture and grazing; suitable for hay production.",
+    "description": "The Matewan series consists of moderately deep, well to somewhat excessively drained soils that formed in residuum. They are on hillslopes and ridges. Slopes are 3 to 80 percent. Mean annual precipitation is about 914 to 1524 millimeters (36 to 60 inches). Mean annual air temperature is about 8.3 to 15 degrees C (47 to 59 degrees F).\n\nLand use: used for pasture and grazing; suitable for hay production.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:23.450Z"
+    "lastUpdated": "2026-12-21T19:29:22.488Z"
   },
   "MATFIELD": {
     "series": "MATFIELD",
@@ -201951,7 +201951,7 @@
   },
   "MCWILLAR": {
     "series": "MCWILLAR",
-    "description": "e\n\nLand use: used for pasture and grazing.",
+    "description": "The Mcwillar series consists of deep to lithic contact, well drained soils that formed in thick mantle of volcanic ash over hillslope sediments derived from metasedimentary rock and sandstone. They are on mountain slopes. Slopes are 0 to 90 percent. Mean annual precipitation is about 700 mm. Mean annual air temperature is about 4 degrees C.\n\nLand use: used for pasture and grazing.",
     "rangeCharacteristics": [
       {
         "property": "Soil Temperature",
@@ -201964,7 +201964,7 @@
         "importance": "Affects water retention and workability"
       }
     ],
-    "lastUpdated": "2026-12-19T00:35:27.887Z"
+    "lastUpdated": "2026-12-21T19:29:22.542Z"
   },
   "MCWILLIS": {
     "series": "MCWILLIS",
@@ -208498,9 +208498,9 @@
   },
   "MISPILLION": {
     "series": "MISPILLION",
-    "description": "These are soils.\n\nThis soil stays wet for long periods.",
+    "description": "The Mispillion series consists of very deep soils that formed in organic deposits from dominantly herbaceous plants, underlain by loamy fluvial or marine mineral sediments. They are on salt marshes in estuaries and along tidally influenced rivers. Slopes are 0 to 1 percent. Mean annual precipitation is about 44 inches. Mean annual air temperature is about 55 degrees F.\n\nThis soil stays wet for long periods.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:36.218Z"
+    "lastUpdated": "2026-12-21T19:29:22.634Z"
   },
   "MISSILE": {
     "series": "MISSILE",
@@ -210612,9 +210612,9 @@
   },
   "MONMOUTH": {
     "series": "MONMOUTH",
-    "description": "MLRA SOIL SURVEY REGIONAL OFFICE (MO) RESPONSIBLE: Morgantown, West Virginia",
+    "description": "The Monmouth series consists of very deep, well drained soils that formed in fine-textured marine sediments high in glauconite. They are on uplands. Slopes are 2 to 40 percent, dominantly less than 10 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 54 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:37.095Z"
+    "lastUpdated": "2026-12-21T19:29:22.667Z"
   },
   "MONOGRAM": {
     "series": "MONOGRAM",
@@ -211969,7 +211969,7 @@
   },
   "MOOSE_RIVER": {
     "series": "MOOSE_RIVER",
-    "description": "Slopes; 0 to 3 percent\n\nThis soil tends to stay wet.",
+    "description": "The Moose_river series consists of very deep, very poorly or poorly drained soils that formed in loamy river sediments over sandy and gravelly river sediments or stratified river sediments. They are on flood plains, depressions and channels on flood plains. Mean annual precipitation is about 14 to 28 inches.\n\nThis soil tends to stay wet.",
     "rangeCharacteristics": [
       {
         "property": "Soil Reaction",
@@ -211977,7 +211977,7 @@
         "importance": "Affects nutrient availability and crop selection"
       }
     ],
-    "lastUpdated": "2026-12-19T00:35:37.429Z"
+    "lastUpdated": "2026-12-21T19:29:22.688Z"
   },
   "MOOSHAUNEE": {
     "series": "MOOSHAUNEE",
@@ -218925,9 +218925,9 @@
   },
   "NASSAWANGO": {
     "series": "NASSAWANGO",
-    "description": "MLRA SOIL SURVEY REGIONAL OFFICE (MO) RESPONSIBLE: Morgantown, West Virginia",
+    "description": "The Nassawango series consists of very deep, well drained soils that formed in silty wind-deposited deposits underlain by loamy and sandy alluvial and marine sediments. They are on upland ridges and side slopes. Slopes are 0 to 5 percent. Mean annual precipitation is about 44 inches. Mean annual air temperature is about 57 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:38.054Z"
+    "lastUpdated": "2026-12-21T19:29:22.793Z"
   },
   "NASSET": {
     "series": "NASSET",
@@ -223412,7 +223412,7 @@
   },
   "NIGAG": {
     "series": "NIGAG",
-    "description": "Parent material-hillslope sediments influenced by volcanic ash over till",
+    "description": "The Nigag series consists of moderately deep, well drained soils that formed in hillslope sediments influenced by volcanic ash over till. They are on mountain slopes, hillslopes. Slopes are 15 to 40 percent. Mean annual precipitation is about 1200 mm. Mean annual air temperature is about 0 degrees C.",
     "rangeCharacteristics": [
       {
         "property": "Soil Temperature",
@@ -223425,7 +223425,7 @@
         "importance": "Affects water retention and workability"
       }
     ],
-    "lastUpdated": "2026-12-19T00:35:38.403Z"
+    "lastUpdated": "2026-12-21T19:29:22.864Z"
   },
   "NIGHTHAWK": {
     "series": "NIGHTHAWK",
@@ -226681,9 +226681,9 @@
   },
   "NORTH_POLE": {
     "series": "NORTH_POLE",
-    "description": ".\n\nThis soil tends to stay wet, water moves at a moderate pace.",
+    "description": "The North_pole series consists of very deep, poorly drained soils that formed in river sediments. They are on alluvial flats. Slopes are 0 to 2 percent. Mean annual precipitation is about 10 to 14 inches.\n\nThis soil tends to stay wet, water moves at a moderate pace.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:38.685Z"
+    "lastUpdated": "2026-12-21T19:29:22.916Z"
   },
   "NORTH_POWDER": {
     "series": "NORTH_POWDER",
@@ -227863,7 +227863,7 @@
   },
   "NUNAPIK": {
     "series": "NUNAPIK",
-    "description": "Soil temperature regimegelic",
+    "description": "The Nunapik series consists of very deep (shallow to permafrost), poorly drained soils that formed in mossy organic material over loess. They are on hillslope, saddle. Slopes are 0 to 15 percent. Mean annual precipitation is about 540 mm. Mean annual air temperature is about -4 degrees C.",
     "rangeCharacteristics": [
       {
         "property": "Soil Temperature",
@@ -227871,7 +227871,7 @@
         "importance": "Affects plant growth and microbial activity"
       }
     ],
-    "lastUpdated": "2026-12-19T00:35:38.792Z"
+    "lastUpdated": "2026-12-21T19:29:22.933Z"
   },
   "NUNARUK": {
     "series": "NUNARUK",
@@ -235234,7 +235234,7 @@
   },
   "OTTERCREEK": {
     "series": "OTTERCREEK",
-    "description": "Parent material-silty hillslope sediments and/or gravelly hillslope sediments",
+    "description": "The Ottercreek series consists of very deep, poorly drained soils that formed in silty hillslope sediments and/or gravelly hillslope sediments. They are on mountain slopes. Slopes are 3 to 20 percent. Mean annual precipitation is about 595 mm. Mean annual air temperature is about -3 degrees C.",
     "rangeCharacteristics": [
       {
         "property": "Soil Temperature",
@@ -235242,7 +235242,7 @@
         "importance": "Affects plant growth and microbial activity"
       }
     ],
-    "lastUpdated": "2026-12-19T00:35:39.445Z"
+    "lastUpdated": "2026-12-21T19:29:23.039Z"
   },
   "OTTERHOLT": {
     "series": "OTTERHOLT",
@@ -242450,9 +242450,9 @@
   },
   "PEDRICKTOWN": {
     "series": "PEDRICKTOWN",
-    "description": "MLRA SOIL SURVEY REGIONAL OFFICE (MO) RESPONSIBLE: Morgantown, West Virginia",
+    "description": "The Pedricktown series consists of very deep, very poorly drained soils that formed in loamy and sandy alluvial sediments. They are on broad flats and depressions along major streams and flood plains and backswamp areas of small rivers and streams. Slopes are 0 to 2 percent. Mean annual precipitation is about 44 inches. Mean annual air temperature is about 54 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:40.091Z"
+    "lastUpdated": "2026-12-21T19:29:23.141Z"
   },
   "PEDRO": {
     "series": "PEDRO",
@@ -243067,9 +243067,9 @@
   },
   "PEMBERTON": {
     "series": "PEMBERTON",
-    "description": "MLRA SOIL SURVEY REGIONAL OFFICE (MO) RESPONSIBLE: Morgantown, West Virginia",
+    "description": "The Pemberton series consists of very deep, moderately well drained soils that formed in sandy wind-deposited deposits underlain by loamy river sediments derived from marine sediments that contain glauconite. They are on swales, depressions, or low areas on broad ridges. Slopes are 0 to 5 percent. Mean annual precipitation is about 44 inches. Mean annual air temperature is about 54 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:40.143Z"
+    "lastUpdated": "2026-12-21T19:29:23.151Z"
   },
   "PEMBROKE": {
     "series": "PEMBROKE",
@@ -247889,9 +247889,9 @@
   },
   "PINEOLA": {
     "series": "PINEOLA",
-    "description": "The Pineola series consists of moderately deep, well drained soils that formed in residuum affected by soil creep in the upper part, weathered from low-grade metasedimentary rocks. Slopes are 2 to 50 percent. Mean annual precipitation is about About 55 inches.",
+    "description": "The Pineola series consists of moderately deep, well drained soils that formed in residuum affected by soil creep in the upper part, weathered from low-grade metasedimentary rocks. They are on ridges and hill slopes. Slopes are 2 to 50 percent. Mean annual precipitation is about 55 inches.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:40.530Z"
+    "lastUpdated": "2026-12-21T19:29:23.222Z"
   },
   "PINEPOINT": {
     "series": "PINEPOINT",
@@ -248080,9 +248080,9 @@
   },
   "PINEYNECK": {
     "series": "PINEYNECK",
-    "description": "",
+    "description": "The Pineyneck series consists of very deep, moderately well drained soils that formed in loamy wind-deposited deposits over fluviomarine sediments. They are on swales, terraces, and flats. Slopes are 0 to 10 percent. Mean annual precipitation is about 1092 millimeters (43 inches). Mean annual air temperature is about 13 degrees Centigrade (55 degrees F).",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:40.553Z"
+    "lastUpdated": "2026-12-21T19:29:23.225Z"
   },
   "PINEYWOODS": {
     "series": "PINEYWOODS",
@@ -250986,7 +250986,7 @@
   },
   "POINTCREEK": {
     "series": "POINTCREEK",
-    "description": "Soil moisture subclass-typic",
+    "description": "The Pointcreek series consists of very deep, well drained soils that formed in mossy organic material over loess over hillslope sediments. They are on hillslopes. Slopes are 18 to 26 percent. Mean annual precipitation is about 325 mm. Mean annual air temperature is about -3 degrees C.",
     "rangeCharacteristics": [
       {
         "property": "Soil Temperature",
@@ -250994,7 +250994,7 @@
         "importance": "Affects plant growth and microbial activity"
       }
     ],
-    "lastUpdated": "2026-12-19T00:35:40.814Z"
+    "lastUpdated": "2026-12-21T19:29:23.266Z"
   },
   "POINTLA": {
     "series": "POINTLA",
@@ -255566,9 +255566,9 @@
   },
   "PUCKUM": {
     "series": "PUCKUM",
-    "description": "MLRA SOIL SURVEY REGIONAL OFFICE (MO) RESPONSIBLE: Morgantown, West Virginia",
+    "description": "The Puckum series consists of very deep, very poorly drained soils that formed in highly decomposed organic deposits derived from woody materials. They are on freshwater swamps on broad floodplains. Slopes are 0 to 1 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 55 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:41.200Z"
+    "lastUpdated": "2026-12-21T19:29:23.331Z"
   },
   "PUDDLE": {
     "series": "PUDDLE",
@@ -257109,9 +257109,9 @@
   },
   "QUAKERBRIDGE": {
     "series": "QUAKERBRIDGE",
-    "description": "These are soils.\n\nWater drains quickly through this soil.",
+    "description": "The Quakerbridge series consists of very deep, somewhat excessively drained soils that formed in sandy fluviomarine deposits. They are on low hill, flat, fluviomarine terrace. Slopes are 0 to 5 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 56 degrees F.\n\nWater drains quickly through this soil.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:41.326Z"
+    "lastUpdated": "2026-12-21T19:29:23.358Z"
   },
   "QUAKERTOWN": {
     "series": "QUAKERTOWN",
@@ -257666,9 +257666,9 @@
   },
   "QUEPONCO": {
     "series": "QUEPONCO",
-    "description": "These are soils.\n\nWater drains readily through this soil.",
+    "description": "The Queponco series consists of very deep, well drained soils that formed in loamy fluvial and wind-deposited deposits underlain by sandy and loamy fluvial and marine (fluviomarine) deposits. They are on interfluves and broad interstream divides. Slopes are 0 to 5 percent.\n\nWater drains readily through this soil.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:41.375Z"
+    "lastUpdated": "2026-12-21T19:29:23.367Z"
   },
   "QUERC": {
     "series": "QUERC",
@@ -258068,9 +258068,9 @@
   },
   "QUINDOCQUA": {
     "series": "QUINDOCQUA",
-    "description": "These are soils.\n\nThis soil tends to stay wet.",
+    "description": "The Quindocqua series consists of very deep, poorly drained soils that formed in loamy fluvial and wind-deposited deposits underlain by sandy fluviomarine sediments. They are on interfluves, broad interstream divides, and flats, swales, drainageways. Slopes are 0 to 2 percent. Mean annual precipitation is about 42 to 46 inches. Mean annual air temperature is about 56 to 59 degrees.\n\nThis soil tends to stay wet.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:41.413Z"
+    "lastUpdated": "2026-12-21T19:29:23.373Z"
   },
   "QUINLAN": {
     "series": "QUINLAN",
@@ -267143,9 +267143,9 @@
   },
   "RIGLEY": {
     "series": "RIGLEY",
-    "description": "Land use: suitable for crop production; used for pasture and grazing.",
+    "description": "The Rigley series consists of very deep, well drained soils that formed in hillslope sediments. They are on hill and hillside. Slopes are 2 to 60 percent. Mean annual precipitation is about 1016 to 1270 millimeters (40 to 50 inches). Mean annual air temperature is about 10 to 13 degrees C (50 to 55 degrees F).\n\nLand use: suitable for crop production; used for pasture and grazing.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:42.131Z"
+    "lastUpdated": "2026-12-21T19:29:23.506Z"
   },
   "RIGOLETTE": {
     "series": "RIGOLETTE",
@@ -271029,9 +271029,9 @@
   },
   "ROMNEY": {
     "series": "ROMNEY",
-    "description": "MLRA SOIL SURVEY REGIONAL OFFICE (MO) RESPONSIBLE: Morgantown, West Virginia",
+    "description": "The Romney series consists of very deep soils that formed in silty wind-deposited deposits underlain by loamy marine and fluvial sediments. They are on broad flats and shallow depressions. Slopes are 0 to 2 percent. Mean annual precipitation is about 44 inches. Mean annual air temperature is about 57 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:42.402Z"
+    "lastUpdated": "2026-12-21T19:29:23.556Z"
   },
   "ROMNOT": {
     "series": "ROMNOT",
@@ -286020,9 +286020,9 @@
   },
   "SHARPTOWN": {
     "series": "SHARPTOWN",
-    "description": "MLRA SOIL SURVEY REGIONAL OFFICE (MO) RESPONSIBLE: Morgantown, West Virginia",
+    "description": "The Sharptown series consists of very deep, moderately well drained soils that formed in silty wind-deposited deposits underlain by loamy marine sediments that contain glauconite. They are on marine terraces. Slopes are 0 to 15 percent. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 56 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:43.587Z"
+    "lastUpdated": "2026-12-21T19:29:23.742Z"
   },
   "SHARROTT": {
     "series": "SHARROTT",
@@ -288902,9 +288902,9 @@
   },
   "SHREWSBURY": {
     "series": "SHREWSBURY",
-    "description": "MLRA SOIL SURVEY REGIONAL OFFICE (MO) RESPONSIBLE: Morgantown, West Virginia",
+    "description": "The Shrewsbury series consists of very deep, poorly drained soils that formed in marine sediments containing moderate amounts of glauconite. They are on flats and depressions. Slopes are 0 to 2. Mean annual precipitation is about 45 inches. Mean annual air temperature is about 55 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:43.845Z"
+    "lastUpdated": "2026-12-21T19:29:23.778Z"
   },
   "SHRINE": {
     "series": "SHRINE",
@@ -289809,7 +289809,7 @@
   },
   "SIKINIK": {
     "series": "SIKINIK",
-    "description": "Mean annual precipitation- - about 530 mm",
+    "description": "The Sikinik series consists of very deep (moderately deep to permafrost), poorly drained soils that formed in organic material over loess. They are on loess covered volcanic field. Slopes are 1 to 4 percent. Mean annual precipitation is about 530 mm. Mean annual air temperature is about -3 degrees C.",
     "rangeCharacteristics": [
       {
         "property": "Soil pH",
@@ -289817,7 +289817,7 @@
         "importance": "Affects nutrient availability and crop selection"
       }
     ],
-    "lastUpdated": "2026-12-19T00:35:43.926Z"
+    "lastUpdated": "2026-12-21T19:29:23.792Z"
   },
   "SILAS": {
     "series": "SILAS",
@@ -290645,9 +290645,9 @@
   },
   "SIMODA": {
     "series": "SIMODA",
-    "description": "",
+    "description": "The Simoda series consists of deep or very deep, moderately well drained soils that formed in hillslope sediments or hillslope sediments over residuum. They are on mountain slope, hillslope. Slopes are 0 to 35 percent. Mean annual precipitation is about 1319 to 1490 mm (52 to 59 inches). Mean annual air temperature is about 6.3 to 7.3 degrees C (43 to 45 degrees F).",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:43.999Z"
+    "lastUpdated": "2026-12-21T19:29:23.806Z"
   },
   "SIMON": {
     "series": "SIMON",
@@ -295638,9 +295638,9 @@
   },
   "SNOWSNAKE": {
     "series": "SNOWSNAKE",
-    "description": "These soils are typically found on is common in these high mountain areas",
+    "description": "The Snowsnake series consists of very deep, moderately well drained soils that formed in hillslope sediments. They are on mountain slope. Slopes are 2 to 25percent but typically 3 to 15 percent. Mean annual precipitation is about 1140 to 1520 millimeters. Mean annual air temperature is about 4 to 8 degrees C (40 to 47 degrees F).\n\nThese soils are typically found on is common in these high mountain areas",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:44.386Z"
+    "lastUpdated": "2026-12-21T19:29:23.857Z"
   },
   "SNOWTELL": {
     "series": "SNOWTELL",
@@ -302806,9 +302806,9 @@
   },
   "STEPROCK": {
     "series": "STEPROCK",
-    "description": "Land use: suitable for crop production; used for pasture and grazing.",
+    "description": "The Steprock series consists of moderately deep, well drained soils that formed in loamy residuum or residuum and hillslope sediments weathered from sandstone, siltstone, and shale of the atoka formation or similar acid low base bedrock. They are on ridges and hillslopes. Slopes are 3 to 60 percent. Mean annual precipitation is about 1143 to 1270 mm ( 45 to 50 inches). Mean annual air temperature is about 15.6 to 17.2 degrees C (60 to 63 degrees F).\n\nLand use: suitable for crop production; used for pasture and grazing.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:44.916Z"
+    "lastUpdated": "2026-12-21T19:29:23.939Z"
   },
   "STEPS": {
     "series": "STEPS",
@@ -308964,9 +308964,9 @@
   },
   "SWEDESBORO": {
     "series": "SWEDESBORO",
-    "description": "MLRA SOIL SURVEY REGIONAL OFFICE (MO) RESPONSIBLE: Morgantown, West Virginia",
+    "description": "The Swedesboro series consists of very deep, well drained soils that formed in loamy and sandy nearshore marine sediments that contain glauconite. They are on marine terraces. Slopes are 0 to 30 percent, commonly 0 to 10 percent. Mean annual precipitation is about 54 inches. Mean annual air temperature is about 56 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:35:45.360Z"
+    "lastUpdated": "2026-12-21T19:29:24.019Z"
   },
   "SWEDESFLAT": {
     "series": "SWEDESFLAT",
@@ -312712,7 +312712,7 @@
   },
   "TATOOSH": {
     "series": "TATOOSH",
-    "description": "Soil moisture subclass-typic",
+    "description": "The Tatoosh series consists of shallow, well drained soils that formed in volcanic ash and hillslope sediments over andesite. They are on mountain slopes, glacial valley walls, cirques, ridges. Slopes are 10 to 100 percent. Mean annual precipitation is about 2500 mm. Mean annual air temperature is about 3 degrees C.",
     "rangeCharacteristics": [
       {
         "property": "Soil Temperature",
@@ -312730,7 +312730,7 @@
         "importance": "Affects nutrient availability and crop selection"
       }
     ],
-    "lastUpdated": "2026-12-19T00:35:45.627Z"
+    "lastUpdated": "2026-12-21T19:29:24.069Z"
   },
   "TATOUCHE": {
     "series": "TATOUCHE",
@@ -320687,7 +320687,7 @@
   },
   "TOGIAK": {
     "series": "TOGIAK",
-    "description": "Parent material-beach sand and gravel",
+    "description": "The Togiak series consists of very deep, somewhat excessively drained soils that formed in beach sand and gravel. They are on beach berms. Slopes are 0 to 20 percent. Mean annual precipitation is about 760 mm. Mean annual air temperature is about 1 degrees C.",
     "rangeCharacteristics": [
       {
         "property": "Soil Temperature",
@@ -320705,7 +320705,7 @@
         "importance": "Affects nutrient availability and crop selection"
       }
     ],
-    "lastUpdated": "2026-12-19T00:35:52.512Z"
+    "lastUpdated": "2026-12-21T19:29:24.165Z"
   },
   "TOGNONI": {
     "series": "TOGNONI",
@@ -333239,9 +333239,9 @@
   },
   "VANDALIA": {
     "series": "VANDALIA",
-    "description": "Land use: used for pasture and grazing; suitable for hay production.",
+    "description": "The Vandalia series consists of very deep, well drained soils that formed in hillslope sediments. They are on hillslope. Slopes are 3 to 60 percent. Mean annual precipitation is about 890 to 1320 mm (35 to 52 inches). Mean annual air temperature is about 8 to 14 degrees C (47 to 58 degrees F).\n\nLand use: used for pasture and grazing; suitable for hay production.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:36:08.506Z"
+    "lastUpdated": "2026-12-21T19:29:24.325Z"
   },
   "VANDAMINE": {
     "series": "VANDAMINE",
@@ -333366,9 +333366,9 @@
   },
   "VANELLA": {
     "series": "VANELLA",
-    "description": "Land use: suitable for crop production; used for pasture and grazing.",
+    "description": "The Vanella series consists of very deep, well drained soils that formed in old hillslope sediments derived from sandstone, shale, limestone, quartzite, metasandstone and phyllite. They are on debris flows, hillslopes and mountain slopes. Slopes are 3 to 35 percent. Mean annual precipitation is about 38 to 42 inches. Mean annual air temperature is about 53 to 56 degrees F.\n\nLand use: suitable for crop production; used for pasture and grazing.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:36:08.673Z"
+    "lastUpdated": "2026-12-21T19:29:24.326Z"
   },
   "VANEPPS": {
     "series": "VANEPPS",
@@ -345600,9 +345600,9 @@
   },
   "WESTMORELAND": {
     "series": "WESTMORELAND",
-    "description": "Land use: suitable for crop production; used for pasture and grazing.",
+    "description": "The Westmoreland series consists of deep and very deep, well drained soils that formed in residuum. They are on hill and hillslope. Slopes are 0 to 70 percent. Mean annual precipitation is about 890 to 1295 mm (35 to 51 inches). Mean annual air temperature is about 8 to 14 degrees C (47 to 58 degrees F).\n\nLand use: suitable for crop production; used for pasture and grazing.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:36:24.158Z"
+    "lastUpdated": "2026-12-21T19:29:24.484Z"
   },
   "WESTOLA": {
     "series": "WESTOLA",
@@ -348672,9 +348672,9 @@
   },
   "WILDELL": {
     "series": "WILDELL",
-    "description": "",
+    "description": "The Wildell series consists of moderately deep, well drained soils that formed in residuum and/or creep deposits, often mixed by tree throws. They are on mountain slopes. Slopes are 8 to 80 percent. Mean annual precipitation is about 1319 to 1490 mm (52 to 59 inches). Mean annual air temperature is about 6.3 to 7.3 degrees C (43 to 45 degrees F).",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:36:27.802Z"
+    "lastUpdated": "2026-12-21T19:29:24.526Z"
   },
   "WILDER": {
     "series": "WILDER",
@@ -353368,9 +353368,9 @@
   },
   "WOODMANSIE": {
     "series": "WOODMANSIE",
-    "description": "The Woodmansie series consists of very deep, well drained soils that formed in loamy siliceous marine sediments. Slopes are 0 to 10 percent. Mean annual precipitation is about 44 inches. Mean annual air temperature is about 55 degrees F.",
+    "description": "The Woodmansie series consists of very deep, well drained soils that formed in loamy siliceous marine sediments. They are on uplands and interstream divides. Slopes are 0 to 10 percent. Mean annual precipitation is about 44 inches. Mean annual air temperature is about 55 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:36:32.911Z"
+    "lastUpdated": "2026-12-21T19:29:24.591Z"
   },
   "WOODMERE": {
     "series": "WOODMERE",
@@ -353572,9 +353572,9 @@
   },
   "WOODSTOWN": {
     "series": "WOODSTOWN",
-    "description": "The Woodstown series consists of very deep, moderately well drained soils that formed in sandy marine and old alluvial sediments. Slopes are 0 to 30 percent. Mean annual precipitation is about 50 inches. Mean annual air temperature is about 57 degrees F.",
+    "description": "The Woodstown series consists of very deep, moderately well drained soils that formed in sandy marine and old alluvial sediments. They are on upland marine terraces and old stream terraces. Slopes are 0 to 30 percent. Mean annual precipitation is about 50 inches. Mean annual air temperature is about 57 degrees F.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:36:33.236Z"
+    "lastUpdated": "2026-12-21T19:29:24.594Z"
   },
   "WOODS_CROSS": {
     "series": "WOODS_CROSS",
@@ -358958,9 +358958,9 @@
   },
   "ZANESVILLE": {
     "series": "ZANESVILLE",
-    "description": "Land use: suitable for crop production; used for pasture and grazing.",
+    "description": "The Zanesville series consists of deep and very deep, moderately well drained soils that formed in loess over residuum derived from sandstone, siltstone, and shale. They are on hillslope, interfluve, ridge and saddle. Slopes are 0 to 30 percent. Mean annual precipitation is about 98.4 to 136.1 centimeters (38.7 to 53.6 inches). Mean annual air temperature is about 11.5 to 14.9 degrees C (52.7 to 58.9 degrees F).\n\nLand use: suitable for crop production; used for pasture and grazing.",
     "rangeCharacteristics": null,
-    "lastUpdated": "2026-12-19T00:36:39.958Z"
+    "lastUpdated": "2026-12-21T19:29:24.666Z"
   },
   "ZANGO": {
     "series": "ZANGO",
