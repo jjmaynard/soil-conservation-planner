@@ -16,7 +16,8 @@ class SoilAPIClient {
 
   constructor() {
     this.client = axios.create({
-      baseURL: process.env.NEXT_PUBLIC_SOIL_API_URL || 'http://localhost:8000',
+      // No default: a localhost fallback would point every visitor's browser at their own machine
+      baseURL: process.env.NEXT_PUBLIC_SOIL_API_URL || undefined,
       timeout: 15000,
       headers: {
         'Content-Type': 'application/json',
@@ -26,6 +27,10 @@ class SoilAPIClient {
     // Add request interceptor for logging
     this.client.interceptors.request.use(
       config => {
+        if (!config.baseURL) {
+          // Fail before any network request; callers already handle a failed call
+          throw new Error('Soil prediction API is not configured (set NEXT_PUBLIC_SOIL_API_URL)')
+        }
         console.log(`API Request: ${config.method?.toUpperCase()} ${config.url}`)
         return config
       },
