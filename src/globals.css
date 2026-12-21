@@ -2,8 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Import custom color system */
-@import './styles/color-system.css';
+/* The color system (src/styles/color-system.css) is imported in pages/_app.tsx */
 
 /* Set default body background to cream */
 body {
