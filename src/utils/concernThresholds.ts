@@ -42,3 +42,33 @@ export function rateConcernSeverity(key: ConcernKey, value: number): ConcernSeve
   if (passes(t, value, t.moderate)) return 'Moderate'
   return 'Low'
 }
+
+/**
+ * Priority from 1 to 10 for a value, on the same scale for every concern so
+ * they can be ranked against each other. The band a value falls in sets the
+ * range (Low 1-3, Moderate 4-6, High 7-10) and its position inside the band
+ * sets the point within it. High reaches 10 once the value is as far past the
+ * High cut-off as the High cut-off is past the Moderate one.
+ */
+export function bandPriority(
+  value: number,
+  trigger: number,
+  moderate: number,
+  high: number,
+  direction: 'above' | 'below' = 'above'
+): number {
+  const sign = direction === 'above' ? 1 : -1
+  const v = sign * value
+  const t = sign * trigger
+  const m = sign * moderate
+  const h = sign * high
+  const frac = (x: number, lo: number, hi: number) => Math.min(1, Math.max(0, (x - lo) / (hi - lo)))
+  if (v >= h) return 7 + 3 * frac(v, h, h + (h - m))
+  if (v >= m) return 4 + 3 * frac(v, m, h)
+  return 1 + 3 * frac(v, t, m)
+}
+
+export function concernPriority(key: ConcernKey, value: number): number {
+  const t = CONCERN_THRESHOLDS[key]
+  return bandPriority(value, t.trigger, t.moderate, t.high, t.direction)
+}
