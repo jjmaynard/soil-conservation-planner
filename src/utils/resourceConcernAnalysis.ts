@@ -210,6 +210,18 @@ function getSoilOrganismHabitatDescription(severity: string, failedIndicators: s
   return descriptions[severity as keyof typeof descriptions] || descriptions.moderate;
 }
 
+export type SoilHealthRating = 'Excellent' | 'Good' | 'Fair' | 'Poor';
+
+// Score cut-offs: 85 and above Excellent, 70-84 Good, 50-69 Fair, below 50 Poor.
+export const SOIL_HEALTH_RATING_CUTOFFS = { excellent: 85, good: 70, fair: 50 } as const;
+
+export function rateSoilHealthScore(score: number): SoilHealthRating {
+  if (score >= SOIL_HEALTH_RATING_CUTOFFS.excellent) return 'Excellent';
+  if (score >= SOIL_HEALTH_RATING_CUTOFFS.good) return 'Good';
+  if (score >= SOIL_HEALTH_RATING_CUTOFFS.fair) return 'Fair';
+  return 'Poor';
+}
+
 export function calculateOverallSoilHealthScore(indicators: AssessedIndicator[]): number {
   const assessedIndicators = indicators.filter(i => i.meets_criteria !== null);
   const passedIndicators = assessedIndicators.filter(i => i.meets_criteria === true);
