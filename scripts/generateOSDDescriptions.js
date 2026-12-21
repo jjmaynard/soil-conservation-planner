@@ -27,8 +27,14 @@ function parseOSDText(fileContent, seriesName) {
     useAndVegetation,
   });
   
-  if (!fullDescription) {
-    fullDescription = describeFromKeyValueLines(lines, seriesName);
+  // Too short to be a real description (for example "These are soils." or a lone "Slope-5 percent" line)
+  if (!fullDescription || fullDescription.length < 80) {
+    const generated = describeFromKeyValueLines(lines, seriesName);
+    if (generated) {
+      // Keep the land use, drainage and location paragraphs already built; drop the stub
+      const kept = fullDescription.split('\n\n').filter(p => /^(Land use:|These soils are typically|This soil|Water drains)/.test(p));
+      fullDescription = [generated, ...kept].join('\n\n');
+    }
   }
 
   // Extract range characteristics as a structured list
@@ -38,34 +44,45 @@ function parseOSDText(fileContent, seriesName) {
   return { fullDescription, rangeCharacteristics: rangeCharacteristicsList };
 }
 
+// Drop trailing punctuation and stray periods left by the source ("deep or very deep.,")
+function cleanValue(v) {
+  return v.replace(/\s+/g, ' ').replace(/\.(?=[,;\s)]|$)/g, '').replace(/[,;\s]+$/, '').trim();
+}
+
 // Some files have no descriptive paragraph; they list "DEPTH CLASS: Very deep" style lines
-// before the typical pedon. Build one sentence from those.
+// before the typical pedon, or only carry "Landform: ..." style lines inside the
+// GEOGRAPHIC SETTING, DRAINAGE and RANGE sections. Build a few sentences from those.
+// The first value found for a key wins, so lines before the typical pedon take precedence.
 function describeFromKeyValueLines(lines, seriesName) {
   const kv = {};
   for (const line of lines) {
     const t = line.trim();
-    if (/^TYPICAL PEDON/.test(t)) break;
-    const m = t.match(/^([A-Za-z][A-Za-z ()-]+?):\s*(.+)$/);
-    const key = m && m[1].toUpperCase();
-    if (m && !kv[key]) kv[key] = m[2].replace(/\s+/g, ' ').trim();
+    // "Key: value", "Key--value" and the sloppy "Key-value" forms all occur
+    const m = t.match(/^([A-Za-z][A-Za-z ()]*?)\s*(?::|--|-)\s*(.+)$/);
+    const key = m && m[1].trim().toUpperCase();
+    if (m && !kv[key]) kv[key] = cleanValue(m[2]);
   }
   const get = (prefix) => {
     const key = Object.keys(kv).find(k => k.startsWith(prefix));
     return key ? kv[key] : '';
   };
   const depth = get('DEPTH CLASS').toLowerCase();
-  const drainage = get('DRAINAGE CLASS').toLowerCase();
-  const parent = get('PARENT MATERIAL');
+  let drainage = get('DRAINAGE CLASS').toLowerCase();
+  // Some files give just the class name ("Well")
+  if (drainage && !/drain/.test(drainage)) drainage += ' drained';
+  const parent = get('PARENT MATERIAL KIND') || get('PARENT MATERIAL');
+  const landform = get('LANDFORM');
   const slope = get('SLOPE');
-  const temp = get('MEAN ANNUAL AIR TEMPERATURE');
-  const precip = get('MEAN ANNUAL PRECIPITATION');
-  if (!depth && !drainage && !parent && !slope && !temp && !precip) return '';
+  const temp = get('MEAN ANNUAL AIR TEMPERATURE').replace(/^-\s+/, '').replace(/^about\s+/i, '');
+  const precip = get('MEAN ANNUAL PRECIPITATION').replace(/^-\s+/, '').replace(/^about\s+/i, '');
+  if (!depth && !drainage && !parent && !landform && !slope && !temp && !precip) return '';
 
   const name = seriesName.charAt(0).toUpperCase() + seriesName.slice(1).toLowerCase();
   const traits = [depth, drainage].filter(Boolean).join(', ');
   let text = `The ${name} series consists of ${traits ? traits + ' ' : ''}soils`;
   if (parent) text += ` that formed in ${simplifyTechnicalTerms(parent.toLowerCase())}`;
   text += '.';
+  if (landform) text += ` They are on ${simplifyTechnicalTerms(landform.toLowerCase()).replace(/\.$/, '')}.`;
   if (slope) text += ` Slopes are ${slope.toLowerCase().replace(/\.$/, '')}.`;
   if (precip) text += ` Mean annual precipitation is about ${precip.replace(/\.$/, '')}.`;
   if (temp) text += ` Mean annual air temperature is about ${temp.replace(/\.$/, '')}.`;
