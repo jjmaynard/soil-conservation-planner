@@ -166,7 +166,7 @@ Now that CSB field selection is working:
 
 - **Full Guide:** [CSB_FIELD_SELECTION_GUIDE.md](CSB_FIELD_SELECTION_GUIDE.md)
 - **Architecture:** [docs/CSB_ARCHITECTURE.md](docs/CSB_ARCHITECTURE.md)
-- **GEE API Integration Plan:** [GEE_API_INTEGRATION_PLAN.md](GEE_API_INTEGRATION_PLAN.md)
+- **GEE API Integration Plan:** [GEE_API_INTEGRATION_PLAN.md](../gee/GEE_API_INTEGRATION_PLAN.md)
 
 ## Support
 

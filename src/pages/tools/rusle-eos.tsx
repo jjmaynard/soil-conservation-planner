@@ -280,7 +280,7 @@ Possible workarounds:
 • Try changing the date range to a full calendar year
 • The backend team needs to implement null handling fixes
 
-See RUSLE_GEE_API_TROUBLESHOOTING.md for technical details.`
+See docs/gee/RUSLE_GEE_API_TROUBLESHOOTING.md for technical details.`
         
         alert(errorContext)
       } else {
@@ -528,7 +528,7 @@ See RUSLE_GEE_API_TROUBLESHOOTING.md for technical details.`
                               FOR BACKEND TEAM:
                             </p>
                             <p className="text-xs" style={{ color: '#8B3C35' }}>
-                              See <code className="bg-white px-1 rounded">RUSLE_GEE_API_TROUBLESHOOTING.md</code> for Python fixes needed in c_factor.py, ls_factor.py, or rusle.py
+                              See <code className="bg-white px-1 rounded">docs/gee/RUSLE_GEE_API_TROUBLESHOOTING.md</code> for Python fixes needed in c_factor.py, ls_factor.py, or rusle.py
                             </p>
                           </div>
                         </div>
