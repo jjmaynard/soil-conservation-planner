@@ -50,3 +50,6 @@ archive/
 
 # Playwright JSON report output
 /tests/mobile/results.json
+
+# Generated build output
+/build-output.log
