@@ -23,16 +23,16 @@ All routes are under `src/pages/api/gee/`:
    - `POST /api/gee/csb/tiles` - Get tile URLs for field visualization
 
 2. **RUSLE Endpoints:**
-   - `POST /api/gee/rusle/calculate` - Calculate RUSLE erosion
+   - `POST /api/gee/api/rusle/calculate` - Calculate RUSLE erosion
 
 3. **Terrain Endpoints:**
-   - `POST /api/gee/terrain/polygon` - Get terrain analysis
+   - `POST /api/gee/api/terrain/polygon` - Get terrain analysis
 
 4. **Climate Endpoints:**
-   - `POST /api/gee/climate/drought-assessment` - Get drought assessment
+   - `POST /api/gee/api/climate/drought-assessment` - Get drought assessment
 
 5. **Resource Concerns:**
-   - `POST /api/gee/resource-concerns/comprehensive` - Get comprehensive assessment
+   - `POST /api/gee/api/resource-concerns/comprehensive` - Get comprehensive assessment
 
 6. **Catch-all Proxy:**
    - `ANY /api/gee/[...path]` - Handles any other GEE API routes
